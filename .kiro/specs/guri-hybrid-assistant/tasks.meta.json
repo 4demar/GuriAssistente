@@ -414,6 +414,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792546500
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795804199299
       }
     ],
     "9.1 Implementar `MaleVoiceSelector` e `AndroidTtsEngine`": [
@@ -494,6 +499,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792547487
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795804199458
       }
     ],
     "10.1 Criar `GeminiConfig`, os DTOs e a configuração de `Json`": [
@@ -540,6 +550,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792548509
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795804211877
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795804648743
       }
     ],
     "10.4 Implementar `GeminiRestCloudLlmDataSource.generate` e `testConnection`": [
@@ -547,6 +567,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777561538
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795804806684
       }
     ],
     "10.7 Criar o módulo Hilt `CloudModule`": [
@@ -617,6 +642,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792557730
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795804648925
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795804787387
       }
     ],
     "11.6 Implementar resolução de contatos, ligação e WhatsApp": [
@@ -1423,6 +1458,20 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792532612
+      }
+    ],
+    "8. Implementar a persistência": [
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795804199535
+      }
+    ],
+    "9. Implementar o motor de voz": [
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795804199611
       }
     ]
   }

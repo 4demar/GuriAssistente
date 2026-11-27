@@ -26,7 +26,7 @@ import kotlinx.coroutines.flow.map
  * Ausência de chave → padrão desligado (3.5, 12.10, 12.13), sem consentimento (16.7) e tema escuro (13.1).
  */
 class DataStoreSettingsRepository @Inject constructor(
-    @SettingsDataStore private val dataStore: DataStore<Preferences>,
+    @param:SettingsDataStore private val dataStore: DataStore<Preferences>,
 ) : SettingsRepository {
 
     override val settings: Flow<SettingsSnapshot> = dataStore.data

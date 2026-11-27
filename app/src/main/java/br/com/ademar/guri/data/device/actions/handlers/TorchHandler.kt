@@ -35,6 +35,10 @@ class TorchHandler @Inject constructor(
         } catch (_: IllegalArgumentException) {
             // Id inexistente ou sem unidade de flash.
             ResultDescriptions.failureResult(FailureReason.NO_FLASH)
+        } catch (_: RuntimeException) {
+            // SecurityException/IllegalStateException de HALs ou políticas do fabricante:
+            // o handler não lança para o executor (DeviceActionHandler).
+            ResultDescriptions.failureResult(FailureReason.UNKNOWN)
         }
     }
 
