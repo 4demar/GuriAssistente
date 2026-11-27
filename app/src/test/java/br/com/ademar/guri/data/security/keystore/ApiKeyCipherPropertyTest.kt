@@ -25,7 +25,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import okio.FileSystem
+import br.com.ademar.guri.testutil.WindowsTolerantFileSystem
 import okio.Path.Companion.toOkioPath
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -56,7 +56,7 @@ class ApiKeyCipherPropertyTest {
         // OkioStorage: o FileStorage padrão usa File.renameTo, que falha no Windows com destino existente.
         dataStore = PreferenceDataStoreFactory.create(
             storage = OkioStorage(
-                fileSystem = FileSystem.SYSTEM,
+                fileSystem = WindowsTolerantFileSystem,
                 serializer = PreferencesSerializer,
                 producePath = { File(tempDir, "secure.preferences_pb").toOkioPath() },
             ),

@@ -226,7 +226,7 @@ Plano incremental em Kotlin 2.x para o app Android `br.com.ademar.guri`, seguind
     - `@Binds` de `SttEngine`, `TtsEngine` e `WakeWordDetector`
     - _Requirements: 17.3_
 
-- [ ] 10. Implementar o cliente Gemini REST com Function Calling
+- [x] 10. Implementar o cliente Gemini REST com Function Calling
   - [x] 10.1 Criar `GeminiConfig`, os DTOs e a configuração de `Json`
     - `MODEL_ID = "gemini-2.5-flash"`, `BASE_URL`, `CLOUD_TIMEOUT_MS = 5_000`, `THINKING_BUDGET = 0`, `MAX_TOOL_CALLS = 5`
     - DTOs do design com `Json { ignoreUnknownKeys = true; explicitNulls = false }`
@@ -241,26 +241,26 @@ Plano incremental em Kotlin 2.x para o app Android `br.com.ademar.guri`, seguind
     - Mapear 400 `API_KEY_INVALID`/401/403 → `INVALID_KEY`, 429, 500, 503, outros 5xx → `HTTP_500`, `IOException`/`SocketTimeoutException` → `IO`, erros de TLS e certificado → `SSL`
     - _Requirements: 16.4, 16.5, 5.7, 6.4_
 
-  - [-] 10.4 Implementar `GeminiRestCloudLlmDataSource.generate` e `testConnection`
+  - [x] 10.4 Implementar `GeminiRestCloudLlmDataSource.generate` e `testConnection`
     - Montar `system_instruction`, `contents` (`USER→user`, `ASSISTANT→model`), `tools` e `toolConfig AUTO`
     - Laço de Function Calling: reenviar o `content` do modelo como `JsonElement` bruto (preserva `thoughtSignature`), executar só nomes conhecidos via `DeviceActionExecutor` com origem `CLOUD`, responder "função não suportada" para desconhecidos, contar chamadas paralelas e retornar `ToolLoopLimitExceeded` na 6ª sem executá-la; texto final concatena partes `text` ignorando `thought`
     - `testConnection` com pedido mínimo e limite de 15 s (sem resposta → `NO_NETWORK`), sem tocar no `ApiKeyStore`
     - _Requirements: 5.3, 5.4, 5.5, 5.8, 5.9, 11.4_
 
-  - [ ]* 10.5 Escrever teste de propriedade do laço de Function Calling
+  - [x]* 10.5 Escrever teste de propriedade do laço de Function Calling
     - Ktor `MockEngine` com sequências geradas de chamadas conhecidas e desconhecidas
     - **Property 22: Laço de Function Calling limitado e nomes desconhecidos não executados**
     - **Validates: Requirements 5.4, 5.8, 5.9**
 
-  - [ ]* 10.6 Escrever testes unitários do cliente com `MockEngine`
+  - [x]* 10.6 Escrever testes unitários do cliente com `MockEngine`
     - Respostas gravadas de texto, `functionCall`, `thoughtSignature` preservado, erros 400/401/403/429/500/503, falha SSL, `testConnection` com cada categoria e timeout de 15 s em tempo virtual
     - _Requirements: 5.5, 5.7, 11.4, 16.4, 16.5_
 
-  - [ ] 10.7 Criar o módulo Hilt `CloudModule`
+  - [x] 10.7 Criar o módulo Hilt `CloudModule`
     - Prover `HttpClient` e `@Binds` de `CloudLlmDataSource`
     - _Requirements: 17.3_
 
-- [ ] 11. Implementar ações no dispositivo e conectividade
+- [x] 11. Implementar ações no dispositivo e conectividade
   - [x] 11.1 Implementar `AndroidConnectivityMonitor`
     - `NetworkCallback` com `NET_CAPABILITY_VALIDATED` em `StateFlow`; `currentStatus()` com tipo (WIFI, CELLULAR, NONE) e `validated = false` quando NONE
     - _Requirements: 6.1, 6.2, 8.6_
@@ -283,30 +283,30 @@ Plano incremental em Kotlin 2.x para o app Android `br.com.ademar.guri`, seguind
     - `TorchHandler` com `CameraManager.setTorchMode`, `NO_FLASH` e `CAMERA_IN_USE`, sem permissão `CAMERA`
     - _Requirements: 8.7, 8.13, 8.14, 8.20, 14.6_
 
-  - [ ] 11.6 Implementar resolução de contatos, ligação e WhatsApp
+  - [x] 11.6 Implementar resolução de contatos, ligação e WhatsApp
     - `ContactResolver` com comparação normalizada e até 5 candidatos; `READ_CONTACTS` negada ou contato ausente → falha com motivo e nome
     - `CallHandler`: confirmação via `ConfirmationGateway`, `ACTION_CALL` com `CALL_PHONE`, senão `ACTION_DIAL` e aviso; recusa/timeout → `CALL_CANCELLED`
     - `WhatsAppHandler`: `PhoneNumberNormalizer` + `https://wa.me/<n>` com `setPackage`; não instalado → falha sem navegador
     - _Requirements: 8.8, 8.9, 8.10, 8.11, 8.12, 8.19, 14.7, 14.8, 16.11, 16.12_
 
-  - [ ] 11.7 Implementar `AndroidDeviceActionExecutor` e o módulo Hilt `DeviceModule`
+  - [x] 11.7 Implementar `AndroidDeviceActionExecutor` e o módulo Hilt `DeviceModule`
     - `DeviceActionValidator.validate` antes do despacho; mesmo resultado para `CLOUD` e `OFFLINE_PARSER`; `supportedTools` = `ToolDefinitions`
     - `@Binds` de `DeviceActionExecutor`, `ConnectivityMonitor` e `ConfirmationGateway`
     - _Requirements: 8.1, 8.17, 8.18_
 
-  - [ ]* 11.8 Escrever teste de propriedade de resultado independente da origem
+  - [x]* 11.8 Escrever teste de propriedade de resultado independente da origem
     - Executor com handlers simulados
     - **Property 21: Resultado estruturado válido e independente da origem**
     - **Validates: Requirements 8.17, 8.18**
 
-  - [ ]* 11.9 Escrever testes instrumentados com Espresso-Intents
+  - [x]* 11.9 Escrever testes instrumentados com Espresso-Intents
     - Intents de alarme, timer, ligação/discador, WhatsApp, Wi-Fi, Bluetooth e configurações
     - _Requirements: 8.7, 8.8, 8.9, 8.11, 8.15, 8.16_
 
-- [ ] 12. Checkpoint - Persistência, voz, nuvem e ações
+- [x] 12. Checkpoint - Persistência, voz, nuvem e ações
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 13. Implementar o motor local MediaPipe e o gerenciador de modelos
+- [x] 13. Implementar o motor local MediaPipe e o gerenciador de modelos
   - [x] 13.1 Implementar `LlmEngine`, `LlmEngineFactory` e `MediaPipeLlmEngine`
     - Adaptador sobre `LlmInference` + `LlmInferenceSession` (sessão nova por pedido), `sizeInTokens`, `close()` fechando sessão e instância; verificar os nomes exatos da API na versão fixada no catálogo
     - _Requirements: 7.1_
@@ -340,16 +340,16 @@ Plano incremental em Kotlin 2.x para o app Android `br.com.ademar.guri`, seguind
     - Cancelamento, falha na cópia, validação incompatível e timeout de 120 s, troca e exclusão do modelo ativo
     - _Requirements: 12.6, 12.7, 12.8, 12.10, 12.11_
 
-  - [ ] 13.8 Criar o módulo Hilt `LocalModule` e ligar `onTrimMemory` na `GuriApplication`
+  - [x] 13.8 Criar o módulo Hilt `LocalModule` e ligar `onTrimMemory` na `GuriApplication`
     - `@Binds` de `LocalLlmDataSource`, `ModelManager` e `LlmEngineFactory`; `GuriApplication.onTrimMemory` chama `localLlm.onTrimMemory(level)`
     - _Requirements: 7.4, 17.3_
 
 - [ ] 14. Implementar o `HybridAssistantRepositoryImpl`
-  - [ ] 14.1 Implementar `CloudDeadline` com `Clock` injetável
+  - [x] 14.1 Implementar `CloudDeadline` com `Clock` injetável
     - Orçamento de 5 s que pausa enquanto o `ConfirmationGateway` aguarda resposta
     - _Requirements: 6.3, 16.12_
 
-  - [ ] 14.2 Implementar o roteamento completo em `HybridAssistantRepositoryImpl`
+  - [-] 14.2 Implementar o roteamento completo em `HybridAssistantRepositoryImpl`
     - `Mutex` por pedido; persistir a mensagem do usuário; offline forçado sem rede; consentimento recusado → rota local sem rede e `PRIVACY_CONSENT_REQUIRED`; chave ausente/corrompida/inválida com os avisos correspondentes; consulta ao `ConnectivityMonitor`; nuvem com `CloudDeadline` e descarte de conteúdo tardio
     - Em Fallback_Trigger: `FallbackPolicy.onFallbackTrigger` e rota local; rota local com `OfflineIntentParser` → executor (uma vez) ou mensagem de parâmetro inválido, senão modelo local; respostas fixas para sem modelo, falha de carga, falha de geração e limite de chamadas de função
     - Prefixar Fallback_Notice com `consumeNotice`, sanitizar, retornar `Empty` sem persistir quando vazio, persistir a resposta com o modo de origem; exatamente uma `AssistantReply` por pedido; nenhuma exceção escapa e `CancellationException` é relançada

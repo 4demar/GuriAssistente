@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import androidx.datastore.core.okio.OkioStorage
 import androidx.datastore.preferences.core.PreferencesSerializer
-import okio.FileSystem
+import br.com.ademar.guri.testutil.WindowsTolerantFileSystem
 import okio.Path.Companion.toOkioPath
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertArrayEquals
@@ -49,7 +49,7 @@ class KeystoreApiKeyStoreTest {
         // o destino já existe (no Android funciona). O formato do arquivo é o mesmo.
         dataStore = PreferenceDataStoreFactory.create(
             storage = OkioStorage(
-                fileSystem = FileSystem.SYSTEM,
+                fileSystem = WindowsTolerantFileSystem,
                 serializer = PreferencesSerializer,
                 producePath = { File(tempDir, "secure.preferences_pb").toOkioPath() },
             ),

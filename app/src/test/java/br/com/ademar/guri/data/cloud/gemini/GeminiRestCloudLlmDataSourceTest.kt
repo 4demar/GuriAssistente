@@ -35,6 +35,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
 import java.io.IOException
+import javax.net.ssl.SSLHandshakeException
 
 class GeminiRestCloudLlmDataSourceTest {
 
@@ -69,6 +70,9 @@ class GeminiRestCloudLlmDataSourceTest {
         """{"candidates":[{"content":{"role":"model","parts":[${calls.joinToString(",") { """{"functionCall":$it}""" }}]}}]}"""
 
     private val flashlightCall = """{"name":"set_flashlight","args":{"on":true}}"""
+
+    private val apiKeyInvalidBody = """{"error":{"code":400,"message":"API key not valid. Please pass a valid API key.",
+        "status":"INVALID_ARGUMENT","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"API_KEY_INVALID"}]}}"""
 
     /**
      * MockEngine no dispatcher do teste: o `withTimeoutOrNull` de 15 s do teste de conexão
@@ -163,6 +167,18 @@ class GeminiRestCloudLlmDataSourceTest {
     }
 
     @Test
+    fun `known function with wrong argument types gets invalid parameter response without execution`() = runTest {
+        val source = dataSource(callReply("""{"name":"set_flashlight","args":{"on":"sim"}}"""), textReply("Não deu."))
+
+        assertEquals(CloudResult.Success("Não deu."), source.generate(request))
+        assertTrue(executor.executions.isEmpty())
+        val fr = sentBodies[1].contents().last()["parts"]!!.jsonArray.single().jsonObject["functionResponse"]!!.jsonObject
+        assertEquals("set_flashlight", fr["name"]!!.jsonPrimitive.content)
+        assertFalse(fr["response"]!!.jsonObject["success"]!!.jsonPrimitive.boolean)
+        assertEquals("Um parâmetro da ação é inválido.", fr["response"]!!.jsonObject["description"]!!.jsonPrimitive.content)
+    }
+
+    @Test
     fun `http error maps to failure`() = runTest {
         val engine = MockEngine { respond("""{"error":{"code":503,"message":"x","status":"UNAVAILABLE"}}""", HttpStatusCode.ServiceUnavailable, jsonHeaders) }
         val source = GeminiRestCloudLlmDataSource(createGeminiHttpClient(engine), executor, ToolCallMapper())
@@ -171,7 +187,60 @@ class GeminiRestCloudLlmDataSourceTest {
     }
 
     @ParameterizedTest
-    @CsvSource("200,SUCCESS", "401,INVALID_KEY", "403,INVALID_KEY", "429,RATE_LIMITED", "500,SERVER_ERROR", "503,SERVER_ERROR", "404,SERVER_ERROR")
+    @CsvSource("400,IO", "401,INVALID_KEY", "403,INVALID_KEY", "429,HTTP_429", "500,HTTP_500", "503,HTTP_503")
+    fun `generate maps http errors to fallback causes`(status: Int, expected: FallbackCause): Unit = runTest {
+        val engine = MockEngine { respond("""{"error":{"code":$status,"message":"x","status":"X"}}""", HttpStatusCode.fromValue(status), jsonHeaders) }
+        val source = GeminiRestCloudLlmDataSource(createGeminiHttpClient(engine), executor, ToolCallMapper())
+
+        assertEquals(CloudResult.Failure(expected), source.generate(request))
+    }
+
+    @Test
+    fun `generate maps 400 API_KEY_INVALID to INVALID_KEY`(): Unit = runTest {
+        val engine = MockEngine { respond(apiKeyInvalidBody, HttpStatusCode.BadRequest, jsonHeaders) }
+        val source = GeminiRestCloudLlmDataSource(createGeminiHttpClient(engine), executor, ToolCallMapper())
+
+        assertEquals(CloudResult.Failure(FallbackCause.INVALID_KEY), source.generate(request))
+    }
+
+    @Test
+    fun `generate maps tls failure to SSL`(): Unit = runTest {
+        val engine = MockEngine { throw SSLHandshakeException("handshake") }
+        val source = GeminiRestCloudLlmDataSource(createGeminiHttpClient(engine), executor, ToolCallMapper())
+
+        assertEquals(CloudResult.Failure(FallbackCause.SSL), source.generate(request))
+    }
+
+    @Test
+    fun `failure after a function call round returns failure`(): Unit = runTest {
+        var calls = 0
+        val engine = MockEngine {
+            if (calls++ == 0) respond(callReply(flashlightCall), HttpStatusCode.OK, jsonHeaders)
+            else respond("""{"error":{"code":500,"message":"x","status":"INTERNAL"}}""", HttpStatusCode.InternalServerError, jsonHeaders)
+        }
+        val source = GeminiRestCloudLlmDataSource(createGeminiHttpClient(engine), executor, ToolCallMapper())
+
+        assertEquals(CloudResult.Failure(FallbackCause.HTTP_500), source.generate(request))
+        assertEquals(1, executor.executeCallCount)
+    }
+
+    @Test
+    fun `testConnection maps 400 API_KEY_INVALID to INVALID_KEY and tls failure to NO_NETWORK`(): Unit = runTest {
+        val invalidKey = testEngine { respond(apiKeyInvalidBody, HttpStatusCode.BadRequest, jsonHeaders) }
+        val tls = testEngine { throw SSLHandshakeException("handshake") }
+
+        assertEquals(
+            ConnectionTestResult.INVALID_KEY,
+            GeminiRestCloudLlmDataSource(createGeminiHttpClient(invalidKey), executor, ToolCallMapper()).testConnection("k"),
+        )
+        assertEquals(
+            ConnectionTestResult.NO_NETWORK,
+            GeminiRestCloudLlmDataSource(createGeminiHttpClient(tls), executor, ToolCallMapper()).testConnection("k"),
+        )
+    }
+
+    @ParameterizedTest
+    @CsvSource("200,SUCCESS", "400,SERVER_ERROR", "401,INVALID_KEY", "403,INVALID_KEY", "429,RATE_LIMITED", "500,SERVER_ERROR", "503,SERVER_ERROR", "404,SERVER_ERROR")
     fun `testConnection maps http outcomes`(status: Int, expected: ConnectionTestResult) = runTest {
         val body = if (status == 200) textReply("ok") else """{"error":{"code":$status,"message":"x","status":"X"}}"""
         val engine = testEngine { data ->

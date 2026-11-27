@@ -27,6 +27,14 @@
     "13.3 Escrever teste de propriedade do mapeamento de `onTrimMemory` e do adiamento": {
       "status": "passed",
       "lastRunTimestamp": 1795792458098
+    },
+    "10.5 Escrever teste de propriedade do laço de Function Calling": {
+      "status": "passed",
+      "lastRunTimestamp": 1795807925957
+    },
+    "11.8 Escrever teste de propriedade de resultado independente da origem": {
+      "status": "passed",
+      "lastRunTimestamp": 1795809975879
     }
   },
   "executionHistory": {
@@ -572,6 +580,11 @@
         "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795804806684
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795806207831
       }
     ],
     "10.7 Criar o módulo Hilt `CloudModule`": [
@@ -579,6 +592,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777561611
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795807968950
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795809439032
       }
     ],
     "11.1 Implementar `AndroidConnectivityMonitor`": [
@@ -659,6 +682,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777562017
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795806208227
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795806862863
       }
     ],
     "11.7 Implementar `AndroidDeviceActionExecutor` e o módulo Hilt `DeviceModule`": [
@@ -666,6 +699,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777562115
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795807969056
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795809438921
       }
     ],
     "12. Checkpoint - Persistência, voz, nuvem e ações": [
@@ -673,6 +716,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777562182
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795810017761
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795813636578
       }
     ],
     "13.1 Implementar `LlmEngine`, `LlmEngineFactory` e `MediaPipeLlmEngine`": [
@@ -731,6 +784,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777562528
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795813636845
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795814336826
       }
     ],
     "14.1 Implementar `CloudDeadline` com `Clock` injetável": [
@@ -738,6 +801,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777562611
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795814336952
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795814624630
       }
     ],
     "14.2 Implementar o roteamento completo em `HybridAssistantRepositoryImpl`": [
@@ -745,6 +818,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777562699
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795814648410
       }
     ],
     "14.3 Escrever testes unitários do `HybridAssistantRepositoryImpl` na JVM com fakes": [
@@ -1311,6 +1389,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792510811
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795806879535
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795807956333
       }
     ],
     "10.6 Escrever testes unitários do cliente com `MockEngine`": [
@@ -1318,6 +1406,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792512228
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795806879897
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795807957879
       }
     ],
     "11.8 Escrever teste de propriedade de resultado independente da origem": [
@@ -1325,6 +1423,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792513250
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795809458337
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795810010507
       }
     ],
     "11.9 Escrever testes instrumentados com Espresso-Intents": [
@@ -1332,6 +1440,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792513749
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795809458614
+      },
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795810017075
       }
     ],
     "14.4 Escrever teste de propriedade da persona idêntica nos dois cérebros": [
@@ -1472,6 +1590,27 @@
         "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795804199611
+      }
+    ],
+    "11. Implementar ações no dispositivo e conectividade": [
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795809439096
+      }
+    ],
+    "10. Implementar o cliente Gemini REST com Function Calling": [
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795809439197
+      }
+    ],
+    "13. Implementar o motor local MediaPipe e o gerenciador de modelos": [
+      {
+        "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1795814337036
       }
     ]
   }

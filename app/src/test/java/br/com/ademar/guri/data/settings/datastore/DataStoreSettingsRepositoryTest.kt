@@ -7,7 +7,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.PreferencesSerializer
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
-import okio.FileSystem
+import br.com.ademar.guri.testutil.WindowsTolerantFileSystem
 import br.com.ademar.guri.domain.model.SettingsSnapshot
 import br.com.ademar.guri.domain.model.ThemePreference
 import io.kotest.property.Arb
@@ -47,12 +47,13 @@ class DataStoreSettingsRepositoryTest {
 
     // Armazenamento Okio no teste: o FileStorage padrão usa File.renameTo, que falha no Windows quando
     // o destino já existe (no Android/Linux funciona). O formato do arquivo e o corruption handler são os mesmos.
+    // O move ainda passa por WindowsTolerantFileSystem para tolerar bloqueios transitórios do Windows.
     private fun dataStore(
         file: File,
         scope: CoroutineScope = CoroutineScope(Dispatchers.IO + SupervisorJob()).also { scopes += it },
     ): DataStore<Preferences> = PreferenceDataStoreFactory.create(
         storage = OkioStorage(
-            fileSystem = FileSystem.SYSTEM,
+            fileSystem = WindowsTolerantFileSystem,
             serializer = PreferencesSerializer,
             producePath = { file.toOkioPath() },
         ),
