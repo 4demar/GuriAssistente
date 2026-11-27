@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Guri</string>
+    <!-- Serviço da palavra de ativação (Requisito 3.4, 3.6) -->
+    <string name="wake_word_channel_name">Escuta da palavra de ativação</string>
+    <string name="wake_word_channel_description">Mostra quando o Guri está escutando \"Ei, Guri\" em segundo plano.</string>
+    <string name="wake_word_notification_title">Guri escutando</string>
+    <string name="wake_word_notification_text">Diga \"Ei, Guri\" ou \"Fala, Guri\" para chamar o assistente.</string>
+    <string name="wake_word_notification_action_disable">Desativar</string>
+</resources>
