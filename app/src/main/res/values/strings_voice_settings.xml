@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_settings_microphone_required">Preciso da permissão de microfone para ativar a palavra de ativação.</string>
+    <string name="voice_settings_notifications_required">Preciso da permissão de notificações para manter a escuta em segundo plano.</string>
+    <string name="voice_settings_operation_failed">Não consegui salvar a configuração. Tenta de novo.</string>
+</resources>

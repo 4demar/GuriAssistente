@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mensagens transitórias da tela do assistente: no máximo 80 caracteres (2.4). -->
+    <string name="assistant_msg_not_understood">Não entendi o que você falou. Tenta de novo?</string>
+    <string name="assistant_msg_stt_unavailable">Reconhecimento de voz indisponível. Digita aí embaixo.</string>
+    <string name="assistant_msg_mic_required">Preciso do microfone para ouvir você. Dá para digitar também.</string>
+    <string name="assistant_msg_tts_unavailable">A saída de voz não está disponível agora.</string>
+    <string name="assistant_msg_api_key_invalid">A API Key é inválida. Confere nas configurações.</string>
+    <string name="assistant_msg_api_key_reset">A API Key precisa ser informada de novo.</string>
+    <string name="assistant_msg_secure_connection_failed">Não consegui uma conexão segura com a nuvem.</string>
+    <string name="assistant_msg_model_load_failed">Não consegui carregar o modelo local.</string>
+    <string name="assistant_msg_action_not_completed">Não consegui concluir a ação.</string>
+    <string name="assistant_msg_generic_error">Deu um problema aqui. Tenta de novo.</string>
+</resources>

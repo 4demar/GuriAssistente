@@ -11,6 +11,16 @@ interface WakeWordDetector {
     fun stop()
 }
 
+/**
+ * Controle opcional de pausa do detector enquanto o STT de comando usa o microfone (3.1, 3.8).
+ * Implementado por detectores que compartilham o microfone com o STT; o consumidor verifica
+ * com `as? WakeWordControl`, sem exigir uma nova ligação no Hilt.
+ */
+interface WakeWordControl {
+    fun pause()
+    fun resume()
+}
+
 /** Frases de ativação reconhecidas (3.1). */
 enum class WakePhrase(val normalized: String) {
     EI_GURI("ei guri"),

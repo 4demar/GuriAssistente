@@ -5,4 +5,6 @@
     <exclude domain="database" path="." />
     <exclude domain="file" path="datastore/" />
     <exclude domain="file" path="models/" />
+    <!-- Marcas de pedidos de permissão: as concessões do sistema também não são restauradas. -->
+    <exclude domain="sharedpref" path="guri_permissions.xml" />
 </full-backup-content>

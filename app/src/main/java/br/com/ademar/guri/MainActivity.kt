@@ -11,7 +11,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import br.com.ademar.guri.presentation.permissions.ActivityPermissionRequestHost
+import br.com.ademar.guri.presentation.permissions.AndroidPermissionManager
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 /**
  * Activity única do app. O conteúdo é provisório até a navegação Compose (tarefa 17.x).
@@ -19,8 +22,13 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
+    @Inject
+    lateinit var permissionManager: AndroidPermissionManager
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Registra o launcher da Activity Result API antes de STARTED. Nada é pedido aqui (14.1).
+        ActivityPermissionRequestHost.attach(this, permissionManager)
         enableEdgeToEdge()
         setContent {
             MaterialTheme {

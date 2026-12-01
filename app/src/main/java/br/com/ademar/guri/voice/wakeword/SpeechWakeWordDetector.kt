@@ -12,6 +12,7 @@ import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import br.com.ademar.guri.core.log.SafeLogger
 import br.com.ademar.guri.domain.voice.WakePhrase
+import br.com.ademar.guri.domain.voice.WakeWordControl
 import br.com.ademar.guri.domain.voice.WakeWordDetector
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
@@ -38,7 +39,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 class SpeechWakeWordDetector(
     context: Context,
     private val logger: SafeLogger,
-) : WakeWordDetector {
+) : WakeWordDetector, WakeWordControl {
 
     private val appContext = context.applicationContext
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -87,7 +88,7 @@ class SpeechWakeWordDetector(
     }
 
     /** Suspende a escuta enquanto o STT de comando captura a fala (3.1). */
-    fun pause() = onMain(urgent = true) {
+    override fun pause() = onMain(urgent = true) {
         if (paused) return@onMain
         paused = true
         mainHandler.removeCallbacks(listenRunnable)
@@ -96,7 +97,7 @@ class SpeechWakeWordDetector(
     }
 
     /** Retoma a escuta após a captura do comando (inclusive após 5 s sem fala, 3.8). */
-    fun resume() = onMain {
+    override fun resume() = onMain {
         if (!paused) return@onMain
         paused = false
         if (!running) return@onMain

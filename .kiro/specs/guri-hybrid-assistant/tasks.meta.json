@@ -35,6 +35,38 @@
     "11.8 Escrever teste de propriedade de resultado independente da origem": {
       "status": "passed",
       "lastRunTimestamp": 1795809975879
+    },
+    "14.4 Escrever teste de propriedade da persona idêntica nos dois cérebros": {
+      "status": "passed",
+      "lastRunTimestamp": 1796132814903
+    },
+    "14.5 Escrever teste de propriedade de respostas vazias, com erro ou canceladas": {
+      "status": "passed",
+      "lastRunTimestamp": 1796132815915
+    },
+    "14.6 Escrever teste de propriedade de uma resposta por pedido e do Fallback_Notice": {
+      "status": "passed",
+      "lastRunTimestamp": 1796132816904
+    },
+    "14.7 Escrever teste de propriedade da recuperação para `ONLINE_CLOUD`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796132817907
+    },
+    "14.8 Escrever teste de propriedade do offline forçado": {
+      "status": "passed",
+      "lastRunTimestamp": 1796132818899
+    },
+    "14.9 Escrever teste de propriedade do fluxo de modo": {
+      "status": "passed",
+      "lastRunTimestamp": 1796132820395
+    },
+    "14.10 Escrever teste de propriedade de sem rede e timeout em tempo virtual": {
+      "status": "passed",
+      "lastRunTimestamp": 1796132820869
+    },
+    "14.12 Escrever teste de propriedade do conteúdo do pedido à nuvem": {
+      "status": "passed",
+      "lastRunTimestamp": 1796132820956
     }
   },
   "executionHistory": {
@@ -342,6 +374,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795796982644
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073816234
       }
     ],
     "8.1 Criar `GuriDatabase`, entidades e DAOs do Room": [
@@ -823,6 +860,11 @@
         "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795814648410
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796132879957
       }
     ],
     "14.3 Escrever testes unitários do `HybridAssistantRepositoryImpl` na JVM com fakes": [
@@ -830,6 +872,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777562764
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796071360631
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796072067989
       }
     ],
     "14.13 Criar o módulo Hilt `RepositoryModule`": [
@@ -837,6 +889,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777562870
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796071049693
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796071360515
       }
     ],
     "15. Checkpoint - Motor local e repositório híbrido": [
@@ -844,6 +906,21 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777562947
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073795350
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796132892387
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796134838913
       }
     ],
     "16.1 Implementar os casos de uso do domínio": [
@@ -851,6 +928,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777563028
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796072084752
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796072900783
       }
     ],
     "16.2 Escrever um teste unitário para cada caso de uso": [
@@ -858,6 +945,21 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777563108
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073795488
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796134934903
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796136628275
       }
     ],
     "16.3 Implementar `AndroidPermissionManager` e o estado de explicação prévia": [
@@ -865,6 +967,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777563195
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796072918365
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073781295
       }
     ],
     "16.4 Implementar `AssistantViewModel`": [
@@ -872,6 +984,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777563261
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073795595
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796148196134
       }
     ],
     "16.7 Implementar `ApiKeyViewModel`": [
@@ -879,6 +1001,21 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777563346
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073795740
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796136628386
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796137600473
       }
     ],
     "16.9 Implementar `ModelManagementViewModel`": [
@@ -886,6 +1023,21 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777563431
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073795870
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796137600643
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796138186360
       }
     ],
     "16.11 Implementar `VoiceSettingsViewModel`": [
@@ -893,6 +1045,16 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777563514
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073795991
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796148172170
       }
     ],
     "17.1 Implementar `GuriTheme`": [
@@ -900,6 +1062,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777563595
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073796169
       }
     ],
     "17.2 Implementar os componentes `StateIndicator`, `MessageBubble`, `ConfirmationDialog` e `PermissionRationaleDialog`": [
@@ -907,6 +1074,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777563681
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073796317
       }
     ],
     "17.3 Implementar `AssistantScreen` e `PrivacyNoticeDialog`": [
@@ -914,6 +1086,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777563748
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073796464
       }
     ],
     "17.4 Implementar `ApiKeyScreen`": [
@@ -921,6 +1098,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777563838
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073796600
       }
     ],
     "17.5 Implementar `ModelManagementScreen`": [
@@ -928,6 +1110,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777563923
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073796748
       }
     ],
     "17.6 Implementar `VoiceSettingsScreen`": [
@@ -935,6 +1122,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777564001
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073796880
       }
     ],
     "17.7 Implementar `GuriNavHost`, ligar a `MainActivity` e o observador de ciclo de vida": [
@@ -942,6 +1134,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777564081
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073797002
       }
     ],
     "19. Checkpoint final - Executar `./gradlew testDebugUnitTest`": [
@@ -949,6 +1146,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795777564178
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796073797158
       }
     ],
     "1. Configurar o projeto Gradle, o manifesto e o esqueleto do app": [
@@ -1457,6 +1659,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792515217
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796132859078
       }
     ],
     "14.5 Escrever teste de propriedade de respostas vazias, com erro ou canceladas": [
@@ -1464,6 +1671,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792516746
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796132860053
       }
     ],
     "14.6 Escrever teste de propriedade de uma resposta por pedido e do Fallback_Notice": [
@@ -1471,6 +1683,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792518236
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796132862039
       }
     ],
     "14.7 Escrever teste de propriedade da recuperação para `ONLINE_CLOUD`": [
@@ -1478,6 +1695,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792519318
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796132863088
       }
     ],
     "14.8 Escrever teste de propriedade do offline forçado": [
@@ -1485,6 +1707,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792520773
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796132863539
       }
     ],
     "14.9 Escrever teste de propriedade do fluxo de modo": [
@@ -1492,6 +1719,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792521338
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796132864552
       }
     ],
     "14.10 Escrever teste de propriedade de sem rede e timeout em tempo virtual": [
@@ -1499,6 +1731,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792522908
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796132865570
       }
     ],
     "14.11 Escrever teste de propriedade do encaminhamento ao modelo local": [
@@ -1506,6 +1743,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792524300
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796132865669
       }
     ],
     "14.12 Escrever teste de propriedade do conteúdo do pedido à nuvem": [
@@ -1513,6 +1755,11 @@
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795792525282
+      },
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796132865728
       }
     ],
     "16.5 Escrever teste de propriedade do envio de texto aparado": [
@@ -1611,6 +1858,13 @@
         "executionId": "26695031-3591-4bd8-a4b7-adbc913eb26b",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
         "timestamp": 1795814337036
+      }
+    ],
+    "14. Implementar o `HybridAssistantRepositoryImpl`": [
+      {
+        "executionId": "008a2d6a-f462-4095-862b-c0b49a75b033",
+        "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
+        "timestamp": 1796132880086
       }
     ]
   }

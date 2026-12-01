@@ -5,6 +5,8 @@ import br.com.ademar.guri.core.log.SafeLogger
 import br.com.ademar.guri.domain.voice.SttEngine
 import br.com.ademar.guri.domain.voice.TtsEngine
 import br.com.ademar.guri.domain.voice.WakeWordDetector
+import br.com.ademar.guri.voice.service.AndroidWakeWordServiceController
+import br.com.ademar.guri.voice.service.WakeWordServiceController
 import br.com.ademar.guri.voice.stt.AndroidSttEngine
 import br.com.ademar.guri.voice.tts.AndroidTtsEngine
 import br.com.ademar.guri.voice.wakeword.SpeechWakeWordDetector
@@ -37,6 +39,10 @@ abstract class VoiceModule {
     @Binds
     @Singleton
     abstract fun bindWakeWordDetector(impl: SpeechWakeWordDetector): WakeWordDetector
+
+    @Binds
+    @Singleton
+    abstract fun bindWakeWordServiceController(impl: AndroidWakeWordServiceController): WakeWordServiceController
 
     companion object {
 

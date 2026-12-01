@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tela de configuração da API Key (Requisito 11) -->
+    <string name="api_key_none">Nenhuma chave cadastrada</string>
+    <string name="api_key_saved">Chave salva.</string>
+    <string name="api_key_removed">Chave removida.</string>
+    <string name="api_key_error_empty">A chave está vazia. Digite a API Key antes de salvar.</string>
+    <string name="api_key_error_too_long">A chave é longa demais. Use no máximo 256 caracteres.</string>
+    <string name="api_key_storage_failed">Não foi possível salvar a chave. A chave anterior foi mantida.</string>
+    <string name="api_key_link_open_failed">Não foi possível abrir a página do Google AI Studio.</string>
+    <string name="api_key_no_key_to_test">Digite uma API Key ou salve uma antes de testar.</string>
+    <string name="api_key_corrupted">A chave salva não pôde ser lida e foi apagada. Cadastre a chave de novo.</string>
+    <string name="api_key_test_success">Conexão funcionando.</string>
+    <string name="api_key_test_invalid_key">Chave inválida.</string>
+    <string name="api_key_test_rate_limited">Limite de uso atingido. Tente mais tarde.</string>
+    <string name="api_key_test_no_network">Sem rede. Verifique a conexão.</string>
+    <string name="api_key_test_server_error">Erro do servidor. Tente mais tarde.</string>
+</resources>

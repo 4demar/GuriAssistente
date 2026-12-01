@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tela de gerenciamento do modelo local (Requisito 12, 15.3) -->
+    <string name="model_list_empty">Nenhum modelo importado.</string>
+    <string name="model_import_invalid_extension">Formato inválido. Escolha um arquivo .task ou .bin.</string>
+    <string name="model_import_too_large">O arquivo passa do limite de 1,5 GB.</string>
+    <string name="model_import_insufficient_space">Espaço insuficiente. São necessários %1$s livres.</string>
+    <string name="model_import_done">Modelo importado.</string>
+    <string name="model_import_cancelled">Importação cancelada.</string>
+    <string name="model_import_copy_failed">Falha na cópia do arquivo.</string>
+    <string name="model_import_incompatible">Arquivo incompatível com o Guri.</string>
+    <string name="model_import_corrupted">Arquivo corrompido.</string>
+    <string name="model_import_validation_timeout">A validação do modelo excedeu o tempo limite.</string>
+    <string name="model_size_warning">Este arquivo passa do tamanho recomendado de 1,2 GB e pode deixar o Guri mais lento. Importar mesmo assim?</string>
+    <string name="model_delete_confirmation">Excluir o modelo %1$s?</string>
+    <string name="model_deleted">Modelo excluído.</string>
+    <string name="model_operation_failed">Não foi possível concluir a operação.</string>
+    <string name="model_forced_offline_no_model">Modo offline ligado, mas nenhum modelo está ativo. Importe ou ative um modelo.</string>
+    <string name="model_forced_offline_load_failed">Modo offline ligado, mas o modelo não pôde ser carregado.</string>
+</resources>

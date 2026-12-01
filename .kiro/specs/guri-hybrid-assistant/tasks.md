@@ -155,7 +155,7 @@ Plano incremental em Kotlin 2.x para o app Android `br.com.ademar.guri`, seguind
     - Transições de modo, religamento do aviso só após recuperação, offline forçado zerando `noticePending`, níveis 5, 10, 15, 20, 40
     - _Requirements: 6.8, 6.9, 6.11, 6.12, 7.4_
 
-- [~] 7. Checkpoint - Lógica de domínio
+- [x] 7. Checkpoint - Lógica de domínio
   - Ensure all tests pass, ask the user if questions arise.
 
 - [x] 8. Implementar a persistência
@@ -344,79 +344,79 @@ Plano incremental em Kotlin 2.x para o app Android `br.com.ademar.guri`, seguind
     - `@Binds` de `LocalLlmDataSource`, `ModelManager` e `LlmEngineFactory`; `GuriApplication.onTrimMemory` chama `localLlm.onTrimMemory(level)`
     - _Requirements: 7.4, 17.3_
 
-- [ ] 14. Implementar o `HybridAssistantRepositoryImpl`
+- [x] 14. Implementar o `HybridAssistantRepositoryImpl`
   - [x] 14.1 Implementar `CloudDeadline` com `Clock` injetável
     - Orçamento de 5 s que pausa enquanto o `ConfirmationGateway` aguarda resposta
     - _Requirements: 6.3, 16.12_
 
-  - [-] 14.2 Implementar o roteamento completo em `HybridAssistantRepositoryImpl`
+  - [x] 14.2 Implementar o roteamento completo em `HybridAssistantRepositoryImpl`
     - `Mutex` por pedido; persistir a mensagem do usuário; offline forçado sem rede; consentimento recusado → rota local sem rede e `PRIVACY_CONSENT_REQUIRED`; chave ausente/corrompida/inválida com os avisos correspondentes; consulta ao `ConnectivityMonitor`; nuvem com `CloudDeadline` e descarte de conteúdo tardio
     - Em Fallback_Trigger: `FallbackPolicy.onFallbackTrigger` e rota local; rota local com `OfflineIntentParser` → executor (uma vez) ou mensagem de parâmetro inválido, senão modelo local; respostas fixas para sem modelo, falha de carga, falha de geração e limite de chamadas de função
     - Prefixar Fallback_Notice com `consumeNotice`, sanitizar, retornar `Empty` sem persistir quando vazio, persistir a resposta com o modo de origem; exatamente uma `AssistantReply` por pedido; nenhuma exceção escapa e `CancellationException` é relançada
     - _Requirements: 1.1, 1.5, 1.8, 5.3, 5.6, 5.7, 5.9, 6.1, 6.2, 6.3, 6.4, 6.5, 6.8, 6.9, 6.10, 6.11, 6.12, 6.13, 6.14, 6.15, 9.1, 9.3, 9.4, 9.8, 9.9, 10.2, 10.5, 16.5, 16.6, 16.8, 16.10_
 
-  - [ ] 14.3 Escrever testes unitários do `HybridAssistantRepositoryImpl` na JVM com fakes
+  - [x] 14.3 Escrever testes unitários do `HybridAssistantRepositoryImpl` na JVM com fakes
     - Exigido por 17.6: cada causa de fallback, chave ausente e inválida, SSL, consentimento recusado, sem modelo local, falha de geração, limite de chamadas de função, mensagem do usuário mantida na memória
     - _Requirements: 17.4, 17.6, 5.6, 5.7, 6.13, 6.14, 16.5, 16.8_
 
-  - [ ]* 14.4 Escrever teste de propriedade da persona idêntica nos dois cérebros
+  - [x]* 14.4 Escrever teste de propriedade da persona idêntica nos dois cérebros
     - **Property 1: Persona idêntica com sufixo offline apenas acrescentado**
     - **Validates: Requirements 1.1, 1.5**
 
-  - [ ]* 14.5 Escrever teste de propriedade de respostas vazias, com erro ou canceladas
+  - [x]* 14.5 Escrever teste de propriedade de respostas vazias, com erro ou canceladas
     - **Property 4: Respostas vazias, com erro ou canceladas não são faladas nem persistidas**
     - **Validates: Requirements 1.8, 4.8, 10.2**
 
-  - [ ]* 14.6 Escrever teste de propriedade de uma resposta por pedido e do Fallback_Notice
+  - [x]* 14.6 Escrever teste de propriedade de uma resposta por pedido e do Fallback_Notice
     - **Property 6: Uma resposta por pedido e Fallback_Notice só no início de cada período de fallback**
     - **Validates: Requirements 6.4, 6.8, 6.9, 6.15**
 
-  - [ ]* 14.7 Escrever teste de propriedade da recuperação para `ONLINE_CLOUD`
+  - [x]* 14.7 Escrever teste de propriedade da recuperação para `ONLINE_CLOUD`
     - **Property 7: Recuperação para ONLINE_CLOUD em sucesso da nuvem**
     - **Validates: Requirements 6.10, 6.11**
 
-  - [ ]* 14.8 Escrever teste de propriedade do offline forçado
+  - [x]* 14.8 Escrever teste de propriedade do offline forçado
     - **Property 8: Offline forçado nunca consulta rede nem nuvem**
     - **Validates: Requirements 6.12, 16.6**
 
-  - [ ]* 14.9 Escrever teste de propriedade do fluxo de modo
+  - [x]* 14.9 Escrever teste de propriedade do fluxo de modo
     - Coletar `assistantMode` com Turbine
     - **Property 9: Fluxo de modo emite só em mudança**
     - **Validates: Requirements 6.6**
 
-  - [ ]* 14.10 Escrever teste de propriedade de sem rede e timeout em tempo virtual
+  - [x]* 14.10 Escrever teste de propriedade de sem rede e timeout em tempo virtual
     - **Property 10: Sem rede ou timeout nunca usa resposta da nuvem**
     - **Validates: Requirements 6.1, 6.2, 6.3**
 
-  - [ ]* 14.11 Escrever teste de propriedade do encaminhamento ao modelo local
+  - [x]* 14.11 Escrever teste de propriedade do encaminhamento ao modelo local
     - **Property 18: Texto sem intenção vai ao modelo local intacto**
     - **Validates: Requirements 9.3, 9.4, 9.9**
 
-  - [ ]* 14.12 Escrever teste de propriedade do conteúdo do pedido à nuvem
+  - [x]* 14.12 Escrever teste de propriedade do conteúdo do pedido à nuvem
     - **Property 23: Pedido à nuvem contém persona, memória completa e ferramentas**
     - **Validates: Requirements 5.3, 10.5**
 
-  - [ ] 14.13 Criar o módulo Hilt `RepositoryModule`
+  - [x] 14.13 Criar o módulo Hilt `RepositoryModule`
     - `@Binds` de `HybridAssistantRepository`, `ResponseSanitizer`, `OfflineIntentParser` e `Clock`
     - _Requirements: 17.3_
 
-- [ ] 15. Checkpoint - Motor local e repositório híbrido
+- [x] 15. Checkpoint - Motor local e repositório híbrido
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 16. Implementar casos de uso, permissões e ViewModels
-  - [ ] 16.1 Implementar os casos de uso do domínio
+  - [x] 16.1 Implementar os casos de uso do domínio
     - `SendMessageUseCase`, `ClearConversationUseCase`, `ObserveConversationUseCase`, `ObserveAssistantModeUseCase`, `SaveApiKeyUseCase`, `TestApiKeyUseCase`, `RemoveApiKeyUseCase`, `ImportModelUseCase`, `SetActiveModelUseCase`, `DeleteModelUseCase`, `SetForcedOfflineUseCase` (avisa o repositório e dispara a carga sob demanda), `AcceptPrivacyNoticeUseCase`
     - _Requirements: 17.3, 10.9, 11.3, 11.4, 11.7, 12.10, 12.11, 6.12, 7.2, 16.7_
 
-  - [ ] 16.2 Escrever um teste unitário para cada caso de uso
+  - [x] 16.2 Escrever um teste unitário para cada caso de uso
     - Exigido por 17.6
     - _Requirements: 17.6_
 
-  - [ ] 16.3 Implementar `AndroidPermissionManager` e o estado de explicação prévia
+  - [x] 16.3 Implementar `AndroidPermissionManager` e o estado de explicação prévia
     - Activity Result API, uma permissão por pedido, nenhuma na abertura, `POST_NOTIFICATIONS` só em API 33+; explicação de até 200 caracteres com "continuar" e "agora não"; detecção de negação permanente com atalho para as configurações do app; `refresh()` em `ON_START`
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.9, 2.9, 3.7_
 
-  - [ ] 16.4 Implementar `AssistantViewModel`
+  - [-] 16.4 Implementar `AssistantViewModel`
     - Orquestrar STT → `SendMessageUseCase` → TTS; enviar texto aparado uma vez; mensagens de erro de STT (≤ 80 caracteres, ≥ 3 s); microfone desabilitado com foco no texto quando indisponível ou sem permissão; parcial exibido e removido
     - Derivar `voiceState` com `LOADING_MODEL` acima de `PROCESSING`; barge-in por toque, microfone ou wake word (`tts.stop()` e depois `stt.start()`); não falar `Empty`; atalhos e avisos a partir de `ReplyNotice`; confirmação de ligação; aviso de privacidade; integração com wake word e 5 s sem fala
     - Expor só `StateFlow` somente leitura
@@ -430,7 +430,7 @@ Plano incremental em Kotlin 2.x para o app Android `br.com.ademar.guri`, seguind
     - Estados de voz, barge-in, erros de STT, `Empty` sem `speak`, prioridade de `LOADING_MODEL`, confirmação de ligação, aviso de privacidade
     - _Requirements: 2.4, 4.5, 4.6, 4.7, 4.8, 7.3, 16.12_
 
-  - [ ] 16.7 Implementar `ApiKeyViewModel`
+  - [x] 16.7 Implementar `ApiKeyViewModel`
     - Validação, salvar com confirmação, revelar só enquanto pressionado, testar conexão com progresso e controles desabilitados, remover com diálogo, link do AI Studio com erro se não abrir, erros de Keystore
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9, 11.10, 17.5_
 
@@ -438,7 +438,7 @@ Plano incremental em Kotlin 2.x para o app Android `br.com.ademar.guri`, seguind
     - Rejeição mantém a chave salva, controles desabilitados durante o teste, cancelamento da remoção
     - _Requirements: 11.6, 11.7, 11.10_
 
-  - [ ] 16.9 Implementar `ModelManagementViewModel`
+  - [x] 16.9 Implementar `ModelManagementViewModel`
     - Lista com tamanho formatado e data dd/MM/aaaa, total ocupado, pré-verificação e alerta de tamanho, progresso e cancelamento, validação, importação única por vez, ativar, excluir com diálogo, Forced_Offline_Mode, lista vazia
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.7, 12.8, 12.9, 12.10, 12.11, 12.12, 12.13, 12.14, 12.15, 12.16, 15.3, 17.5_
 
@@ -446,7 +446,7 @@ Plano incremental em Kotlin 2.x para o app Android `br.com.ademar.guri`, seguind
     - Alerta acima de 1,2 GB, botão de importar desabilitado, cancelamento, lista vazia com 0 MB
     - _Requirements: 12.12, 12.15, 12.16, 15.3_
 
-  - [ ] 16.11 Implementar `VoiceSettingsViewModel`
+  - [x] 16.11 Implementar `VoiceSettingsViewModel`
     - Alternar palavra de ativação e escuta em segundo plano com checagem de `RECORD_AUDIO` e `POST_NOTIFICATIONS`; iniciar e parar o `WakeWordForegroundService`
     - _Requirements: 3.4, 3.5, 3.6, 3.7, 14.1, 17.5_
 
@@ -455,31 +455,31 @@ Plano incremental em Kotlin 2.x para o app Android `br.com.ademar.guri`, seguind
     - _Requirements: 3.6, 3.7_
 
 - [ ] 17. Implementar a interface em Jetpack Compose
-  - [ ] 17.1 Implementar `GuriTheme`
+  - [~] 17.1 Implementar `GuriTheme`
     - Material 3 escuro e futurista por padrão quando não houver preferência salva, independente do tema do sistema; cores exclusivas por `AssistantMode`
     - _Requirements: 13.1, 13.4_
 
-  - [ ] 17.2 Implementar os componentes `StateIndicator`, `MessageBubble`, `ConfirmationDialog` e `PermissionRationaleDialog`
+  - [~] 17.2 Implementar os componentes `StateIndicator`, `MessageBubble`, `ConfirmationDialog` e `PermissionRationaleDialog`
     - `StateIndicator` com 5 estados, animação pulsante distinta por estado, rótulo de estado e de modo, `contentDescription` atualizado, animação desligada com redução de animações do sistema e retomada sem reinício
     - _Requirements: 7.3, 13.2, 13.3, 13.4, 13.8, 13.9, 14.2, 16.11_
 
-  - [ ] 17.3 Implementar `AssistantScreen` e `PrivacyNoticeDialog`
+  - [~] 17.3 Implementar `AssistantScreen` e `PrivacyNoticeDialog`
     - Lista cronológica com rolagem para a mais recente e estado vazio; transcrição parcial; campo de texto de até 500 caracteres; microfone; toque na tela para barge-in; atalhos (API Key, modelos, instalação de voz, configurações do app); controles para as telas de configuração; mensagens transitórias; diálogo de confirmação de ligação; aviso de privacidade com aceite explícito
     - _Requirements: 2.1, 2.3, 2.5, 2.7, 4.3, 4.5, 13.5, 13.6, 13.7, 13.8, 14.3, 14.4, 16.7, 16.8_
 
-  - [ ] 17.4 Implementar `ApiKeyScreen`
+  - [~] 17.4 Implementar `ApiKeyScreen`
     - Campo de até 256 caracteres, salvar, testar, remover, revelar ao pressionar, progresso, mensagens e link para o AI Studio
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.6, 11.7, 11.8, 11.10, 13.8_
 
-  - [ ] 17.5 Implementar `ModelManagementScreen`
+  - [~] 17.5 Implementar `ModelManagementScreen`
     - Seletor `ACTION_OPEN_DOCUMENT`, alerta de tamanho, progresso com cancelar, lista com modelo ativo, total ocupado, exclusão com diálogo, Forced_Offline_Mode, estado vazio
     - _Requirements: 12.1, 12.2, 12.9, 12.11, 12.12, 12.13, 12.15, 12.16, 15.3, 13.8_
 
-  - [ ] 17.6 Implementar `VoiceSettingsScreen`
+  - [~] 17.6 Implementar `VoiceSettingsScreen`
     - Alternadores de palavra de ativação e escuta em segundo plano, com explicação de permissão
     - _Requirements: 3.5, 3.7, 13.7, 13.8_
 
-  - [ ] 17.7 Implementar `GuriNavHost`, ligar a `MainActivity` e o observador de ciclo de vida
+  - [~] 17.7 Implementar `GuriNavHost`, ligar a `MainActivity` e o observador de ciclo de vida
     - Navegação a partir da `AssistantScreen` em até 2 toques, voltar preservando as mensagens; `ProcessLifecycleOwner` chama `PermissionManager.refresh()` e retoma ou para o `WakeWordDetector` em primeiro e segundo plano
     - _Requirements: 13.7, 14.9, 3.1, 3.4_
 
@@ -500,7 +500,7 @@ Plano incremental em Kotlin 2.x para o app Android `br.com.ademar.guri`, seguind
     - Microbenchmark do parser (≤ 50 ms em 95% de 1.000 execuções); macrobenchmark de carga do modelo, primeiro token, início da fala na nuvem e JankStats para quadros acima de 700 ms
     - _Requirements: 9.7, 15.1, 15.5, 15.6, 15.7, 15.10_
 
-- [ ] 19. Checkpoint final - Executar `./gradlew testDebugUnitTest`
+- [~] 19. Checkpoint final - Executar `./gradlew testDebugUnitTest`
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
