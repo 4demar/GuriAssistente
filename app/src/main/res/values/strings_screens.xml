@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Comuns às telas de configuração (13.7, 13.8) -->
+    <string name="screen_back">Voltar</string>
+    <string name="screen_cancel">Cancelar</string>
+
+    <!-- Tela da API Key (Requisito 11) -->
+    <string name="api_key_screen_title">API Key do Gemini</string>
+    <string name="api_key_field_label">API Key</string>
+    <string name="api_key_field_counter">%1$d/%2$d caracteres</string>
+    <string name="api_key_saved_label">Chave salva</string>
+    <string name="api_key_reveal">Segure para ver</string>
+    <string name="api_key_reveal_description">Mostrar a chave completa enquanto estiver pressionado</string>
+    <string name="api_key_save">Salvar</string>
+    <string name="api_key_test">Testar conexão</string>
+    <string name="api_key_testing">Testando conexão…</string>
+    <string name="api_key_remove">Remover</string>
+    <string name="api_key_remove_title">Remover a chave?</string>
+    <string name="api_key_remove_message">A chave salva será apagada deste aparelho. O modo online só volta com uma nova chave.</string>
+    <string name="api_key_create_link">Criar chave no AI Studio</string>
+
+    <!-- Tela de gerenciamento do modelo local (Requisito 12, 15.3) -->
+    <string name="model_screen_title">Modelo local</string>
+    <string name="model_import">Importar modelo</string>
+    <string name="model_size_warning_title">Arquivo grande</string>
+    <string name="model_size_warning_file">Arquivo: %1$s</string>
+    <string name="model_size_warning_file_with_size">Arquivo: %1$s (%2$s)</string>
+    <string name="model_size_warning_confirm">Importar</string>
+    <string name="model_import_checking">Verificando o arquivo…</string>
+    <string name="model_import_copying">Copiando: %1$d%%</string>
+    <string name="model_import_validating">Validando o modelo…</string>
+    <string name="model_import_cancel">Cancelar importação</string>
+    <string name="model_total_size">Espaço ocupado: %1$s</string>
+    <string name="model_item_size">Tamanho: %1$s</string>
+    <string name="model_item_date">Importado em %1$s</string>
+    <string name="model_active_badge">ativo</string>
+    <string name="model_activate">Ativar</string>
+    <string name="model_delete">Excluir</string>
+    <string name="model_delete_title">Excluir modelo</string>
+    <string name="model_forced_offline_label">Modo offline forçado</string>
+    <string name="model_forced_offline_description">Usa só o modelo do aparelho, mesmo com internet.</string>
+
+    <!-- Tela de configurações de voz (Requisito 3.5, 3.7) -->
+    <string name="voice_settings_title">Voz</string>
+    <string name="voice_wake_word_label">Palavra de ativação</string>
+    <string name="voice_wake_word_description">Chame o Guri dizendo \"Ei, Guri\" ou \"Fala, Guri\" com o app aberto.</string>
+    <string name="voice_background_label">Escuta em segundo plano</string>
+    <string name="voice_background_description">Continua escutando a palavra de ativação com o app fechado. Uma notificação avisa enquanto a escuta estiver ligada.</string>
+</resources>

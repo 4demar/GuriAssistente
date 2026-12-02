@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- State_Indicator: rótulos de estado (13.2), de modo (13.4) e descrição de acessibilidade (13.8) -->
+    <string name="state_idle">Ocioso</string>
+    <string name="state_listening">Ouvindo</string>
+    <string name="state_processing">Processando</string>
+    <string name="state_loading_model">Carregando modelo local</string>
+    <string name="state_speaking">Falando</string>
+    <string name="mode_online_cloud">Online (nuvem)</string>
+    <string name="mode_offline_edge">Offline (no aparelho)</string>
+    <string name="state_indicator_description">Estado: %1$s. Modo: %2$s.</string>
+
+    <!-- Mensagens da conversa (13.5) -->
+    <string name="message_author_user">Você</string>
+    <string name="message_author_guri">Guri</string>
+    <string name="message_description">%1$s disse: %2$s</string>
+
+    <!-- Confirmação de ligação (16.11) -->
+    <string name="call_confirmation_title">Confirmar ligação</string>
+    <string name="call_confirmation_message_named">Ligar para %1$s (%2$s)?</string>
+    <string name="call_confirmation_message_number">Ligar para %1$s?</string>
+    <string name="call_confirmation_confirm">Confirmar</string>
+    <string name="call_confirmation_cancel">Cancelar</string>
+</resources>

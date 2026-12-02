@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tela do assistente (Requisito 13, 2.7, 14.3, 14.4) -->
+    <string name="assistant_screen_title">Guri</string>
+    <string name="assistant_screen_settings_menu">Abrir configurações</string>
+    <string name="assistant_screen_menu_api_key">API Key do Gemini</string>
+    <string name="assistant_screen_menu_models">Modelo local</string>
+    <string name="assistant_screen_menu_voice">Voz e palavra de ativação</string>
+    <string name="assistant_screen_empty">Ainda não há mensagens. Toque no microfone ou digite para falar com o Guri.</string>
+    <string name="assistant_screen_conversation_description">Conversa com o Guri</string>
+    <string name="assistant_screen_partial_description">Ouvindo: %1$s</string>
+    <string name="assistant_screen_input_label">Escreva para o Guri</string>
+    <string name="assistant_screen_input_counter">%1$d/%2$d</string>
+    <string name="assistant_screen_send">Enviar mensagem</string>
+    <string name="assistant_screen_mic_start">Falar com o Guri</string>
+    <string name="assistant_screen_mic_stop">Parar de ouvir</string>
+    <string name="assistant_screen_mic_disabled">Microfone desabilitado</string>
+    <string name="assistant_screen_mic_permission_helper">Voz desabilitada: falta a permissão de microfone.</string>
+    <string name="assistant_screen_mic_unavailable_helper">Reconhecimento de voz indisponível. Use o campo de texto.</string>
+
+    <!-- Atalhos (5.6, 5.7, 6.13, 4.3, 14.4) -->
+    <string name="assistant_screen_shortcut_api_key">Configure a API Key do Gemini.</string>
+    <string name="assistant_screen_shortcut_models">Gerencie o modelo local.</string>
+    <string name="assistant_screen_shortcut_tts">Instale uma voz em português (Brasil).</string>
+    <string name="assistant_screen_shortcut_app_settings">Libere o microfone nas configurações do app.</string>
+    <string name="assistant_screen_shortcut_open">Abrir</string>
+    <string name="assistant_screen_shortcut_dismiss">Dispensar</string>
+    <string name="assistant_screen_shortcut_failed">Não consegui abrir essa tela no seu aparelho.</string>
+
+    <!-- Aviso de privacidade do modo ONLINE_CLOUD (16.7, 16.8) -->
+    <string name="privacy_notice_title">Antes de usar a nuvem</string>
+    <string name="privacy_notice_body_cloud">No modo nuvem (ONLINE_CLOUD), o texto das suas conversas com o Guri é enviado ao Google AI Studio, que roda o Google Gemini.</string>
+    <string name="privacy_notice_body_free_tier">No plano gratuito (free tier), o Google pode usar esses dados para melhorar os produtos dele.</string>
+    <string name="privacy_notice_body_local">No modo local (OFFLINE_EDGE), a conversa é processada no aparelho e nada dela vai para a rede.</string>
+    <string name="privacy_notice_body_decline">Se você não aceitar, o modo nuvem fica indisponível e este aviso volta na próxima vez que o Guri precisar da nuvem.</string>
+    <string name="privacy_notice_accept">Aceitar</string>
+    <string name="privacy_notice_decline">Agora não</string>
+</resources>

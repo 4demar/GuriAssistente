@@ -403,7 +403,7 @@ Plano incremental em Kotlin 2.x para o app Android `br.com.ademar.guri`, seguind
 - [x] 15. Checkpoint - Motor local e repositório híbrido
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 16. Implementar casos de uso, permissões e ViewModels
+- [x] 16. Implementar casos de uso, permissões e ViewModels
   - [x] 16.1 Implementar os casos de uso do domínio
     - `SendMessageUseCase`, `ClearConversationUseCase`, `ObserveConversationUseCase`, `ObserveAssistantModeUseCase`, `SaveApiKeyUseCase`, `TestApiKeyUseCase`, `RemoveApiKeyUseCase`, `ImportModelUseCase`, `SetActiveModelUseCase`, `DeleteModelUseCase`, `SetForcedOfflineUseCase` (avisa o repositório e dispara a carga sob demanda), `AcceptPrivacyNoticeUseCase`
     - _Requirements: 17.3, 10.9, 11.3, 11.4, 11.7, 12.10, 12.11, 6.12, 7.2, 16.7_
@@ -416,7 +416,7 @@ Plano incremental em Kotlin 2.x para o app Android `br.com.ademar.guri`, seguind
     - Activity Result API, uma permissão por pedido, nenhuma na abertura, `POST_NOTIFICATIONS` só em API 33+; explicação de até 200 caracteres com "continuar" e "agora não"; detecção de negação permanente com atalho para as configurações do app; `refresh()` em `ON_START`
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.9, 2.9, 3.7_
 
-  - [-] 16.4 Implementar `AssistantViewModel`
+  - [x] 16.4 Implementar `AssistantViewModel`
     - Orquestrar STT → `SendMessageUseCase` → TTS; enviar texto aparado uma vez; mensagens de erro de STT (≤ 80 caracteres, ≥ 3 s); microfone desabilitado com foco no texto quando indisponível ou sem permissão; parcial exibido e removido
     - Derivar `voiceState` com `LOADING_MODEL` acima de `PROCESSING`; barge-in por toque, microfone ou wake word (`tts.stop()` e depois `stt.start()`); não falar `Empty`; atalhos e avisos a partir de `ReplyNotice`; confirmação de ligação; aviso de privacidade; integração com wake word e 5 s sem fala
     - Expor só `StateFlow` somente leitura
@@ -454,32 +454,32 @@ Plano incremental em Kotlin 2.x para o app Android `br.com.ademar.guri`, seguind
     - Permissão negada mantém desabilitado; desativação para a escuta
     - _Requirements: 3.6, 3.7_
 
-- [ ] 17. Implementar a interface em Jetpack Compose
-  - [~] 17.1 Implementar `GuriTheme`
+- [x] 17. Implementar a interface em Jetpack Compose
+  - [x] 17.1 Implementar `GuriTheme`
     - Material 3 escuro e futurista por padrão quando não houver preferência salva, independente do tema do sistema; cores exclusivas por `AssistantMode`
     - _Requirements: 13.1, 13.4_
 
-  - [~] 17.2 Implementar os componentes `StateIndicator`, `MessageBubble`, `ConfirmationDialog` e `PermissionRationaleDialog`
+  - [x] 17.2 Implementar os componentes `StateIndicator`, `MessageBubble`, `ConfirmationDialog` e `PermissionRationaleDialog`
     - `StateIndicator` com 5 estados, animação pulsante distinta por estado, rótulo de estado e de modo, `contentDescription` atualizado, animação desligada com redução de animações do sistema e retomada sem reinício
     - _Requirements: 7.3, 13.2, 13.3, 13.4, 13.8, 13.9, 14.2, 16.11_
 
-  - [~] 17.3 Implementar `AssistantScreen` e `PrivacyNoticeDialog`
+  - [x] 17.3 Implementar `AssistantScreen` e `PrivacyNoticeDialog`
     - Lista cronológica com rolagem para a mais recente e estado vazio; transcrição parcial; campo de texto de até 500 caracteres; microfone; toque na tela para barge-in; atalhos (API Key, modelos, instalação de voz, configurações do app); controles para as telas de configuração; mensagens transitórias; diálogo de confirmação de ligação; aviso de privacidade com aceite explícito
     - _Requirements: 2.1, 2.3, 2.5, 2.7, 4.3, 4.5, 13.5, 13.6, 13.7, 13.8, 14.3, 14.4, 16.7, 16.8_
 
-  - [~] 17.4 Implementar `ApiKeyScreen`
+  - [x] 17.4 Implementar `ApiKeyScreen`
     - Campo de até 256 caracteres, salvar, testar, remover, revelar ao pressionar, progresso, mensagens e link para o AI Studio
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.6, 11.7, 11.8, 11.10, 13.8_
 
-  - [~] 17.5 Implementar `ModelManagementScreen`
+  - [x] 17.5 Implementar `ModelManagementScreen`
     - Seletor `ACTION_OPEN_DOCUMENT`, alerta de tamanho, progresso com cancelar, lista com modelo ativo, total ocupado, exclusão com diálogo, Forced_Offline_Mode, estado vazio
     - _Requirements: 12.1, 12.2, 12.9, 12.11, 12.12, 12.13, 12.15, 12.16, 15.3, 13.8_
 
-  - [~] 17.6 Implementar `VoiceSettingsScreen`
+  - [x] 17.6 Implementar `VoiceSettingsScreen`
     - Alternadores de palavra de ativação e escuta em segundo plano, com explicação de permissão
     - _Requirements: 3.5, 3.7, 13.7, 13.8_
 
-  - [~] 17.7 Implementar `GuriNavHost`, ligar a `MainActivity` e o observador de ciclo de vida
+  - [x] 17.7 Implementar `GuriNavHost`, ligar a `MainActivity` e o observador de ciclo de vida
     - Navegação a partir da `AssistantScreen` em até 2 toques, voltar preservando as mensagens; `ProcessLifecycleOwner` chama `PermissionManager.refresh()` e retoma ou para o `WakeWordDetector` em primeiro e segundo plano
     - _Requirements: 13.7, 14.9, 3.1, 3.4_
 
@@ -500,7 +500,7 @@ Plano incremental em Kotlin 2.x para o app Android `br.com.ademar.guri`, seguind
     - Microbenchmark do parser (≤ 50 ms em 95% de 1.000 execuções); macrobenchmark de carga do modelo, primeiro token, início da fala na nuvem e JankStats para quadros acima de 700 ms
     - _Requirements: 9.7, 15.1, 15.5, 15.6, 15.7, 15.10_
 
-- [~] 19. Checkpoint final - Executar `./gradlew testDebugUnitTest`
+- [x] 19. Checkpoint final - Executar `./gradlew testDebugUnitTest`
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
