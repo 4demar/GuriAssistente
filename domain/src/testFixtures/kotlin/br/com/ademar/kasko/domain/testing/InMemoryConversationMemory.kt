@@ -1,7 +1,7 @@
-package br.com.ademar.guri.domain.testing
+package br.com.ademar.kasko.domain.testing
 
-import br.com.ademar.guri.domain.model.ChatMessage
-import br.com.ademar.guri.domain.repository.ConversationMemory
+import br.com.ademar.kasko.domain.model.ChatMessage
+import br.com.ademar.kasko.domain.repository.ConversationMemory
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

@@ -1,13 +1,13 @@
-package br.com.ademar.guri.domain.usecase
+package br.com.ademar.kasko.domain.usecase
 
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.domain.model.AssistantReply
-import br.com.ademar.guri.domain.model.ImportPrecheck
-import br.com.ademar.guri.domain.model.LocalModelInfo
-import br.com.ademar.guri.domain.repository.HybridAssistantRepository
-import br.com.ademar.guri.domain.repository.ImportProgress
-import br.com.ademar.guri.domain.repository.ModelManager
-import br.com.ademar.guri.domain.repository.SelectedFile
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.model.AssistantReply
+import br.com.ademar.kasko.domain.model.ImportPrecheck
+import br.com.ademar.kasko.domain.model.LocalModelInfo
+import br.com.ademar.kasko.domain.repository.HybridAssistantRepository
+import br.com.ademar.kasko.domain.repository.ImportProgress
+import br.com.ademar.kasko.domain.repository.ModelManager
+import br.com.ademar.kasko.domain.repository.SelectedFile
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf

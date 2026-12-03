@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.memory.room
+package br.com.ademar.kasko.data.memory.room
 
 import androidx.room.Dao
 import androidx.room.Insert

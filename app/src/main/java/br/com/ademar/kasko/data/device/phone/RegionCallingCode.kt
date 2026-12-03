@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.device.phone
+package br.com.ademar.kasko.data.device.phone
 
 import android.content.Context
 import android.telephony.TelephonyManager

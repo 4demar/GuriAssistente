@@ -1,4 +1,4 @@
-package br.com.ademar.guri.presentation.settings.model
+package br.com.ademar.kasko.presentation.settings.model
 
 import android.content.ContentResolver
 import android.net.Uri
@@ -46,11 +46,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import br.com.ademar.guri.R
-import br.com.ademar.guri.domain.repository.SelectedFile
-import br.com.ademar.guri.presentation.components.MinTouchTarget
-import br.com.ademar.guri.presentation.components.SettingsTopAppBar
-import br.com.ademar.guri.presentation.theme.GuriTheme
+import br.com.ademar.kasko.R
+import br.com.ademar.kasko.domain.repository.SelectedFile
+import br.com.ademar.kasko.presentation.components.MinTouchTarget
+import br.com.ademar.kasko.presentation.components.SettingsTopAppBar
+import br.com.ademar.kasko.presentation.theme.KaskoTheme
 
 /**
  * Tela de gerenciamento do modelo local (Requisito 12, 15.3). Abre o seletor do SAF
@@ -365,7 +365,7 @@ private fun SizeWarningDialog(
 @Preview
 @Composable
 private fun ModelManagementContentPreview() {
-    GuriTheme {
+    KaskoTheme {
         ModelManagementContent(
             state = ModelManagementUiState(
                 models = listOf(

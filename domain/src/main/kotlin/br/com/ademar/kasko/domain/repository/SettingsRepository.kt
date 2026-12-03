@@ -1,6 +1,6 @@
-package br.com.ademar.guri.domain.repository
+package br.com.ademar.kasko.domain.repository
 
-import br.com.ademar.guri.domain.model.SettingsSnapshot
+import br.com.ademar.kasko.domain.model.SettingsSnapshot
 import kotlinx.coroutines.flow.Flow
 
 interface SettingsRepository {

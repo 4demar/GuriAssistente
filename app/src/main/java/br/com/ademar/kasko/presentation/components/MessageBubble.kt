@@ -1,4 +1,4 @@
-package br.com.ademar.guri.presentation.components
+package br.com.ademar.kasko.presentation.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,15 +22,15 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import br.com.ademar.guri.R
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.presentation.assistant.ChatMessageUi
-import br.com.ademar.guri.presentation.theme.GuriTheme
-import br.com.ademar.guri.presentation.theme.guriColors
+import br.com.ademar.kasko.R
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.presentation.assistant.ChatMessageUi
+import br.com.ademar.kasko.presentation.theme.KaskoTheme
+import br.com.ademar.kasko.presentation.theme.kaskoColors
 
 /**
- * Balão de uma mensagem da conversa (13.5): usuário à direita, Guri à esquerda, com cores
- * diferentes. Mensagens do Guri levam o rótulo do autor com um ponto na cor do modo em que foram
+ * Balão de uma mensagem da conversa (13.5): usuário à direita, Kasko à esquerda, com cores
+ * diferentes. Mensagens do Kasko levam o rótulo do autor com um ponto na cor do modo em que foram
  * geradas (13.4). O texto usa `sp` e acompanha a escala de fonte do sistema.
  */
 @Composable
@@ -38,8 +38,8 @@ fun MessageBubble(
     message: ChatMessageUi,
     modifier: Modifier = Modifier,
 ) {
-    val colors = MaterialTheme.guriColors
-    val author = stringResource(if (message.isUser) R.string.message_author_user else R.string.message_author_guri)
+    val colors = MaterialTheme.kaskoColors
+    val author = stringResource(if (message.isUser) R.string.message_author_user else R.string.message_author_kasko)
     val modeLabel = stringResource(message.mode.labelRes())
     val description = if (message.isUser) {
         stringResource(R.string.message_description, author, message.text)
@@ -93,7 +93,7 @@ fun MessageBubble(
 @Preview(showBackground = true, backgroundColor = 0xFF0A0E1A)
 @Composable
 private fun MessageBubblePreview() {
-    GuriTheme {
+    KaskoTheme {
         Column {
             MessageBubble(ChatMessageUi(1, isUser = true, text = "Que horas são?", mode = AssistantMode.ONLINE_CLOUD))
             MessageBubble(ChatMessageUi(2, isUser = false, text = "São 14h30, tchê.", mode = AssistantMode.OFFLINE_EDGE))

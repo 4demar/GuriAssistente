@@ -1,18 +1,18 @@
-package br.com.ademar.guri.data.local.mediapipe
+package br.com.ademar.kasko.data.local.mediapipe
 
-import br.com.ademar.guri.core.coroutines.DispatcherProvider
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.domain.model.ChatMessage
-import br.com.ademar.guri.domain.model.ImportPrecheck
-import br.com.ademar.guri.domain.model.LocalModelInfo
-import br.com.ademar.guri.domain.model.Role
-import br.com.ademar.guri.domain.repository.ImportProgress
-import br.com.ademar.guri.domain.repository.LoadFailureCause
-import br.com.ademar.guri.domain.repository.LocalError
-import br.com.ademar.guri.domain.repository.LocalRequest
-import br.com.ademar.guri.domain.repository.LocalResult
-import br.com.ademar.guri.domain.repository.ModelManager
-import br.com.ademar.guri.domain.repository.SelectedFile
+import br.com.ademar.kasko.core.coroutines.DispatcherProvider
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.model.ChatMessage
+import br.com.ademar.kasko.domain.model.ImportPrecheck
+import br.com.ademar.kasko.domain.model.LocalModelInfo
+import br.com.ademar.kasko.domain.model.Role
+import br.com.ademar.kasko.domain.repository.ImportProgress
+import br.com.ademar.kasko.domain.repository.LoadFailureCause
+import br.com.ademar.kasko.domain.repository.LocalError
+import br.com.ademar.kasko.domain.repository.LocalRequest
+import br.com.ademar.kasko.domain.repository.LocalResult
+import br.com.ademar.kasko.domain.repository.ModelManager
+import br.com.ademar.kasko.domain.repository.SelectedFile
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.async
@@ -296,7 +296,7 @@ class MediaPipeLocalLlmDataSourceTest {
         source.generate(request("tudo bem?", history = history))
 
         assertEquals(
-            "Persona\n\nUsuário: oi\nGuri: olá!\nUsuário: tudo bem?\nGuri:",
+            "Persona\n\nUsuário: oi\nKasko: olá!\nUsuário: tudo bem?\nKasko:",
             factory.created.single().prompts.single(),
         )
     }

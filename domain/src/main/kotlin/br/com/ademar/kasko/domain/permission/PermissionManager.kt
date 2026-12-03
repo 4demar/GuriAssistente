@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.permission
+package br.com.ademar.kasko.domain.permission
 
 import kotlinx.coroutines.flow.StateFlow
 

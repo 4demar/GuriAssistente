@@ -1,47 +1,47 @@
-package br.com.ademar.guri.data.repository
+package br.com.ademar.kasko.data.repository
 
 import app.cash.turbine.Event
 import app.cash.turbine.test
-import br.com.ademar.guri.data.repository.HybridAssistantRepositoryImpl.Companion.CONTEXT_LIMIT_TEXT
-import br.com.ademar.guri.data.repository.HybridAssistantRepositoryImpl.Companion.FALLBACK_NOTICE_TEXT
-import br.com.ademar.guri.data.repository.HybridAssistantRepositoryImpl.Companion.GENERATION_FAILED_TEXT
-import br.com.ademar.guri.data.repository.HybridAssistantRepositoryImpl.Companion.NO_MODEL_TEXT
-import br.com.ademar.guri.domain.logic.MarkdownResponseSanitizer
-import br.com.ademar.guri.domain.logic.ParseResult
-import br.com.ademar.guri.domain.logic.PersonaPrompt
-import br.com.ademar.guri.domain.logic.RegexOfflineIntentParser
-import br.com.ademar.guri.domain.logic.ResponseSanitizer
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.domain.model.AssistantReply
-import br.com.ademar.guri.domain.model.ChatMessage
-import br.com.ademar.guri.domain.model.FallbackCause
-import br.com.ademar.guri.domain.model.NetworkType
-import br.com.ademar.guri.domain.model.ReplyNotice
-import br.com.ademar.guri.domain.model.Role
-import br.com.ademar.guri.domain.model.SettingsSnapshot
-import br.com.ademar.guri.domain.repository.ActionOrigin
-import br.com.ademar.guri.domain.repository.CloudResult
-import br.com.ademar.guri.domain.repository.LoadFailureCause
-import br.com.ademar.guri.domain.repository.LocalError
-import br.com.ademar.guri.domain.repository.LocalResult
-import br.com.ademar.guri.domain.testing.CloudStep
-import br.com.ademar.guri.domain.testing.FakeApiKeyStore
-import br.com.ademar.guri.domain.testing.FakeClock
-import br.com.ademar.guri.domain.testing.FakeCloudLlmDataSource
-import br.com.ademar.guri.domain.testing.FakeConnectivityMonitor
-import br.com.ademar.guri.domain.testing.FakeDeviceActionExecutor
-import br.com.ademar.guri.domain.testing.FakeLocalLlmDataSource
-import br.com.ademar.guri.domain.testing.FakeSettingsRepository
-import br.com.ademar.guri.domain.testing.InMemoryConversationMemory
-import br.com.ademar.guri.domain.testing.TestToolDefinitions
-import br.com.ademar.guri.domain.testing.arb.CLOUD_TIMEOUT_MILLIS
-import br.com.ademar.guri.domain.testing.arb.arbChatHistory
-import br.com.ademar.guri.domain.testing.arb.arbChatText
-import br.com.ademar.guri.domain.testing.arb.arbCloudResult
-import br.com.ademar.guri.domain.testing.arb.arbCloudStep
-import br.com.ademar.guri.domain.testing.arb.arbCloudSteps
-import br.com.ademar.guri.domain.testing.arb.arbMarkdownFreeText
-import br.com.ademar.guri.domain.testing.arb.arbPlainSentence
+import br.com.ademar.kasko.data.repository.HybridAssistantRepositoryImpl.Companion.CONTEXT_LIMIT_TEXT
+import br.com.ademar.kasko.data.repository.HybridAssistantRepositoryImpl.Companion.FALLBACK_NOTICE_TEXT
+import br.com.ademar.kasko.data.repository.HybridAssistantRepositoryImpl.Companion.GENERATION_FAILED_TEXT
+import br.com.ademar.kasko.data.repository.HybridAssistantRepositoryImpl.Companion.NO_MODEL_TEXT
+import br.com.ademar.kasko.domain.logic.MarkdownResponseSanitizer
+import br.com.ademar.kasko.domain.logic.ParseResult
+import br.com.ademar.kasko.domain.logic.PersonaPrompt
+import br.com.ademar.kasko.domain.logic.RegexOfflineIntentParser
+import br.com.ademar.kasko.domain.logic.ResponseSanitizer
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.model.AssistantReply
+import br.com.ademar.kasko.domain.model.ChatMessage
+import br.com.ademar.kasko.domain.model.FallbackCause
+import br.com.ademar.kasko.domain.model.NetworkType
+import br.com.ademar.kasko.domain.model.ReplyNotice
+import br.com.ademar.kasko.domain.model.Role
+import br.com.ademar.kasko.domain.model.SettingsSnapshot
+import br.com.ademar.kasko.domain.repository.ActionOrigin
+import br.com.ademar.kasko.domain.repository.CloudResult
+import br.com.ademar.kasko.domain.repository.LoadFailureCause
+import br.com.ademar.kasko.domain.repository.LocalError
+import br.com.ademar.kasko.domain.repository.LocalResult
+import br.com.ademar.kasko.domain.testing.CloudStep
+import br.com.ademar.kasko.domain.testing.FakeApiKeyStore
+import br.com.ademar.kasko.domain.testing.FakeClock
+import br.com.ademar.kasko.domain.testing.FakeCloudLlmDataSource
+import br.com.ademar.kasko.domain.testing.FakeConnectivityMonitor
+import br.com.ademar.kasko.domain.testing.FakeDeviceActionExecutor
+import br.com.ademar.kasko.domain.testing.FakeLocalLlmDataSource
+import br.com.ademar.kasko.domain.testing.FakeSettingsRepository
+import br.com.ademar.kasko.domain.testing.InMemoryConversationMemory
+import br.com.ademar.kasko.domain.testing.TestToolDefinitions
+import br.com.ademar.kasko.domain.testing.arb.CLOUD_TIMEOUT_MILLIS
+import br.com.ademar.kasko.domain.testing.arb.arbChatHistory
+import br.com.ademar.kasko.domain.testing.arb.arbChatText
+import br.com.ademar.kasko.domain.testing.arb.arbCloudResult
+import br.com.ademar.kasko.domain.testing.arb.arbCloudStep
+import br.com.ademar.kasko.domain.testing.arb.arbCloudSteps
+import br.com.ademar.kasko.domain.testing.arb.arbMarkdownFreeText
+import br.com.ademar.kasko.domain.testing.arb.arbPlainSentence
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
@@ -74,7 +74,7 @@ class HybridAssistantRepositoryPropertyTest {
 
     // ---------- Property 1 ----------
 
-    // Feature: guri-hybrid-assistant, Property 1: Persona idêntica com sufixo offline apenas acrescentado
+    // Feature: kasko-hybrid-assistant, Property 1: Persona idêntica com sufixo offline apenas acrescentado
     @Test
     fun `persona da nuvem e BASE e a do modelo local e BASE mais o sufixo offline`(): Unit = runTest(timeout = TIMEOUT) {
         val turn = arbitrary {
@@ -99,7 +99,7 @@ class HybridAssistantRepositoryPropertyTest {
 
     // ---------- Property 4 ----------
 
-    // Feature: guri-hybrid-assistant, Property 4: Respostas vazias, com erro ou canceladas não são faladas nem persistidas
+    // Feature: kasko-hybrid-assistant, Property 4: Respostas vazias, com erro ou canceladas não são faladas nem persistidas
     @Test
     fun `respostas vazias com erro ou canceladas nao sao faladas nem persistidas`(): Unit = runTest(timeout = TIMEOUT) {
         // Texto sem intenção: o turno sempre chega ao modelo (nuvem ou local).
@@ -153,7 +153,7 @@ class HybridAssistantRepositoryPropertyTest {
 
     // ---------- Property 6 ----------
 
-    // Feature: guri-hybrid-assistant, Property 6: Uma resposta por pedido e Fallback_Notice só no início de cada período de fallback
+    // Feature: kasko-hybrid-assistant, Property 6: Uma resposta por pedido e Fallback_Notice só no início de cada período de fallback
     @Test
     fun `uma resposta por pedido e Fallback_Notice so na primeira resposta de cada periodo de fallback`(): Unit =
         runTest(timeout = TIMEOUT) {
@@ -177,7 +177,7 @@ class HybridAssistantRepositoryPropertyTest {
 
     // ---------- Property 7 ----------
 
-    // Feature: guri-hybrid-assistant, Property 7: Recuperação para ONLINE_CLOUD em sucesso da nuvem
+    // Feature: kasko-hybrid-assistant, Property 7: Recuperação para ONLINE_CLOUD em sucesso da nuvem
     @Test
     fun `sucesso da nuvem apos periodo offline volta a ONLINE_CLOUD antes da entrega e sem aviso`(): Unit =
         runTest(timeout = TIMEOUT) {
@@ -214,7 +214,7 @@ class HybridAssistantRepositoryPropertyTest {
 
     // ---------- Property 8 ----------
 
-    // Feature: guri-hybrid-assistant, Property 8: Offline forçado nunca consulta rede nem nuvem
+    // Feature: kasko-hybrid-assistant, Property 8: Offline forçado nunca consulta rede nem nuvem
     @Test
     fun `offline forcado nunca consulta rede nem nuvem e nunca da aviso`(): Unit = runTest(timeout = TIMEOUT) {
         val turn = arbitrary {
@@ -255,7 +255,7 @@ class HybridAssistantRepositoryPropertyTest {
 
     // ---------- Property 9 ----------
 
-    // Feature: guri-hybrid-assistant, Property 9: Fluxo de modo emite só em mudança
+    // Feature: kasko-hybrid-assistant, Property 9: Fluxo de modo emite só em mudança
     @Test
     fun `fluxo de modo nunca emite dois valores iguais seguidos`(): Unit = runTest(timeout = TIMEOUT) {
         checkAll(ITERATIONS, Arb.list(arbEvent(), 1..15)) { events ->
@@ -275,7 +275,7 @@ class HybridAssistantRepositoryPropertyTest {
 
     // ---------- Property 10 ----------
 
-    // Feature: guri-hybrid-assistant, Property 10: Sem rede ou timeout nunca usa resposta da nuvem
+    // Feature: kasko-hybrid-assistant, Property 10: Sem rede ou timeout nunca usa resposta da nuvem
     @Test
     fun `sem rede validada a nuvem nao e chamada`(): Unit = runTest(timeout = TIMEOUT) {
         val offlineStatus = Arb.enum<NetworkType>()
@@ -292,7 +292,7 @@ class HybridAssistantRepositoryPropertyTest {
         }
     }
 
-    // Feature: guri-hybrid-assistant, Property 10: Sem rede ou timeout nunca usa resposta da nuvem
+    // Feature: kasko-hybrid-assistant, Property 10: Sem rede ou timeout nunca usa resposta da nuvem
     @Test
     fun `nuvem acima do Cloud_Timeout responde pelo local e descarta o conteudo tardio`(): Unit =
         runTest(timeout = TIMEOUT) {
@@ -321,7 +321,7 @@ class HybridAssistantRepositoryPropertyTest {
 
     // ---------- Property 18 ----------
 
-    // Feature: guri-hybrid-assistant, Property 18: Texto sem intenção vai ao modelo local intacto
+    // Feature: kasko-hybrid-assistant, Property 18: Texto sem intenção vai ao modelo local intacto
     @Test
     fun `texto sem intencao chega intacto ao modelo local e acao valida executa uma vez sem o modelo`(): Unit =
         runTest(timeout = TIMEOUT) {
@@ -357,7 +357,7 @@ class HybridAssistantRepositoryPropertyTest {
 
     // ---------- Property 23 ----------
 
-    // Feature: guri-hybrid-assistant, Property 23: Pedido à nuvem contém persona, memória completa e ferramentas
+    // Feature: kasko-hybrid-assistant, Property 23: Pedido à nuvem contém persona, memória completa e ferramentas
     @Test
     fun `pedido a nuvem leva persona memoria completa em ordem e uma ferramenta por acao`(): Unit =
         runTest(timeout = TIMEOUT) {

@@ -1,6 +1,6 @@
-package br.com.ademar.guri.domain.usecase
+package br.com.ademar.kasko.domain.usecase
 
-import br.com.ademar.guri.domain.repository.ModelManager
+import br.com.ademar.kasko.domain.repository.ModelManager
 
 /**
  * Exclui um modelo depois da confirmação no diálogo (12.11). O [ModelManager] descarrega o

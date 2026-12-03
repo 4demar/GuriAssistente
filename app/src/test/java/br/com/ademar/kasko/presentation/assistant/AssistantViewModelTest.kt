@@ -1,34 +1,34 @@
-package br.com.ademar.guri.presentation.assistant
+package br.com.ademar.kasko.presentation.assistant
 
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.domain.model.AssistantReply
-import br.com.ademar.guri.domain.model.CallTarget
-import br.com.ademar.guri.domain.model.ReplyNotice
-import br.com.ademar.guri.domain.model.SettingsSnapshot
-import br.com.ademar.guri.domain.model.VoiceState
-import br.com.ademar.guri.domain.permission.AppPermission
-import br.com.ademar.guri.domain.permission.PermissionManager
-import br.com.ademar.guri.domain.permission.PermissionStatus
-import br.com.ademar.guri.domain.repository.ConfirmationOutcome
-import br.com.ademar.guri.domain.repository.HybridAssistantRepository
-import br.com.ademar.guri.domain.testing.FakeConfirmationGateway
-import br.com.ademar.guri.domain.testing.FakeSettingsRepository
-import br.com.ademar.guri.domain.testing.InMemoryConversationMemory
-import br.com.ademar.guri.domain.usecase.AcceptPrivacyNoticeUseCase
-import br.com.ademar.guri.domain.usecase.ObserveAssistantModeUseCase
-import br.com.ademar.guri.domain.usecase.ObserveConversationUseCase
-import br.com.ademar.guri.domain.usecase.ObserveLocalModelLoadingUseCase
-import br.com.ademar.guri.domain.usecase.ObserveSettingsUseCase
-import br.com.ademar.guri.domain.usecase.SendMessageUseCase
-import br.com.ademar.guri.domain.voice.SttEngine
-import br.com.ademar.guri.domain.voice.SttEvent
-import br.com.ademar.guri.domain.voice.TtsEngine
-import br.com.ademar.guri.domain.voice.TtsInitResult
-import br.com.ademar.guri.domain.voice.TtsState
-import br.com.ademar.guri.domain.voice.VoiceInfo
-import br.com.ademar.guri.domain.voice.WakePhrase
-import br.com.ademar.guri.domain.voice.WakeWordControl
-import br.com.ademar.guri.domain.voice.WakeWordDetector
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.model.AssistantReply
+import br.com.ademar.kasko.domain.model.CallTarget
+import br.com.ademar.kasko.domain.model.ReplyNotice
+import br.com.ademar.kasko.domain.model.SettingsSnapshot
+import br.com.ademar.kasko.domain.model.VoiceState
+import br.com.ademar.kasko.domain.permission.AppPermission
+import br.com.ademar.kasko.domain.permission.PermissionManager
+import br.com.ademar.kasko.domain.permission.PermissionStatus
+import br.com.ademar.kasko.domain.repository.ConfirmationOutcome
+import br.com.ademar.kasko.domain.repository.HybridAssistantRepository
+import br.com.ademar.kasko.domain.testing.FakeConfirmationGateway
+import br.com.ademar.kasko.domain.testing.FakeSettingsRepository
+import br.com.ademar.kasko.domain.testing.InMemoryConversationMemory
+import br.com.ademar.kasko.domain.usecase.AcceptPrivacyNoticeUseCase
+import br.com.ademar.kasko.domain.usecase.ObserveAssistantModeUseCase
+import br.com.ademar.kasko.domain.usecase.ObserveConversationUseCase
+import br.com.ademar.kasko.domain.usecase.ObserveLocalModelLoadingUseCase
+import br.com.ademar.kasko.domain.usecase.ObserveSettingsUseCase
+import br.com.ademar.kasko.domain.usecase.SendMessageUseCase
+import br.com.ademar.kasko.domain.voice.SttEngine
+import br.com.ademar.kasko.domain.voice.SttEvent
+import br.com.ademar.kasko.domain.voice.TtsEngine
+import br.com.ademar.kasko.domain.voice.TtsInitResult
+import br.com.ademar.kasko.domain.voice.TtsState
+import br.com.ademar.kasko.domain.voice.VoiceInfo
+import br.com.ademar.kasko.domain.voice.WakePhrase
+import br.com.ademar.kasko.domain.voice.WakeWordControl
+import br.com.ademar.kasko.domain.voice.WakeWordDetector
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -172,7 +172,7 @@ class AssistantViewModelTest {
         assertTrue("wake.start" in calls)
         calls.clear()
 
-        wakeWord.detections.emit(WakePhrase.EI_GURI)
+        wakeWord.detections.emit(WakePhrase.EI_KASKO)
         runCurrent()
         assertEquals(listOf("tts.stop", "wake.pause", "stt.start(false,5000)"), calls)
         assertEquals(VoiceState.LISTENING, vm.state.value.voiceState)

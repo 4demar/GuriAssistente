@@ -1,17 +1,17 @@
-package br.com.ademar.guri.di
+package br.com.ademar.kasko.di
 
-import br.com.ademar.guri.core.coroutines.DispatcherProvider
-import br.com.ademar.guri.data.local.mediapipe.LlmEngineFactory
-import br.com.ademar.guri.data.local.mediapipe.LocalModelConfig
-import br.com.ademar.guri.data.local.mediapipe.MediaPipeLlmEngineFactory
-import br.com.ademar.guri.data.local.mediapipe.MediaPipeLocalLlmDataSource
-import br.com.ademar.guri.data.model.manager.ContentResolverModelFileSource
-import br.com.ademar.guri.data.model.manager.FilesDirStorageInfo
-import br.com.ademar.guri.data.model.manager.ModelFileSource
-import br.com.ademar.guri.data.model.manager.ModelManagerImpl
-import br.com.ademar.guri.data.model.manager.StorageInfo
-import br.com.ademar.guri.domain.repository.LocalLlmDataSource
-import br.com.ademar.guri.domain.repository.ModelManager
+import br.com.ademar.kasko.core.coroutines.DispatcherProvider
+import br.com.ademar.kasko.data.local.mediapipe.LlmEngineFactory
+import br.com.ademar.kasko.data.local.mediapipe.LocalModelConfig
+import br.com.ademar.kasko.data.local.mediapipe.MediaPipeLlmEngineFactory
+import br.com.ademar.kasko.data.local.mediapipe.MediaPipeLocalLlmDataSource
+import br.com.ademar.kasko.data.model.manager.ContentResolverModelFileSource
+import br.com.ademar.kasko.data.model.manager.FilesDirStorageInfo
+import br.com.ademar.kasko.data.model.manager.ModelFileSource
+import br.com.ademar.kasko.data.model.manager.ModelManagerImpl
+import br.com.ademar.kasko.data.model.manager.StorageInfo
+import br.com.ademar.kasko.domain.repository.LocalLlmDataSource
+import br.com.ademar.kasko.domain.repository.ModelManager
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -24,7 +24,7 @@ import javax.inject.Singleton
  * (Requisitos 7.4, 17.3).
  *
  * [LocalLlmDataSource] precisa ser único no processo: guarda o motor carregado e recebe
- * `onTrimMemory` da `GuriApplication`. Por isso é provido com `@Singleton`. O ciclo
+ * `onTrimMemory` da `KaskoApplication`. Por isso é provido com `@Singleton`. O ciclo
  * [MediaPipeLocalLlmDataSource] → [ModelManager] → [LocalLlmDataSource] é quebrado em
  * [ModelManagerImpl] com `dagger.Lazy`.
  */

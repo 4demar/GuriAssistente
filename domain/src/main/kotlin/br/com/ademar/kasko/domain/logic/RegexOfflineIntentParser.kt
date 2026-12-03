@@ -1,13 +1,13 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.core.text.TextNormalizer
-import br.com.ademar.guri.domain.logic.DeviceActionValidator.PARAM_APP_NAME
-import br.com.ademar.guri.domain.logic.DeviceActionValidator.PARAM_CONTACT
-import br.com.ademar.guri.domain.logic.DeviceActionValidator.PARAM_DURATION
-import br.com.ademar.guri.domain.logic.DeviceActionValidator.PARAM_HOUR
-import br.com.ademar.guri.domain.logic.DeviceActionValidator.PARAM_MINUTE
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.SettingsScreen
+import br.com.ademar.kasko.core.text.TextNormalizer
+import br.com.ademar.kasko.domain.logic.DeviceActionValidator.PARAM_APP_NAME
+import br.com.ademar.kasko.domain.logic.DeviceActionValidator.PARAM_CONTACT
+import br.com.ademar.kasko.domain.logic.DeviceActionValidator.PARAM_DURATION
+import br.com.ademar.kasko.domain.logic.DeviceActionValidator.PARAM_HOUR
+import br.com.ademar.kasko.domain.logic.DeviceActionValidator.PARAM_MINUTE
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.SettingsScreen
 import java.time.LocalDateTime
 
 /**
@@ -235,7 +235,7 @@ class RegexOfflineIntentParser : OfflineIntentParser {
         private val TIME_QUESTION = Regex(
             listOf(
                 "\\bque horas? (?:sao|e|eh|tem)\\b",
-                "^(?:(?:guri )?(?:me )?(?:diz|diga|fala|fale) )?que horas$",
+                "^(?:(?:(?:kasko|casco|kasco|casko) )?(?:me )?(?:diz|diga|fala|fale) )?que horas$",
                 "\\b(?:diz|diga|fala|fale|informa|informe) (?:a|as) horas?\\b",
                 "\\bqual (?:e )?a hora\\b",
                 "\\b(?:hora|horario) (?:certa|certo|atual)\\b",
@@ -277,7 +277,7 @@ class RegexOfflineIntentParser : OfflineIntentParser {
         )
 
         private val OPEN_APP = Regex(
-            "^(?:(?:ok|ei|oi|hey) )?(?:guri )?(?:por favor )?" +
+            "^(?:(?:ok|ei|oi|hey) )?(?:(?:kasko|casco|kasco|casko) )?(?:por favor )?" +
                 "(?:(?:voce )?(?:pode|poderia|podia|consegue|quero|queria|preciso|gostaria de|vamos|bora) )?(?:me )?" +
                 "(?:abre|abra|abrir|inicia|inicie|iniciar|executa|execute|executar|lanca|lance)\\b" +
                 "(?: (?:o|a)\\b)?(?: (?:app|aplicativo)\\b(?: (?:do|da|de)\\b)?)?(.*)$",

@@ -1,4 +1,4 @@
-package br.com.ademar.guri.voice.stt
+package br.com.ademar.kasko.voice.stt
 
 import android.content.Context
 import android.content.Intent
@@ -13,10 +13,10 @@ import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import androidx.annotation.MainThread
 import androidx.annotation.RequiresApi
-import br.com.ademar.guri.core.log.SafeLogger
-import br.com.ademar.guri.domain.voice.SttEngine
-import br.com.ademar.guri.domain.voice.SttErrorType
-import br.com.ademar.guri.domain.voice.SttEvent
+import br.com.ademar.kasko.core.log.SafeLogger
+import br.com.ademar.kasko.domain.voice.SttEngine
+import br.com.ademar.kasko.domain.voice.SttErrorType
+import br.com.ademar.kasko.domain.voice.SttEvent
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow

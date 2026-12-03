@@ -1,7 +1,7 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.testing.arb.BRAZIL_COUNTRY_CODE
-import br.com.ademar.guri.domain.testing.arb.arbPhoneSample
+import br.com.ademar.kasko.domain.testing.arb.BRAZIL_COUNTRY_CODE
+import br.com.ademar.kasko.domain.testing.arb.arbPhoneSample
 import io.kotest.common.ExperimentalKotest
 import io.kotest.property.PropTestConfig
 import io.kotest.property.checkAll
@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.net.URI
 
-// Feature: guri-hybrid-assistant, Property 20: Normalização do número para WhatsApp
+// Feature: kasko-hybrid-assistant, Property 20: Normalização do número para WhatsApp
 /**
  * **Validates: Requirements 8.11**
  */

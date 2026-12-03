@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.model
+package br.com.ademar.kasko.domain.model
 
 enum class AssistantMode { ONLINE_CLOUD, OFFLINE_EDGE }
 

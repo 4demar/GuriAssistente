@@ -1,16 +1,16 @@
-package br.com.ademar.guri.data.local.mediapipe
+package br.com.ademar.kasko.data.local.mediapipe
 
-import br.com.ademar.guri.core.coroutines.DispatcherProvider
-import br.com.ademar.guri.domain.logic.TrimMemoryPolicy
-import br.com.ademar.guri.domain.model.ImportPrecheck
-import br.com.ademar.guri.domain.model.LocalModelInfo
-import br.com.ademar.guri.domain.repository.ImportProgress
-import br.com.ademar.guri.domain.repository.LoadFailureCause
-import br.com.ademar.guri.domain.repository.LocalError
-import br.com.ademar.guri.domain.repository.LocalRequest
-import br.com.ademar.guri.domain.repository.LocalResult
-import br.com.ademar.guri.domain.repository.ModelManager
-import br.com.ademar.guri.domain.repository.SelectedFile
+import br.com.ademar.kasko.core.coroutines.DispatcherProvider
+import br.com.ademar.kasko.domain.logic.TrimMemoryPolicy
+import br.com.ademar.kasko.domain.model.ImportPrecheck
+import br.com.ademar.kasko.domain.model.LocalModelInfo
+import br.com.ademar.kasko.domain.repository.ImportProgress
+import br.com.ademar.kasko.domain.repository.LoadFailureCause
+import br.com.ademar.kasko.domain.repository.LocalError
+import br.com.ademar.kasko.domain.repository.LocalRequest
+import br.com.ademar.kasko.domain.repository.LocalResult
+import br.com.ademar.kasko.domain.repository.ModelManager
+import br.com.ademar.kasko.domain.repository.SelectedFile
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.choice
@@ -167,7 +167,7 @@ class MediaPipeLocalLlmDataSourcePropertyTest {
 
     private fun request(text: String) = LocalRequest(systemInstruction = "Persona", history = emptyList(), userMessage = text)
 
-    // Feature: guri-hybrid-assistant, Property 14: Mapeamento de onTrimMemory
+    // Feature: kasko-hybrid-assistant, Property 14: Mapeamento de onTrimMemory
     @Test
     fun property14_trimMemoryMappingAndDeferredUnload(): Unit = runTest(timeout = 120.seconds) {
         checkAll(200, Arb.list(arbOp, 1..30)) { ops ->
@@ -242,7 +242,7 @@ class MediaPipeLocalLlmDataSourcePropertyTest {
         }
     }
 
-    // Feature: guri-hybrid-assistant, Property 15: Carga única para pedidos concorrentes
+    // Feature: kasko-hybrid-assistant, Property 15: Carga única para pedidos concorrentes
     @Test
     fun property15_concurrentRequestsShareSingleLoad(): Unit = runTest(timeout = 120.seconds) {
         checkAll(
@@ -294,7 +294,7 @@ class MediaPipeLocalLlmDataSourcePropertyTest {
     private companion object {
         const val MAX_DRAIN_ROUNDS = 200
 
-        /** Linha `Usuário: <msg>` imediatamente antes do sufixo `Guri:` do prompt. */
+        /** Linha `Usuário: <msg>` imediatamente antes do sufixo `Kasko:` do prompt. */
         fun userMessageOf(prompt: String): String = prompt.lines().dropLast(1).last().removePrefix("Usuário: ")
     }
 }

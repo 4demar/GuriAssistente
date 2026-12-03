@@ -1,8 +1,8 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.core.text.TextNormalizer
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.SettingsScreen
+import br.com.ademar.kasko.core.text.TextNormalizer
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.SettingsScreen
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.choice
@@ -251,7 +251,7 @@ object PhraseGenerator {
     private val COMBINING_MARKS = Regex("\\p{M}+")
 
     private fun decorate(text: String, r: Random): String {
-        val prefix = if (r.nextInt(4) == 0) listOf("Guri, ", "Ei Guri, ", "guri ").pick(r) else ""
+        val prefix = if (r.nextInt(4) == 0) listOf("Kasko, ", "Ei Kasko, ", "kasko ").pick(r) else ""
         val suffix = listOf("", "", "?", "!", ".").pick(r)
         return varyCase(varyAccents(prefix + text + suffix, r), r)
     }

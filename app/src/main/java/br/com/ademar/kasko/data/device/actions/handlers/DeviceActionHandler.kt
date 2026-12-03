@@ -1,7 +1,7 @@
-package br.com.ademar.guri.data.device.actions.handlers
+package br.com.ademar.kasko.data.device.actions.handlers
 
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.DeviceActionResult
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.DeviceActionResult
 
 /**
  * Executa um tipo de [DeviceAction] no Android e devolve um [DeviceActionResult] estruturado

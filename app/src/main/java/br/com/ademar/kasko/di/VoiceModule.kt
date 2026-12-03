@@ -1,15 +1,15 @@
-package br.com.ademar.guri.di
+package br.com.ademar.kasko.di
 
 import android.content.Context
-import br.com.ademar.guri.core.log.SafeLogger
-import br.com.ademar.guri.domain.voice.SttEngine
-import br.com.ademar.guri.domain.voice.TtsEngine
-import br.com.ademar.guri.domain.voice.WakeWordDetector
-import br.com.ademar.guri.voice.service.AndroidWakeWordServiceController
-import br.com.ademar.guri.voice.service.WakeWordServiceController
-import br.com.ademar.guri.voice.stt.AndroidSttEngine
-import br.com.ademar.guri.voice.tts.AndroidTtsEngine
-import br.com.ademar.guri.voice.wakeword.SpeechWakeWordDetector
+import br.com.ademar.kasko.core.log.SafeLogger
+import br.com.ademar.kasko.domain.voice.SttEngine
+import br.com.ademar.kasko.domain.voice.TtsEngine
+import br.com.ademar.kasko.domain.voice.WakeWordDetector
+import br.com.ademar.kasko.voice.service.AndroidWakeWordServiceController
+import br.com.ademar.kasko.voice.service.WakeWordServiceController
+import br.com.ademar.kasko.voice.stt.AndroidSttEngine
+import br.com.ademar.kasko.voice.tts.AndroidTtsEngine
+import br.com.ademar.kasko.voice.wakeword.SpeechWakeWordDetector
 import dagger.Binds
 import dagger.Module
 import dagger.Provides

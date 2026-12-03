@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.model
+package br.com.ademar.kasko.domain.model
 
 /** As 12 Device_Actions suportadas (8.1); `toolName` é o nome da função no Function Calling. */
 sealed interface DeviceAction {

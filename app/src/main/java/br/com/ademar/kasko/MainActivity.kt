@@ -1,4 +1,4 @@
-package br.com.ademar.guri
+package br.com.ademar.kasko
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -7,14 +7,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import br.com.ademar.guri.presentation.navigation.GuriNavHost
-import br.com.ademar.guri.presentation.permissions.ActivityPermissionRequestHost
-import br.com.ademar.guri.presentation.permissions.AndroidPermissionManager
-import br.com.ademar.guri.presentation.theme.GuriTheme
+import br.com.ademar.kasko.presentation.navigation.KaskoNavHost
+import br.com.ademar.kasko.presentation.permissions.ActivityPermissionRequestHost
+import br.com.ademar.kasko.presentation.permissions.AndroidPermissionManager
+import br.com.ademar.kasko.presentation.theme.KaskoTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
-/** Activity única do app: hospeda a navegação Compose ([GuriNavHost]). */
+/** Activity única do app: hospeda a navegação Compose ([KaskoNavHost]). */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
@@ -28,9 +28,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             // Sem preferência salva o tema é escuro, independente do sistema (13.1).
-            GuriTheme {
+            KaskoTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    GuriNavHost(permissionManager = permissionManager)
+                    KaskoNavHost(permissionManager = permissionManager)
                 }
             }
         }

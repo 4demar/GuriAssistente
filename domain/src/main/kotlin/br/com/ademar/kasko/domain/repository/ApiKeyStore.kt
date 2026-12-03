@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.repository
+package br.com.ademar.kasko.domain.repository
 
 import kotlinx.coroutines.flow.Flow
 

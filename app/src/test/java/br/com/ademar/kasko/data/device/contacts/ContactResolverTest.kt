@@ -1,11 +1,11 @@
-package br.com.ademar.guri.data.device.contacts
+package br.com.ademar.kasko.data.device.contacts
 
-import br.com.ademar.guri.core.log.LogSink
-import br.com.ademar.guri.core.log.SafeLogger
-import br.com.ademar.guri.data.device.PermissionChecker
-import br.com.ademar.guri.domain.model.CallTarget
-import br.com.ademar.guri.domain.model.DeviceActionResult
-import br.com.ademar.guri.domain.model.FailureReason
+import br.com.ademar.kasko.core.log.LogSink
+import br.com.ademar.kasko.core.log.SafeLogger
+import br.com.ademar.kasko.data.device.PermissionChecker
+import br.com.ademar.kasko.domain.model.CallTarget
+import br.com.ademar.kasko.domain.model.DeviceActionResult
+import br.com.ademar.kasko.domain.model.FailureReason
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue

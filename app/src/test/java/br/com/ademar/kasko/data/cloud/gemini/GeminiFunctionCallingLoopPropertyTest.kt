@@ -1,15 +1,15 @@
-package br.com.ademar.guri.data.cloud.gemini
+package br.com.ademar.kasko.data.cloud.gemini
 
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.domain.model.ChatMessage
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.Role
-import br.com.ademar.guri.domain.repository.ActionOrigin
-import br.com.ademar.guri.domain.repository.CloudRequest
-import br.com.ademar.guri.domain.repository.CloudResult
-import br.com.ademar.guri.domain.testing.FakeDeviceActionExecutor
-import br.com.ademar.guri.domain.testing.arb.arbDeviceAction
-import br.com.ademar.guri.domain.testing.arb.arbPlainSentence
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.model.ChatMessage
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.Role
+import br.com.ademar.kasko.domain.repository.ActionOrigin
+import br.com.ademar.kasko.domain.repository.CloudRequest
+import br.com.ademar.kasko.domain.repository.CloudResult
+import br.com.ademar.kasko.domain.testing.FakeDeviceActionExecutor
+import br.com.ademar.kasko.domain.testing.arb.arbDeviceAction
+import br.com.ademar.kasko.domain.testing.arb.arbPlainSentence
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
@@ -95,7 +95,7 @@ class GeminiFunctionCallingLoopPropertyTest {
 
     private val request = CloudRequest(
         apiKey = "chave-secreta",
-        systemInstruction = "Você é o Guri.",
+        systemInstruction = "Você é o Kasko.",
         history = listOf(
             ChatMessage(role = Role.USER, text = "oi", timestampMillis = 1, mode = AssistantMode.ONLINE_CLOUD),
             ChatMessage(role = Role.ASSISTANT, text = "E aí!", timestampMillis = 2, mode = AssistantMode.ONLINE_CLOUD),
@@ -141,7 +141,7 @@ class GeminiFunctionCallingLoopPropertyTest {
 
     private fun JsonObject.contents() = getValue("contents").jsonArray.map { it.jsonObject }
 
-    // Feature: guri-hybrid-assistant, Property 22: Laço de Function Calling limitado e nomes desconhecidos não executados
+    // Feature: kasko-hybrid-assistant, Property 22: Laço de Function Calling limitado e nomes desconhecidos não executados
     /**
      * Para qualquer sequência simulada de respostas com chamadas de função (nomes conhecidos e
      * desconhecidos), o executor só é chamado para nomes das Tool_Definitions, nunca mais de 5

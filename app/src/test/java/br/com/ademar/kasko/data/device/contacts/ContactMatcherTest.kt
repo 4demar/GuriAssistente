@@ -1,8 +1,8 @@
-package br.com.ademar.guri.data.device.contacts
+package br.com.ademar.kasko.data.device.contacts
 
-import br.com.ademar.guri.core.text.TextNormalizer
-import br.com.ademar.guri.domain.model.CallTarget
-import br.com.ademar.guri.domain.model.Candidate
+import br.com.ademar.kasko.core.text.TextNormalizer
+import br.com.ademar.kasko.domain.model.CallTarget
+import br.com.ademar.kasko.domain.model.Candidate
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.bind
 import io.kotest.property.arbitrary.element

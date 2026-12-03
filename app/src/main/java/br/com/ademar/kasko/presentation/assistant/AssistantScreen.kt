@@ -1,4 +1,4 @@
-package br.com.ademar.guri.presentation.assistant
+package br.com.ademar.kasko.presentation.assistant
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -80,16 +80,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import br.com.ademar.guri.R
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.domain.model.VoiceState
-import br.com.ademar.guri.presentation.components.ConfirmationDialog
-import br.com.ademar.guri.presentation.components.MessageBubble
-import br.com.ademar.guri.presentation.components.MinTouchTarget
-import br.com.ademar.guri.presentation.components.StateIndicator
-import br.com.ademar.guri.presentation.permissions.appSettingsIntent
-import br.com.ademar.guri.presentation.privacy.PrivacyNoticeDialog
-import br.com.ademar.guri.presentation.theme.GuriTheme
+import br.com.ademar.kasko.R
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.model.VoiceState
+import br.com.ademar.kasko.presentation.components.ConfirmationDialog
+import br.com.ademar.kasko.presentation.components.MessageBubble
+import br.com.ademar.kasko.presentation.components.MinTouchTarget
+import br.com.ademar.kasko.presentation.components.StateIndicator
+import br.com.ademar.kasko.presentation.permissions.appSettingsIntent
+import br.com.ademar.kasko.presentation.privacy.PrivacyNoticeDialog
+import br.com.ademar.kasko.presentation.theme.KaskoTheme
 import kotlinx.coroutines.launch
 
 /**
@@ -129,7 +129,7 @@ fun AssistantScreen(
                 // 4.3: tela do sistema para instalar dados de voz.
                 UiShortcut.INSTALL_TTS_DATA ->
                     context.tryStartActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA))
-                // 14.4: configurações do Guri no sistema.
+                // 14.4: configurações do Kasko no sistema.
                 UiShortcut.APP_SETTINGS -> context.tryStartActivity(appSettingsIntent(context.packageName))
             }
             if (!opened) scope.launch { snackbarHostState.showSnackbar(openFailedText) }
@@ -546,7 +546,7 @@ private val MoreVertIcon: ImageVector by lazy {
 @Preview(showBackground = true, backgroundColor = 0xFF0A0E1A)
 @Composable
 private fun AssistantContentPreview() {
-    GuriTheme {
+    KaskoTheme {
         AssistantContent(
             state = AssistantUiState(
                 voiceState = VoiceState.LISTENING,
@@ -579,7 +579,7 @@ private fun AssistantContentPreview() {
 @Preview(showBackground = true, backgroundColor = 0xFF0A0E1A)
 @Composable
 private fun AssistantContentEmptyPreview() {
-    GuriTheme {
+    KaskoTheme {
         AssistantContent(
             state = AssistantUiState(micEnabled = false, micDisabledReason = MicDisabledReason.PERMISSION),
             onInputChanged = {},

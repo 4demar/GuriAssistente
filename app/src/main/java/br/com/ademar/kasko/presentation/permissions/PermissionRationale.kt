@@ -1,8 +1,8 @@
-package br.com.ademar.guri.presentation.permissions
+package br.com.ademar.kasko.presentation.permissions
 
 import androidx.annotation.StringRes
-import br.com.ademar.guri.R
-import br.com.ademar.guri.domain.permission.AppPermission
+import br.com.ademar.kasko.R
+import br.com.ademar.kasko.domain.permission.AppPermission
 
 /**
  * Explicação exibida antes da caixa de diálogo do sistema (14.2).

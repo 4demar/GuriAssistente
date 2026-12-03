@@ -1,10 +1,10 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.model.ChatMessage
-import br.com.ademar.guri.domain.model.Role
-import br.com.ademar.guri.domain.testing.arb.arbChatHistory
-import br.com.ademar.guri.domain.testing.arb.arbChatText
-import br.com.ademar.guri.domain.testing.arb.arbPlainSentence
+import br.com.ademar.kasko.domain.model.ChatMessage
+import br.com.ademar.kasko.domain.model.Role
+import br.com.ademar.kasko.domain.testing.arb.arbChatHistory
+import br.com.ademar.kasko.domain.testing.arb.arbChatText
+import br.com.ademar.kasko.domain.testing.arb.arbPlainSentence
 import io.kotest.common.ExperimentalKotest
 import io.kotest.property.Arb
 import io.kotest.property.PropTestConfig
@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
-// Feature: guri-hybrid-assistant, Property 13: Janela de contexto local
+// Feature: kasko-hybrid-assistant, Property 13: Janela de contexto local
 /**
  * Para qualquer persona, mensagem atual, histórico e limite de tokens: se persona + mensagem atual
  * couberem, o resultado inclui um sufixo contíguo do histórico em ordem cronológica, cujo total cabe

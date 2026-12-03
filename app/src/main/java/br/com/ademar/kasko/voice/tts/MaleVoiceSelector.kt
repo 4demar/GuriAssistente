@@ -1,6 +1,6 @@
-package br.com.ademar.guri.voice.tts
+package br.com.ademar.kasko.voice.tts
 
-import br.com.ademar.guri.domain.voice.VoiceInfo
+import br.com.ademar.kasko.domain.voice.VoiceInfo
 
 /** Resultado da escolha de voz feita pelo [MaleVoiceSelector]. */
 sealed interface VoiceSelection {

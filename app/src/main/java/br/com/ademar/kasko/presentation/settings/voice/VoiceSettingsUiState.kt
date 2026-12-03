@@ -1,8 +1,8 @@
-package br.com.ademar.guri.presentation.settings.voice
+package br.com.ademar.kasko.presentation.settings.voice
 
 import androidx.annotation.StringRes
-import br.com.ademar.guri.R
-import br.com.ademar.guri.domain.permission.AppPermission
+import br.com.ademar.kasko.R
+import br.com.ademar.kasko.domain.permission.AppPermission
 
 /** Mensagens únicas da tela; a UI exibe e chama [VoiceSettingsViewModel.onMessageShown]. */
 enum class VoiceSettingsMessage(@param:StringRes val textRes: Int) {

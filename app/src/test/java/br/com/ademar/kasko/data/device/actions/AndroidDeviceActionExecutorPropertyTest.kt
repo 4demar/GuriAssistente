@@ -1,14 +1,14 @@
-package br.com.ademar.guri.data.device.actions
+package br.com.ademar.kasko.data.device.actions
 
-import br.com.ademar.guri.data.device.actions.handlers.DeviceActionHandler
-import br.com.ademar.guri.domain.logic.ResultDescriptions
-import br.com.ademar.guri.domain.model.Candidate
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.DeviceActionResult
-import br.com.ademar.guri.domain.model.FailureReason
-import br.com.ademar.guri.domain.repository.ActionOrigin
-import br.com.ademar.guri.domain.testing.arb.arbDeviceAction
-import br.com.ademar.guri.domain.testing.arb.arbUnicodeText
+import br.com.ademar.kasko.data.device.actions.handlers.DeviceActionHandler
+import br.com.ademar.kasko.domain.logic.ResultDescriptions
+import br.com.ademar.kasko.domain.model.Candidate
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.DeviceActionResult
+import br.com.ademar.kasko.domain.model.FailureReason
+import br.com.ademar.kasko.domain.repository.ActionOrigin
+import br.com.ademar.kasko.domain.testing.arb.arbDeviceAction
+import br.com.ademar.kasko.domain.testing.arb.arbUnicodeText
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.choice
@@ -84,7 +84,7 @@ class AndroidDeviceActionExecutorPropertyTest {
         ),
     )
 
-    // Feature: guri-hybrid-assistant, Property 21: Para qualquer DeviceAction e estado simulado do dispositivo, execute(action, CLOUD) e execute(action, OFFLINE_PARSER) produzem resultados iguais, e a descrição é não vazia e tem no máximo 500 caracteres
+    // Feature: kasko-hybrid-assistant, Property 21: Para qualquer DeviceAction e estado simulado do dispositivo, execute(action, CLOUD) e execute(action, OFFLINE_PARSER) produzem resultados iguais, e a descrição é não vazia e tem no máximo 500 caracteres
     @Test
     fun `resultado e igual para CLOUD e OFFLINE_PARSER e a descricao e valida`(): Unit = runTest {
         checkAll(iterations, arbDeviceAction(), arbOutcome) { action, outcome ->

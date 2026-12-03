@@ -1,7 +1,7 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.SettingsScreen
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.SettingsScreen
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
@@ -127,7 +127,7 @@ class RegexOfflineIntentParserTest {
     fun `abrir app`() {
         assertEquals(action(DeviceAction.OpenApp("spotify")), parse("Abre o Spotify"))
         assertEquals(action(DeviceAction.OpenApp("amazon")), parse("abre amazon"))
-        assertEquals(action(DeviceAction.OpenApp("banco do brasil")), parse("Guri, abre o app do Banco do Brasil pra mim"))
+        assertEquals(action(DeviceAction.OpenApp("banco do brasil")), parse("Kasko, abre o app do Banco do Brasil pra mim"))
         assertEquals(action(DeviceAction.OpenApp("youtube")), parse("você pode abrir o YouTube?"))
         assertEquals(ParseResult.InvalidParameter("open_app", "app_name", InvalidReason.MISSING), parse("abre o aplicativo"))
     }

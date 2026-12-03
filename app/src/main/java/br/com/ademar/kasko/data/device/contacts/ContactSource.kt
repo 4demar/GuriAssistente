@@ -1,8 +1,8 @@
-package br.com.ademar.guri.data.device.contacts
+package br.com.ademar.kasko.data.device.contacts
 
 import android.content.Context
 import android.provider.ContactsContract
-import br.com.ademar.guri.core.coroutines.DispatcherProvider
+import br.com.ademar.kasko.core.coroutines.DispatcherProvider
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.withContext
 import javax.inject.Inject

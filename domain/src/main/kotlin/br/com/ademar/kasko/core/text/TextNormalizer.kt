@@ -1,4 +1,4 @@
-package br.com.ademar.guri.core.text
+package br.com.ademar.kasko.core.text
 
 import java.text.Normalizer
 import java.util.Locale

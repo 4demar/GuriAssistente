@@ -1,10 +1,10 @@
-package br.com.ademar.guri
+package br.com.ademar.kasko
 
 import android.app.Application
 import android.content.ComponentCallbacks2
 import androidx.lifecycle.ProcessLifecycleOwner
-import br.com.ademar.guri.domain.repository.LocalLlmDataSource
-import br.com.ademar.guri.presentation.lifecycle.AppLifecycleObserver
+import br.com.ademar.kasko.domain.repository.LocalLlmDataSource
+import br.com.ademar.kasko.presentation.lifecycle.AppLifecycleObserver
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 
@@ -22,7 +22,7 @@ import javax.inject.Inject
  * O [AppLifecycleObserver] acompanha primeiro e segundo plano do processo (14.9, 3.1, 3.4).
  */
 @HiltAndroidApp
-class GuriApplication : Application(), ComponentCallbacks2 {
+class KaskoApplication : Application(), ComponentCallbacks2 {
 
     @Inject
     lateinit var localLlm: dagger.Lazy<LocalLlmDataSource>

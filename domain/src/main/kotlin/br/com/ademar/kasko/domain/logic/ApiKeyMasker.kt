@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
 /**
  * Exibe a API Key mascarada (11.5): mesmo comprimento, com '•' em todas as posições

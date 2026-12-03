@@ -1,4 +1,4 @@
-package br.com.ademar.guri.voice.service
+package br.com.ademar.kasko.voice.service
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext

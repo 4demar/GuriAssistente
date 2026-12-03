@@ -1,4 +1,4 @@
-package br.com.ademar.guri.voice.wakeword
+package br.com.ademar.kasko.voice.wakeword
 
 import android.content.Context
 import android.content.Intent
@@ -10,10 +10,10 @@ import android.os.Looper
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
-import br.com.ademar.guri.core.log.SafeLogger
-import br.com.ademar.guri.domain.voice.WakePhrase
-import br.com.ademar.guri.domain.voice.WakeWordControl
-import br.com.ademar.guri.domain.voice.WakeWordDetector
+import br.com.ademar.kasko.core.log.SafeLogger
+import br.com.ademar.kasko.domain.voice.WakePhrase
+import br.com.ademar.kasko.domain.voice.WakeWordControl
+import br.com.ademar.kasko.domain.voice.WakeWordDetector
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow

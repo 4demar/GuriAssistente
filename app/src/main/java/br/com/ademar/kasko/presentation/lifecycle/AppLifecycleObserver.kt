@@ -1,11 +1,11 @@
-package br.com.ademar.guri.presentation.lifecycle
+package br.com.ademar.kasko.presentation.lifecycle
 
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
-import br.com.ademar.guri.domain.permission.PermissionManager
-import br.com.ademar.guri.domain.repository.SettingsRepository
-import br.com.ademar.guri.domain.voice.WakeWordDetector
-import br.com.ademar.guri.voice.service.WakeWordServiceController
+import br.com.ademar.kasko.domain.permission.PermissionManager
+import br.com.ademar.kasko.domain.repository.SettingsRepository
+import br.com.ademar.kasko.domain.voice.WakeWordDetector
+import br.com.ademar.kasko.voice.service.WakeWordServiceController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -17,7 +17,7 @@ import javax.inject.Singleton
 
 /**
  * Observador do ciclo de vida do processo (`ProcessLifecycleOwner`), registrado na
- * `GuriApplication` (14.9, 3.1, 3.4).
+ * `KaskoApplication` (14.9, 3.1, 3.4).
  *
  * - ON_START: relê as permissões ([PermissionManager.refresh]), para refletir concessões ou
  *   revogações feitas nas configurações do sistema, e retoma a palavra de ativação se ligada.

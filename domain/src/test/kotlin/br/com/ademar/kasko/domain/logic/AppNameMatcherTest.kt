@@ -1,6 +1,6 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.model.InstalledApp
+import br.com.ademar.kasko.domain.model.InstalledApp
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 

@@ -1,15 +1,15 @@
-package br.com.ademar.guri.voice.tts
+package br.com.ademar.kasko.voice.tts
 
 import android.content.Context
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
-import br.com.ademar.guri.core.coroutines.DispatcherProvider
-import br.com.ademar.guri.core.log.SafeLogger
-import br.com.ademar.guri.domain.voice.TtsEngine
-import br.com.ademar.guri.domain.voice.TtsInitResult
-import br.com.ademar.guri.domain.voice.TtsState
-import br.com.ademar.guri.domain.voice.VoiceInfo
+import br.com.ademar.kasko.core.coroutines.DispatcherProvider
+import br.com.ademar.kasko.core.log.SafeLogger
+import br.com.ademar.kasko.domain.voice.TtsEngine
+import br.com.ademar.kasko.domain.voice.TtsInitResult
+import br.com.ademar.kasko.domain.voice.TtsState
+import br.com.ademar.kasko.domain.voice.VoiceInfo
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -195,7 +195,7 @@ class AndroidTtsEngine @Inject constructor(
     }
 
     private companion object {
-        const val TAG = "GuriTts"
+        const val TAG = "KaskoTts"
         const val INIT_TIMEOUT_MS = 5_000L
         val PT_BR: Locale = Locale.forLanguageTag("pt-BR")
     }

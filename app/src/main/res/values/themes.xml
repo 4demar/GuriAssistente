@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tema base da janela. As cores da interface vêm do GuriTheme (Compose). -->
-    <style name="Theme.Guri" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/guri_background</item>
+    <!-- Tema base da janela. As cores da interface vêm do KaskoTheme (Compose). -->
+    <style name="Theme.Kasko" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/kasko_background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>

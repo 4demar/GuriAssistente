@@ -1,7 +1,7 @@
-package br.com.ademar.guri.voice.stt
+package br.com.ademar.kasko.voice.stt
 
 import android.speech.SpeechRecognizer
-import br.com.ademar.guri.domain.voice.SttErrorType
+import br.com.ademar.kasko.domain.voice.SttErrorType
 
 /**
  * Converte os códigos de erro de [SpeechRecognizer] em [SttErrorType] (Requisito 2.4, 2.5).

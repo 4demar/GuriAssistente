@@ -1,8 +1,8 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.testing.arb.arbChatText
-import br.com.ademar.guri.domain.testing.arb.arbMarkdownFreeText
-import br.com.ademar.guri.domain.testing.arb.arbUnicodeText
+import br.com.ademar.kasko.domain.testing.arb.arbChatText
+import br.com.ademar.kasko.domain.testing.arb.arbMarkdownFreeText
+import br.com.ademar.kasko.domain.testing.arb.arbUnicodeText
 import io.kotest.common.ExperimentalKotest
 import io.kotest.property.Arb
 import io.kotest.property.PropTestConfig
@@ -89,7 +89,7 @@ class MarkdownResponseSanitizerPropertiesTest {
 
     private fun wordsOf(text: String): List<String> = text.split(Regex("""\s+""")).filter { it.isNotEmpty() }
 
-    // Feature: guri-hybrid-assistant, Property 2: Sanitizador remove Markdown preservando as palavras
+    // Feature: kasko-hybrid-assistant, Property 2: Sanitizador remove Markdown preservando as palavras
     // Validates: Requirements 1.6
     @Test
     fun `sanitizador remove Markdown preservando as palavras`() = runTest {
@@ -112,7 +112,7 @@ class MarkdownResponseSanitizerPropertiesTest {
             1..40,
         ).map { it.joinToString("") }
 
-    // Feature: guri-hybrid-assistant, Property 3: Sanitizador é identidade em texto sem Markdown e idempotente
+    // Feature: kasko-hybrid-assistant, Property 3: Sanitizador é identidade em texto sem Markdown e idempotente
     // Validates: Requirements 1.7
     @Test
     fun `sanitizador e identidade em texto sem Markdown`() = runTest {
@@ -120,7 +120,7 @@ class MarkdownResponseSanitizerPropertiesTest {
         checkAll(config, semMarkdown) { t -> assertEquals(t, sanitizer.sanitize(t)) }
     }
 
-    // Feature: guri-hybrid-assistant, Property 3: Sanitizador é identidade em texto sem Markdown e idempotente
+    // Feature: kasko-hybrid-assistant, Property 3: Sanitizador é identidade em texto sem Markdown e idempotente
     // Validates: Requirements 1.7
     @Test
     fun `sanitizador e idempotente`() = runTest {

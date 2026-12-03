@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
 import io.kotest.common.ExperimentalKotest
 import io.kotest.property.PropTestConfig
@@ -15,7 +15,7 @@ class RegexOfflineIntentParserPropertyTest {
     private val parser = RegexOfflineIntentParser()
     private val now = LocalDateTime.of(2025, 3, 10, 14, 50)
 
-    // Feature: guri-hybrid-assistant, Property 16: Ida e volta do parser de intenções offline
+    // Feature: kasko-hybrid-assistant, Property 16: Ida e volta do parser de intenções offline
     /**
      * Para toda Device_Action suportada com parâmetros dentro dos limites, a frase do
      * [PhraseGenerator] (com maiúsculas e acentos variados) volta para a mesma ação e os mesmos

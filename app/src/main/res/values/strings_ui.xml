@@ -12,7 +12,7 @@
 
     <!-- Mensagens da conversa (13.5) -->
     <string name="message_author_user">Você</string>
-    <string name="message_author_guri">Guri</string>
+    <string name="message_author_kasko">Kasko</string>
     <string name="message_description">%1$s disse: %2$s</string>
 
     <!-- Confirmação de ligação (16.11) -->

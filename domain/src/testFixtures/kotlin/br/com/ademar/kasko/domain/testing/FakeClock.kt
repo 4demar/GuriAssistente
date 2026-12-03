@@ -1,6 +1,6 @@
-package br.com.ademar.guri.domain.testing
+package br.com.ademar.kasko.domain.testing
 
-import br.com.ademar.guri.domain.repository.Clock
+import br.com.ademar.kasko.domain.repository.Clock
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import java.time.ZoneId

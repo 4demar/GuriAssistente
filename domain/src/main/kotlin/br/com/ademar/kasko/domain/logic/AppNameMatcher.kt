@@ -1,7 +1,7 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.core.text.TextNormalizer
-import br.com.ademar.guri.domain.model.InstalledApp
+import br.com.ademar.kasko.core.text.TextNormalizer
+import br.com.ademar.kasko.domain.model.InstalledApp
 
 /** Resultado da correspondência entre o nome falado e os apps instalados (8.2–8.4). */
 sealed interface AppMatch {

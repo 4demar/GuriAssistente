@@ -1,14 +1,14 @@
-package br.com.ademar.guri.data.memory.room
+package br.com.ademar.kasko.data.memory.room
 
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
-import br.com.ademar.guri.core.coroutines.DispatcherProvider
-import br.com.ademar.guri.core.log.LogSink
-import br.com.ademar.guri.core.log.SafeLogger
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.domain.model.ChatMessage
-import br.com.ademar.guri.domain.model.Role
+import br.com.ademar.kasko.core.coroutines.DispatcherProvider
+import br.com.ademar.kasko.core.log.LogSink
+import br.com.ademar.kasko.core.log.SafeLogger
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.model.ChatMessage
+import br.com.ademar.kasko.domain.model.Role
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -30,8 +30,8 @@ import org.robolectric.annotation.Config
 class RoomConversationMemoryTest {
 
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val db: GuriDatabase =
-        Room.inMemoryDatabaseBuilder(context, GuriDatabase::class.java)
+    private val db: KaskoDatabase =
+        Room.inMemoryDatabaseBuilder(context, KaskoDatabase::class.java)
             .allowMainThreadQueries()
             .build()
     private val logLines = mutableListOf<String>()

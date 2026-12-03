@@ -1,8 +1,8 @@
-package br.com.ademar.guri.data.device.actions.handlers
+package br.com.ademar.kasko.data.device.actions.handlers
 
 import android.content.Intent
 import android.provider.AlarmClock
-import br.com.ademar.guri.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.DeviceAction
 
 /**
  * Intent de relógio descrito como dados (ação + extras), sem instanciar classes do SDK.

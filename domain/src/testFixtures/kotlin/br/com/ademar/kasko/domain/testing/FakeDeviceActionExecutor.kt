@@ -1,13 +1,13 @@
-package br.com.ademar.guri.domain.testing
+package br.com.ademar.kasko.domain.testing
 
-import br.com.ademar.guri.domain.logic.DeviceActionValidator
-import br.com.ademar.guri.domain.logic.ResultDescriptions
-import br.com.ademar.guri.domain.logic.ValidationResult
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.DeviceActionResult
-import br.com.ademar.guri.domain.model.ToolDefinition
-import br.com.ademar.guri.domain.repository.ActionOrigin
-import br.com.ademar.guri.domain.repository.DeviceActionExecutor
+import br.com.ademar.kasko.domain.logic.DeviceActionValidator
+import br.com.ademar.kasko.domain.logic.ResultDescriptions
+import br.com.ademar.kasko.domain.logic.ValidationResult
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.DeviceActionResult
+import br.com.ademar.kasko.domain.model.ToolDefinition
+import br.com.ademar.kasko.domain.repository.ActionOrigin
+import br.com.ademar.kasko.domain.repository.DeviceActionExecutor
 
 /** Uma execução registrada pelo [FakeDeviceActionExecutor]. */
 data class ActionExecution(val action: DeviceAction, val origin: ActionOrigin)

@@ -1,4 +1,4 @@
-package br.com.ademar.guri.presentation.components
+package br.com.ademar.kasko.presentation.components
 
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -13,7 +13,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import br.com.ademar.guri.R
+import br.com.ademar.kasko.R
 
 /**
  * Seta de voltar no desenho do Material (ArrowBack, espelhada em RTL). Desenhada aqui porque o

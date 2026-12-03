@@ -1,15 +1,15 @@
-package br.com.ademar.guri.domain.testing.arb
+package br.com.ademar.kasko.domain.testing.arb
 
-import br.com.ademar.guri.domain.logic.DeviceActionValidator
-import br.com.ademar.guri.domain.logic.MarkdownDetector
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.domain.model.ChatMessage
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.FallbackCause
-import br.com.ademar.guri.domain.model.Role
-import br.com.ademar.guri.domain.model.SettingsScreen
-import br.com.ademar.guri.domain.repository.CloudResult
-import br.com.ademar.guri.domain.testing.CloudStep
+import br.com.ademar.kasko.domain.logic.DeviceActionValidator
+import br.com.ademar.kasko.domain.logic.MarkdownDetector
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.model.ChatMessage
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.FallbackCause
+import br.com.ademar.kasko.domain.model.Role
+import br.com.ademar.kasko.domain.model.SettingsScreen
+import br.com.ademar.kasko.domain.repository.CloudResult
+import br.com.ademar.kasko.domain.testing.CloudStep
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean

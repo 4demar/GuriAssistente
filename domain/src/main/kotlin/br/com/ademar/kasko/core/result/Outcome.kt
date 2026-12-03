@@ -1,4 +1,4 @@
-package br.com.ademar.guri.core.result
+package br.com.ademar.kasko.core.result
 
 /** Resultado tipado de uma operação: sucesso com valor ou falha com erro de domínio. */
 sealed interface Outcome<out T, out E> {

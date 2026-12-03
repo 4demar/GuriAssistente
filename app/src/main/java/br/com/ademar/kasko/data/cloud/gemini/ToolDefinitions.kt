@@ -1,13 +1,13 @@
-package br.com.ademar.guri.data.cloud.gemini
+package br.com.ademar.kasko.data.cloud.gemini
 
-import br.com.ademar.guri.data.cloud.gemini.dto.FunctionDeclarationDto
-import br.com.ademar.guri.data.cloud.gemini.dto.ToolDto
-import br.com.ademar.guri.domain.logic.DeviceActionValidator
-import br.com.ademar.guri.domain.logic.RegexOfflineIntentParser
-import br.com.ademar.guri.domain.model.SettingsScreen
-import br.com.ademar.guri.domain.model.ToolDefinition
-import br.com.ademar.guri.domain.model.ToolParameter
-import br.com.ademar.guri.domain.model.ToolParameterType
+import br.com.ademar.kasko.data.cloud.gemini.dto.FunctionDeclarationDto
+import br.com.ademar.kasko.data.cloud.gemini.dto.ToolDto
+import br.com.ademar.kasko.domain.logic.DeviceActionValidator
+import br.com.ademar.kasko.domain.logic.RegexOfflineIntentParser
+import br.com.ademar.kasko.domain.model.SettingsScreen
+import br.com.ademar.kasko.domain.model.ToolDefinition
+import br.com.ademar.kasko.domain.model.ToolParameter
+import br.com.ademar.kasko.domain.model.ToolParameterType
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -17,7 +17,7 @@ import kotlinx.serialization.json.putJsonObject
 
 /**
  * As 12 Tool_Definitions enviadas ao Gemini em `tools[0].functionDeclarations`
- * (Requisitos 5.3, 8.1). Os nomes coincidem com [br.com.ademar.guri.domain.model.DeviceAction.toolName].
+ * (Requisitos 5.3, 8.1). Os nomes coincidem com [br.com.ademar.kasko.domain.model.DeviceAction.toolName].
  */
 object ToolDefinitions {
     const val OPEN_APP = "open_app"

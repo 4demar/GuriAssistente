@@ -1,7 +1,7 @@
-package br.com.ademar.guri.presentation.permissions
+package br.com.ademar.kasko.presentation.permissions
 
-import br.com.ademar.guri.domain.permission.AppPermission
-import br.com.ademar.guri.domain.permission.PermissionStatus
+import br.com.ademar.kasko.domain.permission.AppPermission
+import br.com.ademar.kasko.domain.permission.PermissionStatus
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.enum

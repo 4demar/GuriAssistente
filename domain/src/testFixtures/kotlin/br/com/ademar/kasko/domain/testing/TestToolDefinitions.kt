@@ -1,11 +1,11 @@
-package br.com.ademar.guri.domain.testing
+package br.com.ademar.kasko.domain.testing
 
-import br.com.ademar.guri.domain.model.SettingsScreen
-import br.com.ademar.guri.domain.model.ToolDefinition
-import br.com.ademar.guri.domain.model.ToolParameter
-import br.com.ademar.guri.domain.model.ToolParameterType.BOOLEAN
-import br.com.ademar.guri.domain.model.ToolParameterType.INTEGER
-import br.com.ademar.guri.domain.model.ToolParameterType.STRING
+import br.com.ademar.kasko.domain.model.SettingsScreen
+import br.com.ademar.kasko.domain.model.ToolDefinition
+import br.com.ademar.kasko.domain.model.ToolParameter
+import br.com.ademar.kasko.domain.model.ToolParameterType.BOOLEAN
+import br.com.ademar.kasko.domain.model.ToolParameterType.INTEGER
+import br.com.ademar.kasko.domain.model.ToolParameterType.STRING
 
 /** As 12 Tool_Definitions do design, uma por Device_Action, para uso em testes. */
 object TestToolDefinitions {

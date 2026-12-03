@@ -1,8 +1,8 @@
-package br.com.ademar.guri.domain.repository
+package br.com.ademar.kasko.domain.repository
 
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.DeviceActionResult
-import br.com.ademar.guri.domain.model.ToolDefinition
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.DeviceActionResult
+import br.com.ademar.kasko.domain.model.ToolDefinition
 
 interface DeviceActionExecutor {
     suspend fun execute(action: DeviceAction, origin: ActionOrigin): DeviceActionResult

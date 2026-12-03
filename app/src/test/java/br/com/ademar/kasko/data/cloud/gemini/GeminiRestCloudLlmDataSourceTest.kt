@@ -1,15 +1,15 @@
-package br.com.ademar.guri.data.cloud.gemini
+package br.com.ademar.kasko.data.cloud.gemini
 
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.domain.model.ChatMessage
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.FallbackCause
-import br.com.ademar.guri.domain.model.Role
-import br.com.ademar.guri.domain.repository.ActionOrigin
-import br.com.ademar.guri.domain.repository.CloudRequest
-import br.com.ademar.guri.domain.repository.CloudResult
-import br.com.ademar.guri.domain.repository.ConnectionTestResult
-import br.com.ademar.guri.domain.testing.FakeDeviceActionExecutor
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.model.ChatMessage
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.FallbackCause
+import br.com.ademar.kasko.domain.model.Role
+import br.com.ademar.kasko.domain.repository.ActionOrigin
+import br.com.ademar.kasko.domain.repository.CloudRequest
+import br.com.ademar.kasko.domain.repository.CloudResult
+import br.com.ademar.kasko.domain.repository.ConnectionTestResult
+import br.com.ademar.kasko.domain.testing.FakeDeviceActionExecutor
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockEngineConfig
 import io.ktor.client.engine.mock.MockRequestHandler
@@ -45,7 +45,7 @@ class GeminiRestCloudLlmDataSourceTest {
 
     private val request = CloudRequest(
         apiKey = "chave-secreta",
-        systemInstruction = "Você é o Guri.",
+        systemInstruction = "Você é o Kasko.",
         history = listOf(
             ChatMessage(role = Role.USER, text = "oi", timestampMillis = 1, mode = AssistantMode.ONLINE_CLOUD),
             ChatMessage(role = Role.ASSISTANT, text = "E aí!", timestampMillis = 2, mode = AssistantMode.ONLINE_CLOUD),
@@ -98,7 +98,7 @@ class GeminiRestCloudLlmDataSourceTest {
 
         assertEquals(CloudResult.Success("Tudo certo!"), result)
         val body = sentBodies.single()
-        assertEquals("Você é o Guri.", body["system_instruction"]!!.jsonObject["parts"]!!.jsonArray[0].jsonObject["text"]!!.jsonPrimitive.content)
+        assertEquals("Você é o Kasko.", body["system_instruction"]!!.jsonObject["parts"]!!.jsonArray[0].jsonObject["text"]!!.jsonPrimitive.content)
         assertEquals(listOf("user", "model", "user"), body.contents().map { it["role"]!!.jsonPrimitive.content })
         assertEquals("liga a lanterna", body.contents()[2]["parts"]!!.jsonArray[0].jsonObject["text"]!!.jsonPrimitive.content)
         val declarations = body["tools"]!!.jsonArray[0].jsonObject["functionDeclarations"]!!.jsonArray

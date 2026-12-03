@@ -1,14 +1,14 @@
-package br.com.ademar.guri.data.cloud.gemini
+package br.com.ademar.kasko.data.cloud.gemini
 
-import br.com.ademar.guri.data.cloud.gemini.dto.CandidateDto
-import br.com.ademar.guri.data.cloud.gemini.dto.ContentDto
-import br.com.ademar.guri.data.cloud.gemini.dto.ErrorEnvelope
-import br.com.ademar.guri.data.cloud.gemini.dto.FunctionDeclarationDto
-import br.com.ademar.guri.data.cloud.gemini.dto.FunctionResponseDto
-import br.com.ademar.guri.data.cloud.gemini.dto.GenerateContentRequest
-import br.com.ademar.guri.data.cloud.gemini.dto.GenerateContentResponse
-import br.com.ademar.guri.data.cloud.gemini.dto.PartDto
-import br.com.ademar.guri.data.cloud.gemini.dto.ToolDto
+import br.com.ademar.kasko.data.cloud.gemini.dto.CandidateDto
+import br.com.ademar.kasko.data.cloud.gemini.dto.ContentDto
+import br.com.ademar.kasko.data.cloud.gemini.dto.ErrorEnvelope
+import br.com.ademar.kasko.data.cloud.gemini.dto.FunctionDeclarationDto
+import br.com.ademar.kasko.data.cloud.gemini.dto.FunctionResponseDto
+import br.com.ademar.kasko.data.cloud.gemini.dto.GenerateContentRequest
+import br.com.ademar.kasko.data.cloud.gemini.dto.GenerateContentResponse
+import br.com.ademar.kasko.data.cloud.gemini.dto.PartDto
+import br.com.ademar.kasko.data.cloud.gemini.dto.ToolDto
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject

@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.local.mediapipe
+package br.com.ademar.kasko.data.local.mediapipe
 
 import android.content.Context
 import com.google.common.util.concurrent.ListenableFuture

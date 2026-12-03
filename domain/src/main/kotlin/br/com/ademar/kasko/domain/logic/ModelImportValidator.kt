@@ -1,6 +1,6 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.model.ImportPrecheck
+import br.com.ademar.kasko.domain.model.ImportPrecheck
 import java.util.Locale
 
 /**

@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.device.phone
+package br.com.ademar.kasko.data.device.phone
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull

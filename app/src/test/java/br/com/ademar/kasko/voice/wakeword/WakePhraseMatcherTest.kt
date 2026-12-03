@@ -1,6 +1,6 @@
-package br.com.ademar.guri.voice.wakeword
+package br.com.ademar.kasko.voice.wakeword
 
-import br.com.ademar.guri.domain.voice.WakePhrase
+import br.com.ademar.kasko.domain.voice.WakePhrase
 import io.kotest.property.Arb
 import io.kotest.property.PropTestConfig
 import io.kotest.property.arbitrary.element
@@ -21,21 +21,25 @@ class WakePhraseMatcherTest {
     @CsvSource(
         delimiter = '|',
         value = [
-            "ei guri|EI_GURI",
-            "Ei, Guri!|EI_GURI",
-            "EI GURI|EI_GURI",
-            "  ei    guri  |EI_GURI",
-            "e guri|E_GURI",
-            "É, guri|E_GURI",
-            "hey guri|HEY_GURI",
-            "Hey, Guri?|HEY_GURI",
-            "fala guri|FALA_GURI",
-            "Fála, Gurí...|FALA_GURI",
-            "fala guri que horas são|FALA_GURI",
-            "olha ei guri liga a lanterna|EI_GURI",
-            "Êi-Gurí!!!|EI_GURI",
-            "HÊY GÚRI|HEY_GURI",
-            "FALA... GURI|FALA_GURI",
+            "ei kasko|EI_KASKO",
+            "Ei, Kasko!|EI_KASKO",
+            "EI KASKO|EI_KASKO",
+            "  ei    kasko  |EI_KASKO",
+            "e kasko|E_KASKO",
+            "É, kasko|E_KASKO",
+            "hey kasko|HEY_KASKO",
+            "Hey, Kasko?|HEY_KASKO",
+            "fala kasko|FALA_KASKO",
+            "Fála, Kaskó...|FALA_KASKO",
+            "fala kasko que horas são|FALA_KASKO",
+            "olha ei kasko liga a lanterna|EI_KASKO",
+            "Êi-Kásko!!!|EI_KASKO",
+            "HÊY KÁSKO|HEY_KASKO",
+            "FALA... KASKO|FALA_KASKO",
+            "ei casco|EI_KASKO",
+            "Ei, Casco!|EI_KASKO",
+            "hey kasco|HEY_KASKO",
+            "fala casko|FALA_KASKO",
         ],
     )
     fun `matches wake phrases ignoring case, accents, punctuation and spacing`(text: String, expected: WakePhrase) {
@@ -47,17 +51,18 @@ class WakePhraseMatcherTest {
         strings = [
             "",
             "   ",
-            "guri",
-            "ei guria",
-            "fala gurizada",
-            "falar guri",
-            "eis guri",
-            "heyguri",
-            "ei gurizinho",
+            "kasko",
+            "casco",
+            "ei kaskos",
+            "fala kaskinho",
+            "falar kasko",
+            "eis kasko",
+            "heykasko",
+            "ei cascos",
             "fala comigo",
-            "o guri chegou",
-            "e aí guri",
-            "eiguri",
+            "o kasko chegou",
+            "e aí kasko",
+            "eikasko",
             "hey",
         ],
     )
@@ -67,14 +72,14 @@ class WakePhraseMatcherTest {
 
     @Test
     fun `returns the phrase that appears first in the text`() {
-        assertEquals(WakePhrase.FALA_GURI, WakePhraseMatcher.match("fala guri, ei guri"))
+        assertEquals(WakePhrase.FALA_KASKO, WakePhraseMatcher.match("fala kasko, ei kasko"))
     }
 
     @Test
     fun `matchAny checks every recognizer hypothesis`() {
-        val candidates = listOf("e aí gurizada", "hey guri")
-        assertEquals(WakePhrase.HEY_GURI, WakePhraseMatcher.matchAny(candidates))
-        assertNull(WakePhraseMatcher.matchAny(listOf("guria", "fala gurizada")))
+        val candidates = listOf("e aí cascos", "hey casco")
+        assertEquals(WakePhrase.HEY_KASKO, WakePhraseMatcher.matchAny(candidates))
+        assertNull(WakePhraseMatcher.matchAny(listOf("kaskos", "fala kaskinho")))
     }
 
     @Test

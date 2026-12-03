@@ -1,12 +1,12 @@
-package br.com.ademar.guri.di
+package br.com.ademar.kasko.di
 
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import br.com.ademar.guri.data.security.keystore.createSecurePreferencesDataStore
-import br.com.ademar.guri.data.settings.datastore.DataStoreSettingsRepository
-import br.com.ademar.guri.data.settings.datastore.createSettingsDataStore
-import br.com.ademar.guri.domain.repository.SettingsRepository
+import br.com.ademar.kasko.data.security.keystore.createSecurePreferencesDataStore
+import br.com.ademar.kasko.data.settings.datastore.DataStoreSettingsRepository
+import br.com.ademar.kasko.data.settings.datastore.createSettingsDataStore
+import br.com.ademar.kasko.domain.repository.SettingsRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides

@@ -1,9 +1,9 @@
-package br.com.ademar.guri.domain.usecase
+package br.com.ademar.kasko.domain.usecase
 
-import br.com.ademar.guri.domain.repository.HybridAssistantRepository
-import br.com.ademar.guri.domain.repository.LocalLlmDataSource
-import br.com.ademar.guri.domain.repository.LocalResult
-import br.com.ademar.guri.domain.repository.SettingsRepository
+import br.com.ademar.kasko.domain.repository.HybridAssistantRepository
+import br.com.ademar.kasko.domain.repository.LocalLlmDataSource
+import br.com.ademar.kasko.domain.repository.LocalResult
+import br.com.ademar.kasko.domain.repository.SettingsRepository
 
 /**
  * Liga/desliga o Forced_Offline_Mode (6.12).

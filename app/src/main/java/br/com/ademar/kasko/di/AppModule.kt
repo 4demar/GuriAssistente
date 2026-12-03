@@ -1,10 +1,10 @@
-package br.com.ademar.guri.di
+package br.com.ademar.kasko.di
 
-import br.com.ademar.guri.BuildConfig
-import br.com.ademar.guri.core.coroutines.DefaultDispatcherProvider
-import br.com.ademar.guri.core.coroutines.DispatcherProvider
-import br.com.ademar.guri.core.log.AndroidLogSink
-import br.com.ademar.guri.core.log.SafeLogger
+import br.com.ademar.kasko.BuildConfig
+import br.com.ademar.kasko.core.coroutines.DefaultDispatcherProvider
+import br.com.ademar.kasko.core.coroutines.DispatcherProvider
+import br.com.ademar.kasko.core.log.AndroidLogSink
+import br.com.ademar.kasko.core.log.SafeLogger
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

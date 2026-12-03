@@ -1,14 +1,14 @@
-package br.com.ademar.guri.presentation.settings.voice
+package br.com.ademar.kasko.presentation.settings.voice
 
-import br.com.ademar.guri.domain.model.SettingsSnapshot
-import br.com.ademar.guri.domain.permission.AppPermission
-import br.com.ademar.guri.domain.permission.PermissionManager
-import br.com.ademar.guri.domain.permission.PermissionStatus
-import br.com.ademar.guri.domain.testing.FakeSettingsRepository
-import br.com.ademar.guri.domain.usecase.ObserveSettingsUseCase
-import br.com.ademar.guri.domain.usecase.SetBackgroundListeningUseCase
-import br.com.ademar.guri.domain.usecase.SetWakeWordEnabledUseCase
-import br.com.ademar.guri.voice.service.WakeWordServiceController
+import br.com.ademar.kasko.domain.model.SettingsSnapshot
+import br.com.ademar.kasko.domain.permission.AppPermission
+import br.com.ademar.kasko.domain.permission.PermissionManager
+import br.com.ademar.kasko.domain.permission.PermissionStatus
+import br.com.ademar.kasko.domain.testing.FakeSettingsRepository
+import br.com.ademar.kasko.domain.usecase.ObserveSettingsUseCase
+import br.com.ademar.kasko.domain.usecase.SetBackgroundListeningUseCase
+import br.com.ademar.kasko.domain.usecase.SetWakeWordEnabledUseCase
+import br.com.ademar.kasko.voice.service.WakeWordServiceController
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi

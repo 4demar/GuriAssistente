@@ -1,4 +1,4 @@
-package br.com.ademar.guri.presentation.theme
+package br.com.ademar.kasko.presentation.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
@@ -10,12 +10,12 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.domain.model.ThemePreference
-import br.com.ademar.guri.domain.model.VoiceState
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.model.ThemePreference
+import br.com.ademar.kasko.domain.model.VoiceState
 
 // Paleta escura "futurista": fundo azul-noite, ciano neon como cor primária.
-private val NightBackground = Color(0xFF0A0E1A) // igual a @color/guri_background
+private val NightBackground = Color(0xFF0A0E1A) // igual a @color/kasko_background
 private val NightSurface = Color(0xFF111729)
 private val NightSurfaceVariant = Color(0xFF1B2338)
 private val NeonCyan = Color(0xFF00E5FF)
@@ -68,13 +68,13 @@ private val LightScheme: ColorScheme = lightColorScheme(
 )
 
 /**
- * Cores próprias do Guri, fora do [ColorScheme] do Material 3.
+ * Cores próprias do Kasko, fora do [ColorScheme] do Material 3.
  *
  * [onlineCloud] e [offlineEdge] são exclusivas de cada [AssistantMode] (13.4); as cores de estado
  * diferenciam os 5 estados do State_Indicator (13.2), também com animação desligada (13.9).
  */
 @Immutable
-data class GuriColors(
+data class KaskoColors(
     val onlineCloud: Color,
     val offlineEdge: Color,
     val idle: Color,
@@ -101,7 +101,7 @@ data class GuriColors(
     }
 }
 
-internal val DarkGuriColors = GuriColors(
+internal val DarkKaskoColors = KaskoColors(
     onlineCloud = NeonCyan,
     offlineEdge = NeonAmber,
     idle = Color(0xFF5C6B8A),
@@ -115,7 +115,7 @@ internal val DarkGuriColors = GuriColors(
     onAssistantBubble = OnNight,
 )
 
-internal val LightGuriColors = GuriColors(
+internal val LightKaskoColors = KaskoColors(
     onlineCloud = Color(0xFF00838F),
     offlineEdge = Color(0xFFB26A00),
     idle = Color(0xFF6B7A90),
@@ -129,18 +129,18 @@ internal val LightGuriColors = GuriColors(
     onAssistantBubble = Color(0xFF171D1E),
 )
 
-val LocalGuriColors = staticCompositionLocalOf { DarkGuriColors }
+val LocalKaskoColors = staticCompositionLocalOf { DarkKaskoColors }
 
-/** Cores do Guri no tema atual. */
-val MaterialTheme.guriColors: GuriColors
+/** Cores do Kasko no tema atual. */
+val MaterialTheme.kaskoColors: KaskoColors
     @Composable
     @ReadOnlyComposable
-    get() = LocalGuriColors.current
+    get() = LocalKaskoColors.current
 
 /** Cor exclusiva do [mode] no tema atual (13.4). */
 @Composable
 @ReadOnlyComposable
-fun modeColor(mode: AssistantMode): Color = LocalGuriColors.current.modeColor(mode)
+fun modeColor(mode: AssistantMode): Color = LocalKaskoColors.current.modeColor(mode)
 
 /** Tema escuro quando não há preferência salva, ignorando o tema do sistema (13.1). */
 fun ThemePreference?.isDark(): Boolean = this != ThemePreference.LIGHT
@@ -150,12 +150,12 @@ fun ThemePreference?.isDark(): Boolean = this != ThemePreference.LIGHT
  * da configuração do sistema (13.1). Não usa cores dinâmicas para manter a identidade visual.
  */
 @Composable
-fun GuriTheme(
+fun KaskoTheme(
     themePreference: ThemePreference? = null,
     content: @Composable () -> Unit,
 ) {
     val dark = themePreference.isDark()
-    CompositionLocalProvider(LocalGuriColors provides if (dark) DarkGuriColors else LightGuriColors) {
+    CompositionLocalProvider(LocalKaskoColors provides if (dark) DarkKaskoColors else LightKaskoColors) {
         MaterialTheme(
             colorScheme = if (dark) DarkScheme else LightScheme,
             content = content,

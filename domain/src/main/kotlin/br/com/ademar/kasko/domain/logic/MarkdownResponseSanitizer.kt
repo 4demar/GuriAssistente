@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
 /**
  * Remove Markdown linha a linha (Requisitos 1.6 e 1.7).

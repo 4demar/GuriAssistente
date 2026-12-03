@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="guri_background">#FF0A0E1A</color>
-    <color name="guri_launcher_background">#FF0A0E1A</color>
-    <color name="guri_launcher_foreground">#FF00E5FF</color>
+    <color name="kasko_background">#FF0A0E1A</color>
+    <color name="kasko_launcher_background">#FF0A0E1A</color>
+    <color name="kasko_launcher_foreground">#FF00E5FF</color>
 </resources>

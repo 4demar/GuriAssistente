@@ -1,6 +1,6 @@
-package br.com.ademar.guri.domain.repository
+package br.com.ademar.kasko.domain.repository
 
-import br.com.ademar.guri.domain.model.NetworkStatus
+import br.com.ademar.kasko.domain.model.NetworkStatus
 import kotlinx.coroutines.flow.StateFlow
 
 interface ConnectivityMonitor {

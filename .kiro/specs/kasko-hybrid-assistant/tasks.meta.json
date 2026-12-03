@@ -104,7 +104,7 @@
         "timestamp": 1795780960730
       }
     ],
-    "1.3 Criar `GuriApplication`, `MainActivity` mínima e os utilitários de `core`": [
+    "1.3 Criar `KaskoApplication`, `MainActivity` mínima e os utilitários de `core`": [
       {
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
@@ -381,7 +381,7 @@
         "timestamp": 1796073816234
       }
     ],
-    "8.1 Criar `GuriDatabase`, entidades e DAOs do Room": [
+    "8.1 Criar `KaskoDatabase`, entidades e DAOs do Room": [
       {
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
@@ -816,7 +816,7 @@
         "timestamp": 1795791414903
       }
     ],
-    "13.8 Criar o módulo Hilt `LocalModule` e ligar `onTrimMemory` na `GuriApplication`": [
+    "13.8 Criar o módulo Hilt `LocalModule` e ligar `onTrimMemory` na `KaskoApplication`": [
       {
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
@@ -1057,7 +1057,7 @@
         "timestamp": 1796148172170
       }
     ],
-    "17.1 Implementar `GuriTheme`": [
+    "17.1 Implementar `KaskoTheme`": [
       {
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",
@@ -1129,7 +1129,7 @@
         "timestamp": 1796073796880
       }
     ],
-    "17.7 Implementar `GuriNavHost`, ligar a `MainActivity` e o observador de ciclo de vida": [
+    "17.7 Implementar `KaskoNavHost`, ligar a `MainActivity` e o observador de ciclo de vida": [
       {
         "executionId": "fe02f21d-6782-43b2-a6cd-06677402babd",
         "chatSessionId": "sess_42393c7c-3537-4bc6-96d6-fe41d887e5ba",

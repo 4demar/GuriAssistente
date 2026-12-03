@@ -1,7 +1,7 @@
-package br.com.ademar.guri.voice.stt
+package br.com.ademar.kasko.voice.stt
 
 import android.speech.SpeechRecognizer
-import br.com.ademar.guri.domain.voice.SttErrorType
+import br.com.ademar.kasko.domain.voice.SttErrorType
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue

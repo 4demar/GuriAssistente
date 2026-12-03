@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
 import io.kotest.common.ExperimentalKotest
 import io.kotest.property.Arb
@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import kotlin.math.abs
 
-// Feature: guri-hybrid-assistant, Property 27: Formatação de tamanho
+// Feature: kasko-hybrid-assistant, Property 27: Formatação de tamanho
 /**
  * Para qualquer número de bytes ≥ 0, `SizeFormatter.format` retorna "N MB" (sem casas) quando
  * bytes < 1 GiB e "N,NN GB" (duas casas) quando bytes ≥ 1 GiB, com erro de no máximo meia unidade

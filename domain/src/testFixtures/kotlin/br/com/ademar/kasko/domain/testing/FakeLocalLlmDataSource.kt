@@ -1,10 +1,10 @@
-package br.com.ademar.guri.domain.testing
+package br.com.ademar.kasko.domain.testing
 
-import br.com.ademar.guri.domain.logic.TrimMemoryPolicy
-import br.com.ademar.guri.domain.repository.LocalError
-import br.com.ademar.guri.domain.repository.LocalLlmDataSource
-import br.com.ademar.guri.domain.repository.LocalRequest
-import br.com.ademar.guri.domain.repository.LocalResult
+import br.com.ademar.kasko.domain.logic.TrimMemoryPolicy
+import br.com.ademar.kasko.domain.repository.LocalError
+import br.com.ademar.kasko.domain.repository.LocalLlmDataSource
+import br.com.ademar.kasko.domain.repository.LocalRequest
+import br.com.ademar.kasko.domain.repository.LocalResult
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

@@ -1,4 +1,4 @@
-package br.com.ademar.guri.di
+package br.com.ademar.kasko.di
 
 import javax.inject.Qualifier
 

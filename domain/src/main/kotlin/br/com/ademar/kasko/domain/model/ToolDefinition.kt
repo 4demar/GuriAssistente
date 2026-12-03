@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.model
+package br.com.ademar.kasko.domain.model
 
 /**
  * Definição de ferramenta (Tool_Definition) independente de provedor. A camada de dados

@@ -1,9 +1,9 @@
-package br.com.ademar.guri.domain.testing
+package br.com.ademar.kasko.domain.testing
 
-import br.com.ademar.guri.domain.repository.CloudLlmDataSource
-import br.com.ademar.guri.domain.repository.CloudRequest
-import br.com.ademar.guri.domain.repository.CloudResult
-import br.com.ademar.guri.domain.repository.ConnectionTestResult
+import br.com.ademar.kasko.domain.repository.CloudLlmDataSource
+import br.com.ademar.kasko.domain.repository.CloudRequest
+import br.com.ademar.kasko.domain.repository.CloudResult
+import br.com.ademar.kasko.domain.repository.ConnectionTestResult
 import kotlinx.coroutines.delay
 import kotlin.coroutines.cancellation.CancellationException
 

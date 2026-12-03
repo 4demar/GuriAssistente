@@ -1,7 +1,7 @@
-package br.com.ademar.guri.domain.usecase
+package br.com.ademar.kasko.domain.usecase
 
-import br.com.ademar.guri.domain.repository.ApiKeyState
-import br.com.ademar.guri.domain.repository.ApiKeyStore
+import br.com.ademar.kasko.domain.repository.ApiKeyState
+import br.com.ademar.kasko.domain.repository.ApiKeyStore
 import kotlinx.coroutines.flow.Flow
 
 /** Estado da API Key salva (ausente, mascarada ou corrompida) para a tela de configuração (11.2, 11.7). */

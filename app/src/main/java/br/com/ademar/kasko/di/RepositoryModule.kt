@@ -1,11 +1,11 @@
-package br.com.ademar.guri.di
+package br.com.ademar.kasko.di
 
-import br.com.ademar.guri.data.repository.HybridAssistantRepositoryImpl
-import br.com.ademar.guri.domain.logic.MarkdownResponseSanitizer
-import br.com.ademar.guri.domain.logic.OfflineIntentParser
-import br.com.ademar.guri.domain.logic.RegexOfflineIntentParser
-import br.com.ademar.guri.domain.logic.ResponseSanitizer
-import br.com.ademar.guri.domain.repository.HybridAssistantRepository
+import br.com.ademar.kasko.data.repository.HybridAssistantRepositoryImpl
+import br.com.ademar.kasko.domain.logic.MarkdownResponseSanitizer
+import br.com.ademar.kasko.domain.logic.OfflineIntentParser
+import br.com.ademar.kasko.domain.logic.RegexOfflineIntentParser
+import br.com.ademar.kasko.domain.logic.ResponseSanitizer
+import br.com.ademar.kasko.domain.repository.HybridAssistantRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides

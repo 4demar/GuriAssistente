@@ -1,7 +1,7 @@
-package br.com.ademar.guri.presentation.settings.model
+package br.com.ademar.kasko.presentation.settings.model
 
 import androidx.annotation.StringRes
-import br.com.ademar.guri.R
+import br.com.ademar.kasko.R
 
 /** Item da lista de modelos (12.9): tamanho já formatado e data em dd/MM/aaaa. */
 data class LocalModelUi(

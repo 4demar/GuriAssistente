@@ -1,6 +1,6 @@
-package br.com.ademar.guri.domain.usecase
+package br.com.ademar.kasko.domain.usecase
 
-import br.com.ademar.guri.domain.repository.HybridAssistantRepository
+import br.com.ademar.kasko.domain.repository.HybridAssistantRepository
 import kotlinx.coroutines.flow.Flow
 
 /** `true` enquanto o Local_Model_File é carregado; alimenta o estado LOADING_MODEL (7.3). */

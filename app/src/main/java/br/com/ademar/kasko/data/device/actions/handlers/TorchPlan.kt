@@ -1,8 +1,8 @@
-package br.com.ademar.guri.data.device.actions.handlers
+package br.com.ademar.kasko.data.device.actions.handlers
 
 import android.hardware.camera2.CameraAccessException
 import android.hardware.camera2.CameraMetadata
-import br.com.ademar.guri.domain.model.FailureReason
+import br.com.ademar.kasko.domain.model.FailureReason
 
 /** Resumo de uma câmera para a escolha da lanterna; [facing] é `LENS_FACING_*` ou null. */
 data class TorchCamera(val id: String, val hasFlash: Boolean, val facing: Int?)

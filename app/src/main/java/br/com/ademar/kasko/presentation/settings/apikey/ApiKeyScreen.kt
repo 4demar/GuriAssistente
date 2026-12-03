@@ -1,4 +1,4 @@
-package br.com.ademar.guri.presentation.settings.apikey
+package br.com.ademar.kasko.presentation.settings.apikey
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -60,12 +60,12 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import br.com.ademar.guri.R
-import br.com.ademar.guri.domain.logic.ApiKeyValidator
-import br.com.ademar.guri.domain.repository.ConnectionTestResult
-import br.com.ademar.guri.presentation.components.MinTouchTarget
-import br.com.ademar.guri.presentation.components.SettingsTopAppBar
-import br.com.ademar.guri.presentation.theme.GuriTheme
+import br.com.ademar.kasko.R
+import br.com.ademar.kasko.domain.logic.ApiKeyValidator
+import br.com.ademar.kasko.domain.repository.ConnectionTestResult
+import br.com.ademar.kasko.presentation.components.MinTouchTarget
+import br.com.ademar.kasko.presentation.components.SettingsTopAppBar
+import br.com.ademar.kasko.presentation.theme.KaskoTheme
 
 /**
  * Tela da API Key (Requisito 11). Liga o [ApiKeyViewModel] ao [ApiKeyContent] e cuida dos efeitos
@@ -333,7 +333,7 @@ private fun TestStatus(state: ApiKeyUiState) {
 @Preview
 @Composable
 private fun ApiKeyContentPreview() {
-    GuriTheme {
+    KaskoTheme {
         ApiKeyContent(
             state = ApiKeyUiState(savedMasked = "AIza••••••••1234", testInProgress = true),
             onBack = {},

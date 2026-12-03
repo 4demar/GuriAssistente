@@ -1,7 +1,7 @@
-package br.com.ademar.guri.data.cloud.gemini
+package br.com.ademar.kasko.data.cloud.gemini
 
-import br.com.ademar.guri.data.cloud.gemini.dto.ErrorEnvelope
-import br.com.ademar.guri.domain.model.FallbackCause
+import br.com.ademar.kasko.data.cloud.gemini.dto.ErrorEnvelope
+import br.com.ademar.kasko.domain.model.FallbackCause
 import kotlinx.serialization.json.JsonPrimitive
 import java.io.IOException
 import java.security.cert.CertificateException

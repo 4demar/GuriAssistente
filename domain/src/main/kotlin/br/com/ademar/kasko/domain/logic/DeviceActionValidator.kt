@@ -1,7 +1,7 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.FailureReason
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.FailureReason
 
 /** Resultado da validação de parâmetros de uma [DeviceAction] (8.7, 8.20). */
 sealed interface ValidationResult {

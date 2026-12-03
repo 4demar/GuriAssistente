@@ -1,11 +1,11 @@
-package br.com.ademar.guri.presentation.assistant
+package br.com.ademar.kasko.presentation.assistant
 
 import androidx.annotation.StringRes
-import br.com.ademar.guri.R
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.domain.model.PendingConfirmation
-import br.com.ademar.guri.domain.model.ReplyNotice
-import br.com.ademar.guri.domain.model.VoiceState
+import br.com.ademar.kasko.R
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.model.PendingConfirmation
+import br.com.ademar.kasko.domain.model.ReplyNotice
+import br.com.ademar.kasko.domain.model.VoiceState
 
 /** Mensagem exibida na lista da conversa (13.5). */
 data class ChatMessageUi(

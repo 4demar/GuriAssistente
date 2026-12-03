@@ -1,10 +1,10 @@
-package br.com.ademar.guri.data.device.actions.handlers
+package br.com.ademar.kasko.data.device.actions.handlers
 
-import br.com.ademar.guri.domain.logic.ResultDescriptions
-import br.com.ademar.guri.domain.model.ActionData
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.DeviceActionResult
-import br.com.ademar.guri.domain.repository.Clock
+import br.com.ademar.kasko.domain.logic.ResultDescriptions
+import br.com.ademar.kasko.domain.model.ActionData
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.DeviceActionResult
+import br.com.ademar.kasko.domain.repository.Clock
 import java.time.DayOfWeek
 import java.time.LocalDateTime
 import javax.inject.Inject

@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.device.actions.handlers
+package br.com.ademar.kasko.data.device.actions.handlers
 
 import android.content.ActivityNotFoundException
 import android.content.Context

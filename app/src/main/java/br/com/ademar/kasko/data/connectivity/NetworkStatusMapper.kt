@@ -1,9 +1,9 @@
-package br.com.ademar.guri.data.connectivity
+package br.com.ademar.kasko.data.connectivity
 
 import android.annotation.SuppressLint
 import android.net.NetworkCapabilities
-import br.com.ademar.guri.domain.model.NetworkStatus
-import br.com.ademar.guri.domain.model.NetworkType
+import br.com.ademar.kasko.domain.model.NetworkStatus
+import br.com.ademar.kasko.domain.model.NetworkType
 
 /**
  * Retrato das capacidades de uma rede, sem tipos Android, para que o mapeamento

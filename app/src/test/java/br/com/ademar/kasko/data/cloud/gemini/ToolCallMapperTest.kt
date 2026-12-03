@@ -1,8 +1,8 @@
-package br.com.ademar.guri.data.cloud.gemini
+package br.com.ademar.kasko.data.cloud.gemini
 
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.SettingsScreen
-import br.com.ademar.guri.domain.testing.arb.arbDeviceAction
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.SettingsScreen
+import br.com.ademar.kasko.domain.testing.arb.arbDeviceAction
 import io.kotest.property.checkAll
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonNull

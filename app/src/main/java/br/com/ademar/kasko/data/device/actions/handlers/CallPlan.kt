@@ -1,6 +1,6 @@
-package br.com.ademar.guri.data.device.actions.handlers
+package br.com.ademar.kasko.data.device.actions.handlers
 
-import br.com.ademar.guri.domain.repository.ConfirmationOutcome
+import br.com.ademar.kasko.domain.repository.ConfirmationOutcome
 
 /** O que fazer depois da confirmação da ligação. */
 enum class CallDecision {

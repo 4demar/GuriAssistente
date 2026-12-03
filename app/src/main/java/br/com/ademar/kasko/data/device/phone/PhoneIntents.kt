@@ -1,11 +1,11 @@
-package br.com.ademar.guri.data.device.phone
+package br.com.ademar.kasko.data.device.phone
 
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
-import br.com.ademar.guri.data.device.actions.handlers.ActivityLauncher
+import br.com.ademar.kasko.data.device.actions.handlers.ActivityLauncher
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 

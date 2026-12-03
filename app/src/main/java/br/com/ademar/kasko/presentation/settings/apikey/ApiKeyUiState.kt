@@ -1,8 +1,8 @@
-package br.com.ademar.guri.presentation.settings.apikey
+package br.com.ademar.kasko.presentation.settings.apikey
 
 import androidx.annotation.StringRes
-import br.com.ademar.guri.R
-import br.com.ademar.guri.domain.repository.ConnectionTestResult
+import br.com.ademar.kasko.R
+import br.com.ademar.kasko.domain.repository.ConnectionTestResult
 
 /** Motivo da rejeição do salvamento (11.6). */
 enum class ApiKeyValidationError(@param:StringRes val messageRes: Int) {

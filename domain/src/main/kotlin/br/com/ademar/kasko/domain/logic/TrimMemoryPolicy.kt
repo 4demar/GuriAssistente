@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
 /**
  * Mapeia níveis de `ComponentCallbacks2.onTrimMemory` para a decisão de descarregar o modelo local (7.4).

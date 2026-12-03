@@ -1,10 +1,10 @@
-package br.com.ademar.guri.data.device.actions.handlers
+package br.com.ademar.kasko.data.device.actions.handlers
 
 import android.content.Intent
 import android.provider.Settings
-import br.com.ademar.guri.domain.logic.ResultDescriptions
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.SettingsScreen
+import br.com.ademar.kasko.domain.logic.ResultDescriptions
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.SettingsScreen
 
 /**
  * Ações de Intent (strings, sem instanciar classes do SDK) para cada ação de configurações,

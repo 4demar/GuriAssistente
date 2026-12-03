@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.memory.room
+package br.com.ademar.kasko.data.memory.room
 
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
@@ -18,10 +18,10 @@ import org.robolectric.annotation.Config
 /** Validates: Requirements 10.1, 10.3, 10.7 */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
-class GuriDatabaseTest {
+class KaskoDatabaseTest {
 
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val opened = mutableListOf<GuriDatabase>()
+    private val opened = mutableListOf<KaskoDatabase>()
 
     @After
     fun tearDown() {
@@ -29,8 +29,8 @@ class GuriDatabaseTest {
         context.deleteDatabase(TEST_DB)
     }
 
-    private fun inMemory(): GuriDatabase =
-        Room.inMemoryDatabaseBuilder(context, GuriDatabase::class.java)
+    private fun inMemory(): KaskoDatabase =
+        Room.inMemoryDatabaseBuilder(context, KaskoDatabase::class.java)
             .allowMainThreadQueries()
             .build()
             .also(opened::add)
@@ -66,11 +66,11 @@ class GuriDatabaseTest {
             db.execSQL("CREATE TABLE messages (foo TEXT)")
             db.execSQL("CREATE TABLE room_master_table (id INTEGER PRIMARY KEY, identity_hash TEXT)")
             db.execSQL("INSERT INTO room_master_table VALUES (42, 'hash-invalido')")
-            db.version = GuriDatabase.VERSION
+            db.version = KaskoDatabase.VERSION
         }
 
         var cause: Throwable? = null
-        val db = GuriDatabase.open(context, TEST_DB) { cause = it }.also(opened::add)
+        val db = KaskoDatabase.open(context, TEST_DB) { cause = it }.also(opened::add)
 
         assertNotNull(cause)
         val dao = db.messageDao()
@@ -80,6 +80,6 @@ class GuriDatabaseTest {
     }
 
     private companion object {
-        const val TEST_DB = "guri-test.db"
+        const val TEST_DB = "kasko-test.db"
     }
 }

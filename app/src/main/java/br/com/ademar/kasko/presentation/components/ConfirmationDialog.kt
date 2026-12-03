@@ -1,4 +1,4 @@
-package br.com.ademar.guri.presentation.components
+package br.com.ademar.kasko.presentation.components
 
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.AlertDialog
@@ -10,10 +10,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import br.com.ademar.guri.R
-import br.com.ademar.guri.domain.model.CallTarget
-import br.com.ademar.guri.domain.model.PendingConfirmation
-import br.com.ademar.guri.presentation.theme.GuriTheme
+import br.com.ademar.kasko.R
+import br.com.ademar.kasko.domain.model.CallTarget
+import br.com.ademar.kasko.domain.model.PendingConfirmation
+import br.com.ademar.kasko.presentation.theme.KaskoTheme
 
 /** Altura mínima dos alvos de toque (13.8). */
 internal val MinTouchTarget = 48.dp
@@ -58,7 +58,7 @@ fun ConfirmationDialog(
 @Preview
 @Composable
 private fun ConfirmationDialogPreview() {
-    GuriTheme {
+    KaskoTheme {
         ConfirmationDialog(
             confirmation = PendingConfirmation(CallTarget("Mãe", "+55 51 99999-0000"), deadlineMillis = 0L),
             onConfirm = {},

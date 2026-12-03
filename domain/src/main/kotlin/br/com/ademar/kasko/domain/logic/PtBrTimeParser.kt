@@ -1,6 +1,6 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.core.text.TextNormalizer
+import br.com.ademar.kasko.core.text.TextNormalizer
 
 /** Horário de relógio em 24 horas (00:00 a 23:59). */
 data class ClockTime(val hour: Int, val minute: Int)

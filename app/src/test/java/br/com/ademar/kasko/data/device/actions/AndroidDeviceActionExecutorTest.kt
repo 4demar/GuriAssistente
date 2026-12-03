@@ -1,13 +1,13 @@
-package br.com.ademar.guri.data.device.actions
+package br.com.ademar.kasko.data.device.actions
 
-import br.com.ademar.guri.data.cloud.gemini.ToolDefinitions
-import br.com.ademar.guri.data.device.actions.handlers.DeviceActionHandler
-import br.com.ademar.guri.domain.logic.ResultDescriptions
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.DeviceActionResult
-import br.com.ademar.guri.domain.model.FailureReason
-import br.com.ademar.guri.domain.model.SettingsScreen
-import br.com.ademar.guri.domain.repository.ActionOrigin
+import br.com.ademar.kasko.data.cloud.gemini.ToolDefinitions
+import br.com.ademar.kasko.data.device.actions.handlers.DeviceActionHandler
+import br.com.ademar.kasko.domain.logic.ResultDescriptions
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.DeviceActionResult
+import br.com.ademar.kasko.domain.model.FailureReason
+import br.com.ademar.kasko.domain.model.SettingsScreen
+import br.com.ademar.kasko.domain.repository.ActionOrigin
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals

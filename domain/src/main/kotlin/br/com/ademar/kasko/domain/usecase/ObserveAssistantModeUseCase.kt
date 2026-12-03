@@ -1,7 +1,7 @@
-package br.com.ademar.guri.domain.usecase
+package br.com.ademar.kasko.domain.usecase
 
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.domain.repository.HybridAssistantRepository
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.repository.HybridAssistantRepository
 import kotlinx.coroutines.flow.Flow
 
 /** Modo ativo do assistente; o repositório já emite só em mudança (6.7). */

@@ -1,8 +1,8 @@
-package br.com.ademar.guri.domain.repository
+package br.com.ademar.kasko.domain.repository
 
-import br.com.ademar.guri.domain.model.ChatMessage
-import br.com.ademar.guri.domain.model.FallbackCause
-import br.com.ademar.guri.domain.model.ToolDefinition
+import br.com.ademar.kasko.domain.model.ChatMessage
+import br.com.ademar.kasko.domain.model.FallbackCause
+import br.com.ademar.kasko.domain.model.ToolDefinition
 
 interface CloudLlmDataSource {
     /**

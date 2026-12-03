@@ -1,4 +1,4 @@
-package br.com.ademar.guri.presentation.navigation
+package br.com.ademar.kasko.presentation.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -8,15 +8,15 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import br.com.ademar.guri.presentation.assistant.AssistantScreen
-import br.com.ademar.guri.presentation.permissions.AndroidPermissionManager
-import br.com.ademar.guri.presentation.permissions.PermissionRationaleDialog
-import br.com.ademar.guri.presentation.settings.apikey.ApiKeyScreen
-import br.com.ademar.guri.presentation.settings.model.ModelManagementScreen
-import br.com.ademar.guri.presentation.settings.voice.VoiceSettingsScreen
+import br.com.ademar.kasko.presentation.assistant.AssistantScreen
+import br.com.ademar.kasko.presentation.permissions.AndroidPermissionManager
+import br.com.ademar.kasko.presentation.permissions.PermissionRationaleDialog
+import br.com.ademar.kasko.presentation.settings.apikey.ApiKeyScreen
+import br.com.ademar.kasko.presentation.settings.model.ModelManagementScreen
+import br.com.ademar.kasko.presentation.settings.voice.VoiceSettingsScreen
 
 /** Rotas do app. A [ASSISTANT] é o destino inicial; as demais ficam a 2 toques dela (13.7). */
-object GuriRoutes {
+object KaskoRoutes {
     const val ASSISTANT = "assistant"
     const val API_KEY = "settings/api-key"
     const val MODELS = "settings/models"
@@ -31,22 +31,22 @@ object GuriRoutes {
  * [AndroidPermissionManager] é único no app e pode ser acionado por qualquer ViewModel.
  */
 @Composable
-fun GuriNavHost(
+fun KaskoNavHost(
     permissionManager: AndroidPermissionManager,
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
 ) {
-    NavHost(navController = navController, startDestination = GuriRoutes.ASSISTANT, modifier = modifier) {
-        composable(GuriRoutes.ASSISTANT) {
+    NavHost(navController = navController, startDestination = KaskoRoutes.ASSISTANT, modifier = modifier) {
+        composable(KaskoRoutes.ASSISTANT) {
             AssistantScreen(
-                onOpenApiKey = { navController.navigateSingleTop(GuriRoutes.API_KEY) },
-                onOpenModels = { navController.navigateSingleTop(GuriRoutes.MODELS) },
-                onOpenVoiceSettings = { navController.navigateSingleTop(GuriRoutes.VOICE) },
+                onOpenApiKey = { navController.navigateSingleTop(KaskoRoutes.API_KEY) },
+                onOpenModels = { navController.navigateSingleTop(KaskoRoutes.MODELS) },
+                onOpenVoiceSettings = { navController.navigateSingleTop(KaskoRoutes.VOICE) },
             )
         }
-        composable(GuriRoutes.API_KEY) { ApiKeyScreen(onBack = navController::popBackStack) }
-        composable(GuriRoutes.MODELS) { ModelManagementScreen(onBack = navController::popBackStack) }
-        composable(GuriRoutes.VOICE) { VoiceSettingsScreen(onBack = navController::popBackStack) }
+        composable(KaskoRoutes.API_KEY) { ApiKeyScreen(onBack = navController::popBackStack) }
+        composable(KaskoRoutes.MODELS) { ModelManagementScreen(onBack = navController::popBackStack) }
+        composable(KaskoRoutes.VOICE) { VoiceSettingsScreen(onBack = navController::popBackStack) }
     }
 
     val rationale by permissionManager.rationale.collectAsStateWithLifecycle()

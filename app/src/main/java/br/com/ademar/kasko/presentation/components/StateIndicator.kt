@@ -1,4 +1,4 @@
-package br.com.ademar.guri.presentation.components
+package br.com.ademar.kasko.presentation.components
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.InfiniteRepeatableSpec
@@ -37,11 +37,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import br.com.ademar.guri.R
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.domain.model.VoiceState
-import br.com.ademar.guri.presentation.theme.GuriTheme
-import br.com.ademar.guri.presentation.theme.guriColors
+import br.com.ademar.kasko.R
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.model.VoiceState
+import br.com.ademar.kasko.presentation.theme.KaskoTheme
+import br.com.ademar.kasko.presentation.theme.kaskoColors
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -98,7 +98,7 @@ fun StateIndicator(
     indicatorSize: Dp = 160.dp,
     reducedMotion: Boolean = rememberReducedMotion().value,
 ) {
-    val colors = MaterialTheme.guriColors
+    val colors = MaterialTheme.kaskoColors
     val stateColor = colors.stateColor(voiceState)
     val modeColor = colors.modeColor(mode)
     val stateLabel = stringResource(voiceState.labelRes())
@@ -234,7 +234,7 @@ private fun DrawScope.drawBeat(t: Float, color: Color) {
 @Preview(showBackground = true, backgroundColor = 0xFF0A0E1A)
 @Composable
 private fun StateIndicatorPreview() {
-    GuriTheme {
+    KaskoTheme {
         StateIndicator(VoiceState.LISTENING, AssistantMode.ONLINE_CLOUD, reducedMotion = true)
     }
 }

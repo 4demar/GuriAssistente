@@ -1,11 +1,11 @@
-package br.com.ademar.guri.data.memory.room
+package br.com.ademar.kasko.data.memory.room
 
-import br.com.ademar.guri.core.coroutines.DispatcherProvider
-import br.com.ademar.guri.core.log.SafeLogger
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.domain.model.ChatMessage
-import br.com.ademar.guri.domain.model.Role
-import br.com.ademar.guri.domain.repository.ConversationMemory
+import br.com.ademar.kasko.core.coroutines.DispatcherProvider
+import br.com.ademar.kasko.core.log.SafeLogger
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.model.ChatMessage
+import br.com.ademar.kasko.domain.model.Role
+import br.com.ademar.kasko.domain.repository.ConversationMemory
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

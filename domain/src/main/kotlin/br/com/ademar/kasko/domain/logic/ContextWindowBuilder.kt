@@ -1,7 +1,7 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.model.ChatMessage
-import br.com.ademar.guri.domain.model.Role
+import br.com.ademar.kasko.domain.model.ChatMessage
+import br.com.ademar.kasko.domain.model.Role
 
 /** Resultado da montagem da janela de contexto do modelo local (7.7, 7.11). */
 sealed interface ContextWindow {
@@ -16,7 +16,7 @@ sealed interface ContextWindow {
  * Decide quais mensagens do histórico entram no prompt local (7.7, 10.5).
  *
  * Contagem de tokens (consistente com o formato de turnos do prompt local
- * `<persona>\n\nUsuário: ...\nGuri: ...`):
+ * `<persona>\n\nUsuário: ...\nKasko: ...`):
  * - persona: `tokenCounter(persona)`;
  * - mensagem atual: `tokenCounter(formatTurn(Role.USER, current))`;
  * - cada mensagem do histórico: `tokenCounter(formatTurn(message.role, message.text))`.
@@ -56,7 +56,7 @@ class ContextWindowBuilder(private val tokenCounter: (String) -> Int) {
 
     companion object {
         const val USER_PREFIX = "Usuário: "
-        const val ASSISTANT_PREFIX = "Guri: "
+        const val ASSISTANT_PREFIX = "Kasko: "
 
         /** Formata um turno do prompt local; usado tanto na contagem quanto na montagem do prompt. */
         fun formatTurn(role: Role, text: String): String = when (role) {

@@ -1,13 +1,13 @@
-package br.com.ademar.guri.di
+package br.com.ademar.kasko.di
 
 import android.content.Context
-import br.com.ademar.guri.core.coroutines.DispatcherProvider
-import br.com.ademar.guri.core.log.SafeLogger
-import br.com.ademar.guri.data.memory.room.GuriDatabase
-import br.com.ademar.guri.data.memory.room.MessageDao
-import br.com.ademar.guri.data.memory.room.RoomConversationMemory
-import br.com.ademar.guri.data.model.manager.LocalModelDao
-import br.com.ademar.guri.domain.repository.ConversationMemory
+import br.com.ademar.kasko.core.coroutines.DispatcherProvider
+import br.com.ademar.kasko.core.log.SafeLogger
+import br.com.ademar.kasko.data.memory.room.KaskoDatabase
+import br.com.ademar.kasko.data.memory.room.MessageDao
+import br.com.ademar.kasko.data.memory.room.RoomConversationMemory
+import br.com.ademar.kasko.data.model.manager.LocalModelDao
+import br.com.ademar.kasko.domain.repository.ConversationMemory
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -25,10 +25,10 @@ abstract class DatabaseModule {
     abstract fun bindConversationMemory(impl: RoomConversationMemory): ConversationMemory
 
     companion object {
-        private const val TAG = "GuriDatabase"
+        private const val TAG = "KaskoDatabase"
 
         /**
-         * [GuriDatabase.open] faz E/S de disco. O singleton é criado na primeira injeção;
+         * [KaskoDatabase.open] faz E/S de disco. O singleton é criado na primeira injeção;
          * quem injeta o banco (ou um DAO) deve fazê-lo fora da thread principal ou por
          * `Lazy`/`Provider`, para que a abertura aconteça num dispatcher de E/S.
          */
@@ -37,17 +37,17 @@ abstract class DatabaseModule {
         fun provideDatabase(
             @ApplicationContext context: Context,
             logger: SafeLogger,
-        ): GuriDatabase = GuriDatabase.open(context) { cause ->
+        ): KaskoDatabase = KaskoDatabase.open(context) { cause ->
             logger.w(TAG, "Banco ilegível; apagado e recriado vazio", cause)
         }
 
         @Provides
         @Singleton
-        fun provideMessageDao(database: GuriDatabase): MessageDao = database.messageDao()
+        fun provideMessageDao(database: KaskoDatabase): MessageDao = database.messageDao()
 
         @Provides
         @Singleton
-        fun provideLocalModelDao(database: GuriDatabase): LocalModelDao = database.localModelDao()
+        fun provideLocalModelDao(database: KaskoDatabase): LocalModelDao = database.localModelDao()
 
         @Provides
         @Singleton

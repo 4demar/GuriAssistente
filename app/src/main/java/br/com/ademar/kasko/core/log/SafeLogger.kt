@@ -1,4 +1,4 @@
-package br.com.ademar.guri.core.log
+package br.com.ademar.kasko.core.log
 
 import android.util.Log
 

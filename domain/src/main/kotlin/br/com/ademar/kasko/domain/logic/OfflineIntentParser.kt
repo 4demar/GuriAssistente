@@ -1,6 +1,6 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.DeviceAction
 import java.time.LocalDateTime
 
 /** Reconhece Device_Actions em texto pt-BR sem rede (Requisito 9). */

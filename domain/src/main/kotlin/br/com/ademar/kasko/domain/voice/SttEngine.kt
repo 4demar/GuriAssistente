@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.voice
+package br.com.ademar.kasko.domain.voice
 
 import kotlinx.coroutines.flow.Flow
 

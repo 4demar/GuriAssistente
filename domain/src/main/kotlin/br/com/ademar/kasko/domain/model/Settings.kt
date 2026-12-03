@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.model
+package br.com.ademar.kasko.domain.model
 
 /** Preferência de tema salva pelo usuário; ausência (null) significa tema escuro (13.1). */
 enum class ThemePreference { DARK, LIGHT }

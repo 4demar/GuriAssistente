@@ -1,8 +1,8 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.model.AssistantMode.OFFLINE_EDGE
-import br.com.ademar.guri.domain.model.AssistantMode.ONLINE_CLOUD
-import br.com.ademar.guri.domain.model.FallbackCause
+import br.com.ademar.kasko.domain.model.AssistantMode.OFFLINE_EDGE
+import br.com.ademar.kasko.domain.model.AssistantMode.ONLINE_CLOUD
+import br.com.ademar.kasko.domain.model.FallbackCause
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue

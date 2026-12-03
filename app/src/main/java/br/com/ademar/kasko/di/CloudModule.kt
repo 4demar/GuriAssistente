@@ -1,8 +1,8 @@
-package br.com.ademar.guri.di
+package br.com.ademar.kasko.di
 
-import br.com.ademar.guri.data.cloud.gemini.GeminiRestCloudLlmDataSource
-import br.com.ademar.guri.data.cloud.gemini.createGeminiHttpClient
-import br.com.ademar.guri.domain.repository.CloudLlmDataSource
+import br.com.ademar.kasko.data.cloud.gemini.GeminiRestCloudLlmDataSource
+import br.com.ademar.kasko.data.cloud.gemini.createGeminiHttpClient
+import br.com.ademar.kasko.domain.repository.CloudLlmDataSource
 import dagger.Binds
 import dagger.Module
 import dagger.Provides

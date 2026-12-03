@@ -1,13 +1,13 @@
-package br.com.ademar.guri.data.device.contacts
+package br.com.ademar.kasko.data.device.contacts
 
 import android.Manifest
-import br.com.ademar.guri.core.log.SafeLogger
-import br.com.ademar.guri.data.device.PermissionChecker
-import br.com.ademar.guri.domain.logic.DeviceActionValidator
-import br.com.ademar.guri.domain.logic.ResultDescriptions
-import br.com.ademar.guri.domain.model.CallTarget
-import br.com.ademar.guri.domain.model.DeviceActionResult
-import br.com.ademar.guri.domain.model.FailureReason
+import br.com.ademar.kasko.core.log.SafeLogger
+import br.com.ademar.kasko.data.device.PermissionChecker
+import br.com.ademar.kasko.domain.logic.DeviceActionValidator
+import br.com.ademar.kasko.domain.logic.ResultDescriptions
+import br.com.ademar.kasko.domain.model.CallTarget
+import br.com.ademar.kasko.domain.model.DeviceActionResult
+import br.com.ademar.kasko.domain.model.FailureReason
 import kotlinx.coroutines.CancellationException
 import javax.inject.Inject
 

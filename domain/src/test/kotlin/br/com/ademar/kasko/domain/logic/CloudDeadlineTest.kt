@@ -1,7 +1,7 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.logic.CloudDeadline.Outcome
-import br.com.ademar.guri.domain.testing.FakeClock
+import br.com.ademar.kasko.domain.logic.CloudDeadline.Outcome
+import br.com.ademar.kasko.domain.testing.FakeClock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi

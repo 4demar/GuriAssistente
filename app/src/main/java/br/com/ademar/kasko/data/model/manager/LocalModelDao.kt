@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.model.manager
+package br.com.ademar.kasko.data.model.manager
 
 import androidx.room.Dao
 import androidx.room.Query

@@ -1,7 +1,7 @@
-package br.com.ademar.guri.domain.repository
+package br.com.ademar.kasko.domain.repository
 
-import br.com.ademar.guri.domain.model.CallTarget
-import br.com.ademar.guri.domain.model.PendingConfirmation
+import br.com.ademar.kasko.domain.model.CallTarget
+import br.com.ademar.kasko.domain.model.PendingConfirmation
 import kotlinx.coroutines.flow.StateFlow
 
 /** Ponte entre o executor de ações e a UI para confirmar ligações (16.11, 16.12). */

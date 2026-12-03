@@ -1,9 +1,9 @@
-package br.com.ademar.guri.domain.usecase
+package br.com.ademar.kasko.domain.usecase
 
-import br.com.ademar.guri.domain.repository.ApiKeyReadResult
-import br.com.ademar.guri.domain.repository.ApiKeyStore
-import br.com.ademar.guri.domain.repository.CloudLlmDataSource
-import br.com.ademar.guri.domain.repository.ConnectionTestResult
+import br.com.ademar.kasko.domain.repository.ApiKeyReadResult
+import br.com.ademar.kasko.domain.repository.ApiKeyStore
+import br.com.ademar.kasko.domain.repository.CloudLlmDataSource
+import br.com.ademar.kasko.domain.repository.ConnectionTestResult
 
 /**
  * "Testar conexão" (11.4): usa a chave digitada no campo ou, se o campo estiver vazio após

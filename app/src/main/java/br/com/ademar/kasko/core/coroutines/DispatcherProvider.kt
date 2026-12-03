@@ -1,4 +1,4 @@
-package br.com.ademar.guri.core.coroutines
+package br.com.ademar.kasko.core.coroutines
 
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -32,6 +32,6 @@ class DefaultDispatcherProvider : DispatcherProvider {
         }.asCoroutineDispatcher()
 
     private companion object {
-        const val LOCAL_INFERENCE_THREAD_NAME = "guri-local-inference"
+        const val LOCAL_INFERENCE_THREAD_NAME = "kasko-local-inference"
     }
 }

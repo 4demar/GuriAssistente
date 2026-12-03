@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
 /**
  * Regras de remoção de Markdown compartilhadas entre [MarkdownDetector] e

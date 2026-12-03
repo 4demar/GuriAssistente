@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.settings.datastore
+package br.com.ademar.kasko.data.settings.datastore
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -10,10 +10,10 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
-import br.com.ademar.guri.di.SettingsDataStore
-import br.com.ademar.guri.domain.model.SettingsSnapshot
-import br.com.ademar.guri.domain.model.ThemePreference
-import br.com.ademar.guri.domain.repository.SettingsRepository
+import br.com.ademar.kasko.di.SettingsDataStore
+import br.com.ademar.kasko.domain.model.SettingsSnapshot
+import br.com.ademar.kasko.domain.model.ThemePreference
+import br.com.ademar.kasko.domain.repository.SettingsRepository
 import java.io.IOException
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow

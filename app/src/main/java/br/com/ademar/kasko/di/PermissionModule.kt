@@ -1,9 +1,9 @@
-package br.com.ademar.guri.di
+package br.com.ademar.kasko.di
 
-import br.com.ademar.guri.domain.permission.PermissionManager
-import br.com.ademar.guri.presentation.permissions.AndroidPermissionManager
-import br.com.ademar.guri.presentation.permissions.PermissionFlagStore
-import br.com.ademar.guri.presentation.permissions.SharedPreferencesPermissionFlagStore
+import br.com.ademar.kasko.domain.permission.PermissionManager
+import br.com.ademar.kasko.presentation.permissions.AndroidPermissionManager
+import br.com.ademar.kasko.presentation.permissions.PermissionFlagStore
+import br.com.ademar.kasko.presentation.permissions.SharedPreferencesPermissionFlagStore
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

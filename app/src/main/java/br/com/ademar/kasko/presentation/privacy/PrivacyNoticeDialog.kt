@@ -1,4 +1,4 @@
-package br.com.ademar.guri.presentation.privacy
+package br.com.ademar.kasko.presentation.privacy
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,9 +16,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import br.com.ademar.guri.R
-import br.com.ademar.guri.presentation.components.MinTouchTarget
-import br.com.ademar.guri.presentation.theme.GuriTheme
+import br.com.ademar.kasko.R
+import br.com.ademar.kasko.presentation.components.MinTouchTarget
+import br.com.ademar.kasko.presentation.theme.KaskoTheme
 
 /**
  * Aviso de privacidade do modo `ONLINE_CLOUD` (16.7, 16.8). Informa que o texto das conversas vai
@@ -68,7 +68,7 @@ fun PrivacyNoticeDialog(
 @Preview
 @Composable
 private fun PrivacyNoticeDialogPreview() {
-    GuriTheme {
+    KaskoTheme {
         PrivacyNoticeDialog(onAccept = {}, onDecline = {})
     }
 }

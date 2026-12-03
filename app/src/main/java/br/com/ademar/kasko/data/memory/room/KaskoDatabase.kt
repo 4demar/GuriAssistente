@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.memory.room
+package br.com.ademar.kasko.data.memory.room
 
 import android.content.Context
 import android.database.sqlite.SQLiteException
@@ -6,15 +6,15 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
-import br.com.ademar.guri.data.model.manager.LocalModelDao
-import br.com.ademar.guri.data.model.manager.LocalModelEntity
+import br.com.ademar.kasko.data.model.manager.LocalModelDao
+import br.com.ademar.kasko.data.model.manager.LocalModelEntity
 
 @Database(
     entities = [MessageEntity::class, LocalModelEntity::class],
-    version = GuriDatabase.VERSION,
+    version = KaskoDatabase.VERSION,
     exportSchema = true,
 )
-abstract class GuriDatabase : RoomDatabase() {
+abstract class KaskoDatabase : RoomDatabase() {
 
     abstract fun messageDao(): MessageDao
 
@@ -22,7 +22,7 @@ abstract class GuriDatabase : RoomDatabase() {
 
     companion object {
         const val VERSION = 1
-        const val NAME = "guri.db"
+        const val NAME = "kasko.db"
 
         /**
          * Migrações explícitas entre versões do esquema (esquemas exportados em `app/schemas`).
@@ -45,7 +45,7 @@ abstract class GuriDatabase : RoomDatabase() {
             context: Context,
             name: String = NAME,
             onReset: (Throwable) -> Unit = {},
-        ): GuriDatabase {
+        ): KaskoDatabase {
             val appContext = context.applicationContext
             val first = build(appContext, name)
             return try {
@@ -60,22 +60,22 @@ abstract class GuriDatabase : RoomDatabase() {
         private fun recreate(
             context: Context,
             name: String,
-            broken: GuriDatabase,
+            broken: KaskoDatabase,
             cause: Throwable,
             onReset: (Throwable) -> Unit,
-        ): GuriDatabase {
+        ): KaskoDatabase {
             runCatching { broken.close() }
             context.deleteDatabase(name)
             onReset(cause)
             return build(context, name).forceOpen()
         }
 
-        private fun build(context: Context, name: String): GuriDatabase =
-            Room.databaseBuilder(context, GuriDatabase::class.java, name)
+        private fun build(context: Context, name: String): KaskoDatabase =
+            Room.databaseBuilder(context, KaskoDatabase::class.java, name)
                 .addMigrations(*MIGRATIONS)
                 .build()
 
-        private fun GuriDatabase.forceOpen(): GuriDatabase = apply {
+        private fun KaskoDatabase.forceOpen(): KaskoDatabase = apply {
             openHelper.writableDatabase
         }
     }

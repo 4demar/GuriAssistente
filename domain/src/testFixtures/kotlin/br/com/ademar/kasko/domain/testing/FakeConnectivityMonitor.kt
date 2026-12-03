@@ -1,8 +1,8 @@
-package br.com.ademar.guri.domain.testing
+package br.com.ademar.kasko.domain.testing
 
-import br.com.ademar.guri.domain.model.NetworkStatus
-import br.com.ademar.guri.domain.model.NetworkType
-import br.com.ademar.guri.domain.repository.ConnectivityMonitor
+import br.com.ademar.kasko.domain.model.NetworkStatus
+import br.com.ademar.kasko.domain.model.NetworkType
+import br.com.ademar.kasko.domain.repository.ConnectivityMonitor
 import kotlinx.coroutines.ExperimentalForInheritanceCoroutinesApi
 import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.MutableStateFlow

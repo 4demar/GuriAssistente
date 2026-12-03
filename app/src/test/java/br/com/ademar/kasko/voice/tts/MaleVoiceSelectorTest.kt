@@ -1,6 +1,6 @@
-package br.com.ademar.guri.voice.tts
+package br.com.ademar.kasko.voice.tts
 
-import br.com.ademar.guri.domain.voice.VoiceInfo
+import br.com.ademar.kasko.domain.voice.VoiceInfo
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -82,8 +82,8 @@ class MaleVoiceSelectorTest {
 
     @Test
     fun `custom name markers are honored`() {
-        val custom = MaleVoiceSelector(nameMarkers = listOf("guri"))
-        val voice = VoiceInfo("voz-guri", "pt-BR")
+        val custom = MaleVoiceSelector(nameMarkers = listOf("kasko"))
+        val voice = VoiceInfo("voz-kasko", "pt-BR")
 
         assertEquals(VoiceSelection.Male(voice), custom.select(listOf(femaleLocal, voice)))
     }

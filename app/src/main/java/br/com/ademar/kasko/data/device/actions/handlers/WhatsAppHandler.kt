@@ -1,15 +1,15 @@
-package br.com.ademar.guri.data.device.actions.handlers
+package br.com.ademar.kasko.data.device.actions.handlers
 
-import br.com.ademar.guri.data.device.contacts.ContactResolution
-import br.com.ademar.guri.data.device.contacts.ContactResolver
-import br.com.ademar.guri.data.device.phone.PhoneIntents
-import br.com.ademar.guri.data.device.phone.RegionCallingCodeProvider
-import br.com.ademar.guri.data.device.phone.WhatsAppLink
-import br.com.ademar.guri.domain.logic.PhoneNumberNormalizer
-import br.com.ademar.guri.domain.logic.ResultDescriptions
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.DeviceActionResult
-import br.com.ademar.guri.domain.model.FailureReason
+import br.com.ademar.kasko.data.device.contacts.ContactResolution
+import br.com.ademar.kasko.data.device.contacts.ContactResolver
+import br.com.ademar.kasko.data.device.phone.PhoneIntents
+import br.com.ademar.kasko.data.device.phone.RegionCallingCodeProvider
+import br.com.ademar.kasko.data.device.phone.WhatsAppLink
+import br.com.ademar.kasko.domain.logic.PhoneNumberNormalizer
+import br.com.ademar.kasko.domain.logic.ResultDescriptions
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.DeviceActionResult
+import br.com.ademar.kasko.domain.model.FailureReason
 import javax.inject.Inject
 
 /**

@@ -1,7 +1,7 @@
-package br.com.ademar.guri.presentation.permissions
+package br.com.ademar.kasko.presentation.permissions
 
 import android.content.Context
-import br.com.ademar.guri.domain.permission.AppPermission
+import br.com.ademar.kasko.domain.permission.AppPermission
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -18,7 +18,7 @@ interface PermissionFlagStore {
 }
 
 /**
- * Guarda as marcas em `SharedPreferences` (`guri_permissions.xml`). Foi escolhido em vez do
+ * Guarda as marcas em `SharedPreferences` (`kasko_permissions.xml`). Foi escolhido em vez do
  * DataStore porque `refresh()` é síncrono e as leituras são poucas e pequenas; a gravação usa
  * `apply()` (assíncrona). O arquivo fica fora do backup e da transferência entre dispositivos,
  * como as próprias concessões de permissão do sistema.
@@ -48,6 +48,6 @@ class SharedPreferencesPermissionFlagStore @Inject constructor(
     private fun permanentKey(permission: AppPermission) = "permanently_denied_${permission.name}"
 
     companion object {
-        const val FILE_NAME = "guri_permissions"
+        const val FILE_NAME = "kasko_permissions"
     }
 }

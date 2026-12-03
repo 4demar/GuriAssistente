@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.cloud.gemini
+package br.com.ademar.kasko.data.cloud.gemini
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine

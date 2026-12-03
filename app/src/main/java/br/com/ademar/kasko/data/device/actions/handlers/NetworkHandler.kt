@@ -1,12 +1,12 @@
-package br.com.ademar.guri.data.device.actions.handlers
+package br.com.ademar.kasko.data.device.actions.handlers
 
-import br.com.ademar.guri.domain.logic.ResultDescriptions
-import br.com.ademar.guri.domain.model.ActionData
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.DeviceActionResult
-import br.com.ademar.guri.domain.model.NetworkStatus
-import br.com.ademar.guri.domain.model.NetworkType
-import br.com.ademar.guri.domain.repository.ConnectivityMonitor
+import br.com.ademar.kasko.domain.logic.ResultDescriptions
+import br.com.ademar.kasko.domain.model.ActionData
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.DeviceActionResult
+import br.com.ademar.kasko.domain.model.NetworkStatus
+import br.com.ademar.kasko.domain.model.NetworkType
+import br.com.ademar.kasko.domain.repository.ConnectivityMonitor
 import javax.inject.Inject
 
 /** 8.6: tipo de conexão ativa e internet validada, lidos de [ConnectivityMonitor.currentStatus]. */

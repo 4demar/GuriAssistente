@@ -1,4 +1,4 @@
-package br.com.ademar.guri.presentation.components
+package br.com.ademar.kasko.presentation.components
 
 import android.content.ContentResolver
 import android.database.ContentObserver

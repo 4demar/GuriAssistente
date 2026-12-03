@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Guri</string>
+    <string name="app_name">Kasko</string>
     <!-- Serviço da palavra de ativação (Requisito 3.4, 3.6) -->
     <string name="wake_word_channel_name">Escuta da palavra de ativação</string>
-    <string name="wake_word_channel_description">Mostra quando o Guri está escutando \"Ei, Guri\" em segundo plano.</string>
-    <string name="wake_word_notification_title">Guri escutando</string>
-    <string name="wake_word_notification_text">Diga \"Ei, Guri\" ou \"Fala, Guri\" para chamar o assistente.</string>
+    <string name="wake_word_channel_description">Mostra quando o Kasko está escutando \"Ei, Kasko\" em segundo plano.</string>
+    <string name="wake_word_notification_title">Kasko escutando</string>
+    <string name="wake_word_notification_text">Diga \"Ei, Kasko\" ou \"Fala, Kasko\" para chamar o assistente.</string>
     <string name="wake_word_notification_action_disable">Desativar</string>
 
     <!-- Explicação antes do pedido de permissão (Requisito 14.2): título + mensagem ≤ 200 caracteres -->
     <string name="permission_action_continue">Continuar</string>
     <string name="permission_action_not_now">Agora não</string>
     <string name="permission_rationale_record_audio_title">Microfone</string>
-    <string name="permission_rationale_record_audio">Para conversar por voz, o Guri precisa do microfone. Ele só escuta quando você toca no microfone ou ativa a palavra de ativação.</string>
+    <string name="permission_rationale_record_audio">Para conversar por voz, o Kasko precisa do microfone. Ele só escuta quando você toca no microfone ou ativa a palavra de ativação.</string>
     <string name="permission_rationale_call_phone_title">Ligações</string>
-    <string name="permission_rationale_call_phone">Para ligar direto quando você pedir, o Guri precisa da permissão de telefone. Sem ela, ele abre o discador com o número preenchido.</string>
+    <string name="permission_rationale_call_phone">Para ligar direto quando você pedir, o Kasko precisa da permissão de telefone. Sem ela, ele abre o discador com o número preenchido.</string>
     <string name="permission_rationale_read_contacts_title">Contatos</string>
-    <string name="permission_rationale_read_contacts">Para ligar ou mandar mensagem pelo nome da pessoa, o Guri precisa ler seus contatos. Sem isso, você ainda pode dizer o número.</string>
+    <string name="permission_rationale_read_contacts">Para ligar ou mandar mensagem pelo nome da pessoa, o Kasko precisa ler seus contatos. Sem isso, você ainda pode dizer o número.</string>
     <string name="permission_rationale_post_notifications_title">Notificações</string>
-    <string name="permission_rationale_post_notifications">Para escutar a palavra de ativação em segundo plano, o Guri precisa mostrar uma notificação avisando que a escuta está ligada.</string>
+    <string name="permission_rationale_post_notifications">Para escutar a palavra de ativação em segundo plano, o Kasko precisa mostrar uma notificação avisando que a escuta está ligada.</string>
 
     <!-- Negação permanente (Requisito 14.4) e voz sem permissão (14.3) -->
     <string name="permission_open_settings">Abrir configurações</string>
-    <string name="permission_permanently_denied_record_audio">A permissão de microfone está negada. Ative nas configurações do Guri.</string>
-    <string name="permission_permanently_denied_call_phone">A permissão de telefone está negada. Ative nas configurações do Guri.</string>
-    <string name="permission_permanently_denied_read_contacts">A permissão de contatos está negada. Ative nas configurações do Guri.</string>
-    <string name="permission_permanently_denied_post_notifications">A permissão de notificações está negada. Ative nas configurações do Guri.</string>
+    <string name="permission_permanently_denied_record_audio">A permissão de microfone está negada. Ative nas configurações do Kasko.</string>
+    <string name="permission_permanently_denied_call_phone">A permissão de telefone está negada. Ative nas configurações do Kasko.</string>
+    <string name="permission_permanently_denied_read_contacts">A permissão de contatos está negada. Ative nas configurações do Kasko.</string>
+    <string name="permission_permanently_denied_post_notifications">A permissão de notificações está negada. Ative nas configurações do Kasko.</string>
     <string name="permission_voice_disabled">Voz desabilitada por falta de permissão do microfone.</string>
 </resources>

@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.local.mediapipe
+package br.com.ademar.kasko.data.local.mediapipe
 
 /**
  * Adaptador sobre o motor de inferência local. Isola a API do MediaPipe do restante do app,

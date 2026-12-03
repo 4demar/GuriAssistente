@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
 /**
  * Remove marcação Markdown do texto antes de exibir e falar a resposta (1.6, 1.7).

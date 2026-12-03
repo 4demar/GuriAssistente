@@ -1,4 +1,4 @@
-package br.com.ademar.guri.presentation.permissions
+package br.com.ademar.kasko.presentation.permissions
 
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.AlertDialog

@@ -1,9 +1,9 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.logic.ModelImportValidator.FREE_SPACE_MARGIN
-import br.com.ademar.guri.domain.logic.ModelImportValidator.MAX_BYTES
-import br.com.ademar.guri.domain.logic.ModelImportValidator.WARN_BYTES
-import br.com.ademar.guri.domain.model.ImportPrecheck
+import br.com.ademar.kasko.domain.logic.ModelImportValidator.FREE_SPACE_MARGIN
+import br.com.ademar.kasko.domain.logic.ModelImportValidator.MAX_BYTES
+import br.com.ademar.kasko.domain.logic.ModelImportValidator.WARN_BYTES
+import br.com.ademar.kasko.domain.model.ImportPrecheck
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 

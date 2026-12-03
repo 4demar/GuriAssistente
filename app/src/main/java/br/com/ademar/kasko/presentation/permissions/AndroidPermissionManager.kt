@@ -1,10 +1,10 @@
-package br.com.ademar.guri.presentation.permissions
+package br.com.ademar.kasko.presentation.permissions
 
 import android.os.Build
-import br.com.ademar.guri.data.device.PermissionChecker
-import br.com.ademar.guri.domain.permission.AppPermission
-import br.com.ademar.guri.domain.permission.PermissionManager
-import br.com.ademar.guri.domain.permission.PermissionStatus
+import br.com.ademar.kasko.data.device.PermissionChecker
+import br.com.ademar.kasko.domain.permission.AppPermission
+import br.com.ademar.kasko.domain.permission.PermissionManager
+import br.com.ademar.kasko.domain.permission.PermissionStatus
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

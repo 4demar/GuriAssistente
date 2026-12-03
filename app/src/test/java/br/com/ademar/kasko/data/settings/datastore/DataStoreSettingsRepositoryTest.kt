@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.settings.datastore
+package br.com.ademar.kasko.data.settings.datastore
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -7,9 +7,9 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.PreferencesSerializer
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
-import br.com.ademar.guri.testutil.WindowsTolerantFileSystem
-import br.com.ademar.guri.domain.model.SettingsSnapshot
-import br.com.ademar.guri.domain.model.ThemePreference
+import br.com.ademar.kasko.testutil.WindowsTolerantFileSystem
+import br.com.ademar.kasko.domain.model.SettingsSnapshot
+import br.com.ademar.kasko.domain.model.ThemePreference
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.enum

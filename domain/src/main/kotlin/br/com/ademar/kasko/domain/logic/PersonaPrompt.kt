@@ -1,16 +1,16 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.model.AssistantMode
 
 /**
- * Persona_Prompt do Guri: instrução de sistema única, compartilhada pelos modos
+ * Persona_Prompt do Kasko: instrução de sistema única, compartilhada pelos modos
  * online e offline (Requisitos 1.1 a 1.5).
  */
 object PersonaPrompt {
 
     /** Texto base, idêntico caractere a caractere em todo pedido (1.1). */
     val BASE: String = """
-        Você é o Guri, um assistente de voz no celular do usuário.
+        Você é o Kasko, um assistente de voz no celular do usuário.
         Responda exclusivamente em português do Brasil, mesmo que o usuário escreva em outro idioma.
         Use um tom parceiro, ágil, prestativo e levemente descontraído, como um amigo que resolve as coisas.
         Use expressões naturais do sul do Brasil, mas no máximo 1 gíria ou expressão regional por resposta.

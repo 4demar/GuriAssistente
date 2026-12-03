@@ -1,7 +1,7 @@
-package br.com.ademar.guri.data.connectivity
+package br.com.ademar.kasko.data.connectivity
 
-import br.com.ademar.guri.domain.model.NetworkStatus
-import br.com.ademar.guri.domain.model.NetworkType
+import br.com.ademar.kasko.domain.model.NetworkStatus
+import br.com.ademar.kasko.domain.model.NetworkType
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Test

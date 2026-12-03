@@ -1,7 +1,7 @@
-package br.com.ademar.guri.data.cloud.gemini.dto
+package br.com.ademar.kasko.data.cloud.gemini.dto
 
-import br.com.ademar.guri.data.cloud.gemini.GeminiConfig
-import br.com.ademar.guri.data.cloud.gemini.GeminiJson
+import br.com.ademar.kasko.data.cloud.gemini.GeminiConfig
+import br.com.ademar.kasko.data.cloud.gemini.GeminiJson
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject

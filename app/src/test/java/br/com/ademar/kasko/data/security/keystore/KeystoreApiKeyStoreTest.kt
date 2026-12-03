@@ -1,13 +1,13 @@
-package br.com.ademar.guri.data.security.keystore
+package br.com.ademar.kasko.data.security.keystore
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
-import br.com.ademar.guri.domain.logic.ApiKeyMasker
-import br.com.ademar.guri.domain.repository.ApiKeyReadResult
-import br.com.ademar.guri.domain.repository.ApiKeySaveResult
-import br.com.ademar.guri.domain.repository.ApiKeyState
+import br.com.ademar.kasko.domain.logic.ApiKeyMasker
+import br.com.ademar.kasko.domain.repository.ApiKeyReadResult
+import br.com.ademar.kasko.domain.repository.ApiKeySaveResult
+import br.com.ademar.kasko.domain.repository.ApiKeyState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import androidx.datastore.core.okio.OkioStorage
 import androidx.datastore.preferences.core.PreferencesSerializer
-import br.com.ademar.guri.testutil.WindowsTolerantFileSystem
+import br.com.ademar.kasko.testutil.WindowsTolerantFileSystem
 import okio.Path.Companion.toOkioPath
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertArrayEquals

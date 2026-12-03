@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.security.keystore
+package br.com.ademar.kasko.data.security.keystore
 
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -40,7 +40,7 @@ class AesGcmCipher(private val keyProvider: () -> SecretKey) : SymmetricCipher {
 }
 
 /**
- * Carrega a chave `guri_api_key_aes` do Android Keystore, criando-a na primeira vez.
+ * Carrega a chave `kasko_api_key_aes` do Android Keystore, criando-a na primeira vez.
  * A chave nunca sai do Keystore e nenhum material de chave fica no código (16.9).
  */
 class AndroidKeystoreKeyProvider(
@@ -68,7 +68,7 @@ class AndroidKeystoreKeyProvider(
 
     companion object {
         const val ANDROID_KEYSTORE = "AndroidKeyStore"
-        const val KEY_ALIAS = "guri_api_key_aes"
+        const val KEY_ALIAS = "kasko_api_key_aes"
         const val KEY_SIZE_BITS = 256
     }
 }

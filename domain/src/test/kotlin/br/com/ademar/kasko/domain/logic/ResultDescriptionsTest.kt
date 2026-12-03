@@ -1,13 +1,13 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.model.ActionData
-import br.com.ademar.guri.domain.model.CallTarget
-import br.com.ademar.guri.domain.model.Candidate
-import br.com.ademar.guri.domain.model.ChargingState
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.FailureReason
-import br.com.ademar.guri.domain.model.NetworkType
-import br.com.ademar.guri.domain.model.SettingsScreen
+import br.com.ademar.kasko.domain.model.ActionData
+import br.com.ademar.kasko.domain.model.CallTarget
+import br.com.ademar.kasko.domain.model.Candidate
+import br.com.ademar.kasko.domain.model.ChargingState
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.FailureReason
+import br.com.ademar.kasko.domain.model.NetworkType
+import br.com.ademar.kasko.domain.model.SettingsScreen
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue

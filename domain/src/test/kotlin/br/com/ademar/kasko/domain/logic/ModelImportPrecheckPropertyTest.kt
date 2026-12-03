@@ -1,6 +1,6 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.model.ImportPrecheck
+import br.com.ademar.kasko.domain.model.ImportPrecheck
 import io.kotest.common.ExperimentalKotest
 import io.kotest.property.Arb
 import io.kotest.property.PropTestConfig
@@ -15,7 +15,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
-// Feature: guri-hybrid-assistant, Property 26: Pré-verificação de importação de modelo
+// Feature: kasko-hybrid-assistant, Property 26: Pré-verificação de importação de modelo
 /**
  * Para qualquer nome de arquivo, tamanho e espaço livre, `precheck` segue a ordem
  * extensão → tamanho máximo → espaço livre → alerta de tamanho → aceite.

@@ -1,11 +1,11 @@
-package br.com.ademar.guri.data.cloud.gemini
+package br.com.ademar.kasko.data.cloud.gemini
 
-import br.com.ademar.guri.data.cloud.gemini.dto.ContentDto
-import br.com.ademar.guri.data.cloud.gemini.dto.ErrorDto
-import br.com.ademar.guri.data.cloud.gemini.dto.ErrorEnvelope
-import br.com.ademar.guri.data.cloud.gemini.dto.GenerateContentRequest
-import br.com.ademar.guri.data.cloud.gemini.dto.PartDto
-import br.com.ademar.guri.domain.model.FallbackCause
+import br.com.ademar.kasko.data.cloud.gemini.dto.ContentDto
+import br.com.ademar.kasko.data.cloud.gemini.dto.ErrorDto
+import br.com.ademar.kasko.data.cloud.gemini.dto.ErrorEnvelope
+import br.com.ademar.kasko.data.cloud.gemini.dto.GenerateContentRequest
+import br.com.ademar.kasko.data.cloud.gemini.dto.PartDto
+import br.com.ademar.kasko.domain.model.FallbackCause
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandler
 import io.ktor.client.engine.mock.respond

@@ -1,24 +1,24 @@
-package br.com.ademar.guri.presentation.settings.model
+package br.com.ademar.kasko.presentation.settings.model
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import br.com.ademar.guri.core.coroutines.DispatcherProvider
-import br.com.ademar.guri.data.model.manager.StorageInfo
-import br.com.ademar.guri.domain.logic.SizeFormatter
-import br.com.ademar.guri.domain.model.ImportPrecheck
-import br.com.ademar.guri.domain.model.LocalModelInfo
-import br.com.ademar.guri.domain.repository.Clock
-import br.com.ademar.guri.domain.repository.ImportFailureReason
-import br.com.ademar.guri.domain.repository.ImportProgress
-import br.com.ademar.guri.domain.repository.LocalError
-import br.com.ademar.guri.domain.repository.LocalResult
-import br.com.ademar.guri.domain.repository.SelectedFile
-import br.com.ademar.guri.domain.usecase.DeleteModelUseCase
-import br.com.ademar.guri.domain.usecase.ImportModelUseCase
-import br.com.ademar.guri.domain.usecase.ObserveModelsUseCase
-import br.com.ademar.guri.domain.usecase.ObserveSettingsUseCase
-import br.com.ademar.guri.domain.usecase.SetActiveModelUseCase
-import br.com.ademar.guri.domain.usecase.SetForcedOfflineUseCase
+import br.com.ademar.kasko.core.coroutines.DispatcherProvider
+import br.com.ademar.kasko.data.model.manager.StorageInfo
+import br.com.ademar.kasko.domain.logic.SizeFormatter
+import br.com.ademar.kasko.domain.model.ImportPrecheck
+import br.com.ademar.kasko.domain.model.LocalModelInfo
+import br.com.ademar.kasko.domain.repository.Clock
+import br.com.ademar.kasko.domain.repository.ImportFailureReason
+import br.com.ademar.kasko.domain.repository.ImportProgress
+import br.com.ademar.kasko.domain.repository.LocalError
+import br.com.ademar.kasko.domain.repository.LocalResult
+import br.com.ademar.kasko.domain.repository.SelectedFile
+import br.com.ademar.kasko.domain.usecase.DeleteModelUseCase
+import br.com.ademar.kasko.domain.usecase.ImportModelUseCase
+import br.com.ademar.kasko.domain.usecase.ObserveModelsUseCase
+import br.com.ademar.kasko.domain.usecase.ObserveSettingsUseCase
+import br.com.ademar.kasko.domain.usecase.SetActiveModelUseCase
+import br.com.ademar.kasko.domain.usecase.SetForcedOfflineUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -130,7 +130,7 @@ class ModelManagementViewModel @Inject constructor(
     }
 
     /**
-     * 12.8: cancela a coleta; o [br.com.ademar.guri.domain.repository.ModelManager] interrompe a cópia e
+     * 12.8: cancela a coleta; o [br.com.ademar.kasko.domain.repository.ModelManager] interrompe a cópia e
      * apaga o arquivo parcial. Ele não emite `Cancelled` quando o coletor é cancelado, então a
      * mensagem é definida aqui.
      */

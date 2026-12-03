@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
 /** Resultado da validação de uma API Key digitada (11.6). */
 sealed interface ApiKeyValidation {

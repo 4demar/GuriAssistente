@@ -1,6 +1,6 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.model.InstalledApp
+import br.com.ademar.kasko.domain.model.InstalledApp
 import io.kotest.common.ExperimentalKotest
 import io.kotest.property.Arb
 import io.kotest.property.PropTestConfig
@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
-// Feature: guri-hybrid-assistant, Property 19: Correspondência de nome de aplicativo
+// Feature: kasko-hybrid-assistant, Property 19: Correspondência de nome de aplicativo
 /**
  * **Validates: Requirements 8.2, 8.3, 8.4**
  */

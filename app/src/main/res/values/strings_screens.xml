@@ -43,7 +43,7 @@
     <!-- Tela de configurações de voz (Requisito 3.5, 3.7) -->
     <string name="voice_settings_title">Voz</string>
     <string name="voice_wake_word_label">Palavra de ativação</string>
-    <string name="voice_wake_word_description">Chame o Guri dizendo \"Ei, Guri\" ou \"Fala, Guri\" com o app aberto.</string>
+    <string name="voice_wake_word_description">Chame o Kasko dizendo \"Ei, Kasko\" ou \"Fala, Kasko\" com o app aberto.</string>
     <string name="voice_background_label">Escuta em segundo plano</string>
     <string name="voice_background_description">Continua escutando a palavra de ativação com o app fechado. Uma notificação avisa enquanto a escuta estiver ligada.</string>
 </resources>

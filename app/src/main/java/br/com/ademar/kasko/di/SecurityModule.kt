@@ -1,13 +1,13 @@
-package br.com.ademar.guri.di
+package br.com.ademar.kasko.di
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import br.com.ademar.guri.core.coroutines.DispatcherProvider
-import br.com.ademar.guri.data.security.keystore.AesGcmCipher
-import br.com.ademar.guri.data.security.keystore.AndroidKeystoreKeyProvider
-import br.com.ademar.guri.data.security.keystore.KeystoreApiKeyStore
-import br.com.ademar.guri.data.security.keystore.SymmetricCipher
-import br.com.ademar.guri.domain.repository.ApiKeyStore
+import br.com.ademar.kasko.core.coroutines.DispatcherProvider
+import br.com.ademar.kasko.data.security.keystore.AesGcmCipher
+import br.com.ademar.kasko.data.security.keystore.AndroidKeystoreKeyProvider
+import br.com.ademar.kasko.data.security.keystore.KeystoreApiKeyStore
+import br.com.ademar.kasko.data.security.keystore.SymmetricCipher
+import br.com.ademar.kasko.domain.repository.ApiKeyStore
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -24,7 +24,7 @@ abstract class SecurityModule {
     abstract fun bindApiKeyStore(impl: KeystoreApiKeyStore): ApiKeyStore
 
     companion object {
-        /** AES-256-GCM com a chave `guri_api_key_aes` do Android Keystore (16.1, 16.9). */
+        /** AES-256-GCM com a chave `kasko_api_key_aes` do Android Keystore (16.1, 16.9). */
         @Provides
         @Singleton
         fun provideSymmetricCipher(): SymmetricCipher = AesGcmCipher(AndroidKeystoreKeyProvider())

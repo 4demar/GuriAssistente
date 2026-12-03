@@ -1,4 +1,4 @@
-package br.com.ademar.guri.core.text
+package br.com.ademar.kasko.core.text
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -24,8 +24,8 @@ class TextNormalizerTest {
 
     @Test
     fun `e idempotente`() {
-        val once = TextNormalizer.normalize("  Ó Guri, Ça Va?  ")
-        assertEquals("o guri, ca va?", once)
+        val once = TextNormalizer.normalize("  Ó Kasko, Ça Va?  ")
+        assertEquals("o kasko, ca va?", once)
         assertEquals(once, TextNormalizer.normalize(once))
     }
 }

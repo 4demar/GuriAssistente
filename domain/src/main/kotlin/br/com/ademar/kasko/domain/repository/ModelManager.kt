@@ -1,7 +1,7 @@
-package br.com.ademar.guri.domain.repository
+package br.com.ademar.kasko.domain.repository
 
-import br.com.ademar.guri.domain.model.ImportPrecheck
-import br.com.ademar.guri.domain.model.LocalModelInfo
+import br.com.ademar.kasko.domain.model.ImportPrecheck
+import br.com.ademar.kasko.domain.model.LocalModelInfo
 import kotlinx.coroutines.flow.Flow
 
 interface ModelManager {

@@ -1,17 +1,17 @@
-package br.com.ademar.guri.data.local.mediapipe
+package br.com.ademar.kasko.data.local.mediapipe
 
-import br.com.ademar.guri.core.coroutines.DispatcherProvider
-import br.com.ademar.guri.domain.logic.ContextWindow
-import br.com.ademar.guri.domain.logic.ContextWindowBuilder
-import br.com.ademar.guri.domain.logic.TrimMemoryPolicy
-import br.com.ademar.guri.domain.model.ChatMessage
-import br.com.ademar.guri.domain.model.Role
-import br.com.ademar.guri.domain.repository.LoadFailureCause
-import br.com.ademar.guri.domain.repository.LocalError
-import br.com.ademar.guri.domain.repository.LocalLlmDataSource
-import br.com.ademar.guri.domain.repository.LocalRequest
-import br.com.ademar.guri.domain.repository.LocalResult
-import br.com.ademar.guri.domain.repository.ModelManager
+import br.com.ademar.kasko.core.coroutines.DispatcherProvider
+import br.com.ademar.kasko.domain.logic.ContextWindow
+import br.com.ademar.kasko.domain.logic.ContextWindowBuilder
+import br.com.ademar.kasko.domain.logic.TrimMemoryPolicy
+import br.com.ademar.kasko.domain.model.ChatMessage
+import br.com.ademar.kasko.domain.model.Role
+import br.com.ademar.kasko.domain.repository.LoadFailureCause
+import br.com.ademar.kasko.domain.repository.LocalError
+import br.com.ademar.kasko.domain.repository.LocalLlmDataSource
+import br.com.ademar.kasko.domain.repository.LocalRequest
+import br.com.ademar.kasko.domain.repository.LocalResult
+import br.com.ademar.kasko.domain.repository.ModelManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -37,7 +37,7 @@ import java.io.IOException
  * - [maxTokens]: janela total (entrada + saída) passada ao MediaPipe (`setMaxTokens`). 2048 cabe
  *   nos modelos pequenos suportados (por exemplo, Gemma 3 1B) sem pressionar a memória do aparelho.
  * - [reservedForOutput]: tokens reservados para a resposta e para os separadores do prompt
- *   (`\n\n`, quebras de linha e o sufixo `Guri:`), que o [ContextWindowBuilder] não conta.
+ *   (`\n\n`, quebras de linha e o sufixo `Kasko:`), que o [ContextWindowBuilder] não conta.
  * - [loadTimeoutMillis]: tempo limite de carga (7.8).
  */
 data class LocalModelConfig(
@@ -327,7 +327,7 @@ class MediaPipeLocalLlmDataSource(
             return if (last.role == Role.USER && last.text.trim() == userMessage.trim()) history.dropLast(1) else history
         }
 
-        /** Formato de turnos: `<persona>\n\nUsuário: ...\nGuri: ...\nUsuário: <atual>\nGuri:`. */
+        /** Formato de turnos: `<persona>\n\nUsuário: ...\nKasko: ...\nUsuário: <atual>\nKasko:`. */
         fun buildPrompt(persona: String, history: List<ChatMessage>, userMessage: String): String = buildString {
             append(persona)
             append("\n\n")

@@ -1,12 +1,12 @@
-package br.com.ademar.guri.domain.testing
+package br.com.ademar.kasko.domain.testing
 
-import br.com.ademar.guri.domain.logic.ApiKeyMasker
-import br.com.ademar.guri.domain.logic.ApiKeyValidation
-import br.com.ademar.guri.domain.logic.ApiKeyValidator
-import br.com.ademar.guri.domain.repository.ApiKeyReadResult
-import br.com.ademar.guri.domain.repository.ApiKeySaveResult
-import br.com.ademar.guri.domain.repository.ApiKeyState
-import br.com.ademar.guri.domain.repository.ApiKeyStore
+import br.com.ademar.kasko.domain.logic.ApiKeyMasker
+import br.com.ademar.kasko.domain.logic.ApiKeyValidation
+import br.com.ademar.kasko.domain.logic.ApiKeyValidator
+import br.com.ademar.kasko.domain.repository.ApiKeyReadResult
+import br.com.ademar.kasko.domain.repository.ApiKeySaveResult
+import br.com.ademar.kasko.domain.repository.ApiKeyState
+import br.com.ademar.kasko.domain.repository.ApiKeyStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

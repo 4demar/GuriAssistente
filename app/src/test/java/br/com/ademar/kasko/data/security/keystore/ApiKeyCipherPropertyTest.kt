@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.security.keystore
+package br.com.ademar.kasko.data.security.keystore
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.okio.OkioStorage
@@ -6,10 +6,10 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.PreferencesSerializer
 import androidx.datastore.preferences.core.edit
-import br.com.ademar.guri.domain.logic.ApiKeyValidator
-import br.com.ademar.guri.domain.repository.ApiKeyReadResult
-import br.com.ademar.guri.domain.repository.ApiKeySaveResult
-import br.com.ademar.guri.domain.repository.ApiKeyState
+import br.com.ademar.kasko.domain.logic.ApiKeyValidator
+import br.com.ademar.kasko.domain.repository.ApiKeyReadResult
+import br.com.ademar.kasko.domain.repository.ApiKeySaveResult
+import br.com.ademar.kasko.domain.repository.ApiKeyState
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
@@ -25,7 +25,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import br.com.ademar.guri.testutil.WindowsTolerantFileSystem
+import br.com.ademar.kasko.testutil.WindowsTolerantFileSystem
 import okio.Path.Companion.toOkioPath
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -76,7 +76,7 @@ class ApiKeyCipherPropertyTest {
 
     private data class Tamper(val target: Target, val indexSeed: Int, val mask: Int)
 
-    // Feature: guri-hybrid-assistant, Property 25: Ida e volta da cifra da API Key
+    // Feature: kasko-hybrid-assistant, Property 25: Ida e volta da cifra da API Key
     /** **Validates: Requirements 16.1, 16.10** */
     @Test
     fun property25_validKeyRoundTripsEncryptedAndTamperingYieldsCorrupted(): Unit = runBlocking<Unit> {

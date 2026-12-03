@@ -1,7 +1,7 @@
-package br.com.ademar.guri.di
+package br.com.ademar.kasko.di
 
-import br.com.ademar.guri.core.time.AndroidClock
-import br.com.ademar.guri.domain.repository.Clock
+import br.com.ademar.kasko.core.time.AndroidClock
+import br.com.ademar.kasko.domain.repository.Clock
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

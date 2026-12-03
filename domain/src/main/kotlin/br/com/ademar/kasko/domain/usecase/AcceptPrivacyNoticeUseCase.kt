@@ -1,6 +1,6 @@
-package br.com.ademar.guri.domain.usecase
+package br.com.ademar.kasko.domain.usecase
 
-import br.com.ademar.guri.domain.repository.SettingsRepository
+import br.com.ademar.kasko.domain.repository.SettingsRepository
 
 /** Registra o aceite do aviso de privacidade da primeira abertura (16.7). */
 class AcceptPrivacyNoticeUseCase(private val settings: SettingsRepository) {

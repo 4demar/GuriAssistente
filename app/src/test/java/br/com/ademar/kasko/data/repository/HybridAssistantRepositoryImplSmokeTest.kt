@@ -1,23 +1,23 @@
-package br.com.ademar.guri.data.repository
+package br.com.ademar.kasko.data.repository
 
-import br.com.ademar.guri.domain.logic.MarkdownResponseSanitizer
-import br.com.ademar.guri.domain.logic.PersonaPrompt
-import br.com.ademar.guri.domain.logic.RegexOfflineIntentParser
-import br.com.ademar.guri.domain.model.AssistantMode
-import br.com.ademar.guri.domain.model.AssistantReply
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.ReplyNotice
-import br.com.ademar.guri.domain.model.Role
-import br.com.ademar.guri.domain.model.SettingsSnapshot
-import br.com.ademar.guri.domain.repository.CloudResult
-import br.com.ademar.guri.domain.testing.FakeApiKeyStore
-import br.com.ademar.guri.domain.testing.FakeClock
-import br.com.ademar.guri.domain.testing.FakeCloudLlmDataSource
-import br.com.ademar.guri.domain.testing.FakeConnectivityMonitor
-import br.com.ademar.guri.domain.testing.FakeDeviceActionExecutor
-import br.com.ademar.guri.domain.testing.FakeLocalLlmDataSource
-import br.com.ademar.guri.domain.testing.FakeSettingsRepository
-import br.com.ademar.guri.domain.testing.InMemoryConversationMemory
+import br.com.ademar.kasko.domain.logic.MarkdownResponseSanitizer
+import br.com.ademar.kasko.domain.logic.PersonaPrompt
+import br.com.ademar.kasko.domain.logic.RegexOfflineIntentParser
+import br.com.ademar.kasko.domain.model.AssistantMode
+import br.com.ademar.kasko.domain.model.AssistantReply
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.ReplyNotice
+import br.com.ademar.kasko.domain.model.Role
+import br.com.ademar.kasko.domain.model.SettingsSnapshot
+import br.com.ademar.kasko.domain.repository.CloudResult
+import br.com.ademar.kasko.domain.testing.FakeApiKeyStore
+import br.com.ademar.kasko.domain.testing.FakeClock
+import br.com.ademar.kasko.domain.testing.FakeCloudLlmDataSource
+import br.com.ademar.kasko.domain.testing.FakeConnectivityMonitor
+import br.com.ademar.kasko.domain.testing.FakeDeviceActionExecutor
+import br.com.ademar.kasko.domain.testing.FakeLocalLlmDataSource
+import br.com.ademar.kasko.domain.testing.FakeSettingsRepository
+import br.com.ademar.kasko.domain.testing.InMemoryConversationMemory
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -55,7 +55,7 @@ class HybridAssistantRepositoryImplSmokeTest {
     @Test
     fun `timeout cai no local com Fallback_Notice so na primeira resposta`() = runTest {
         cloud.enqueue(CloudResult.Success("tardia"), delayMillis = 6_000)
-        cloud.enqueue(CloudResult.Failure(br.com.ademar.guri.domain.model.FallbackCause.HTTP_503))
+        cloud.enqueue(CloudResult.Failure(br.com.ademar.kasko.domain.model.FallbackCause.HTTP_503))
         val repo = repo()
 
         val first = repo.send("conta uma piada") as AssistantReply.Text

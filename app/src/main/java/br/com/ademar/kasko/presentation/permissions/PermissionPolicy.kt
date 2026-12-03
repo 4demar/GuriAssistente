@@ -1,8 +1,8 @@
-package br.com.ademar.guri.presentation.permissions
+package br.com.ademar.kasko.presentation.permissions
 
 import android.Manifest
-import br.com.ademar.guri.domain.permission.AppPermission
-import br.com.ademar.guri.domain.permission.PermissionStatus
+import br.com.ademar.kasko.domain.permission.AppPermission
+import br.com.ademar.kasko.domain.permission.PermissionStatus
 
 /**
  * Regras puras de permissão (Requisito 14), sem dependência de Activity ou Context.

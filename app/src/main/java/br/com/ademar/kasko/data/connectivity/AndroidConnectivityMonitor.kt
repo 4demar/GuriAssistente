@@ -1,11 +1,11 @@
-package br.com.ademar.guri.data.connectivity
+package br.com.ademar.kasko.data.connectivity
 
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
-import br.com.ademar.guri.domain.model.NetworkStatus
-import br.com.ademar.guri.domain.repository.ConnectivityMonitor
+import br.com.ademar.kasko.domain.model.NetworkStatus
+import br.com.ademar.kasko.domain.repository.ConnectivityMonitor
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

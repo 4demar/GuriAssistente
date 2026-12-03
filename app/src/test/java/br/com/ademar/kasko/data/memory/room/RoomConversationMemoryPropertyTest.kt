@@ -1,17 +1,17 @@
-package br.com.ademar.guri.data.memory.room
+package br.com.ademar.kasko.data.memory.room
 
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
-import br.com.ademar.guri.core.coroutines.DispatcherProvider
-import br.com.ademar.guri.core.log.LogSink
-import br.com.ademar.guri.core.log.SafeLogger
-import br.com.ademar.guri.domain.model.ChatMessage
-import br.com.ademar.guri.domain.repository.ConversationMemory
-import br.com.ademar.guri.domain.testing.arb.arbChatHistory
-import br.com.ademar.guri.domain.testing.arb.arbChatMessage
-import br.com.ademar.guri.domain.testing.arb.arbChatText
-import br.com.ademar.guri.domain.testing.arb.arbUnicodeText
+import br.com.ademar.kasko.core.coroutines.DispatcherProvider
+import br.com.ademar.kasko.core.log.LogSink
+import br.com.ademar.kasko.core.log.SafeLogger
+import br.com.ademar.kasko.domain.model.ChatMessage
+import br.com.ademar.kasko.domain.repository.ConversationMemory
+import br.com.ademar.kasko.domain.testing.arb.arbChatHistory
+import br.com.ademar.kasko.domain.testing.arb.arbChatMessage
+import br.com.ademar.kasko.domain.testing.arb.arbChatText
+import br.com.ademar.kasko.domain.testing.arb.arbUnicodeText
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.choice
 import io.kotest.property.checkAll
@@ -35,8 +35,8 @@ import org.robolectric.annotation.Config
 class RoomConversationMemoryPropertyTest {
 
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val db: GuriDatabase =
-        Room.inMemoryDatabaseBuilder(context, GuriDatabase::class.java)
+    private val db: KaskoDatabase =
+        Room.inMemoryDatabaseBuilder(context, KaskoDatabase::class.java)
             .allowMainThreadQueries()
             .build()
     private val logger = SafeLogger(isDebugBuild = false, sink = LogSink { _, _, _, _ -> })
@@ -55,7 +55,7 @@ class RoomConversationMemoryPropertyTest {
 
     private fun List<ChatMessage>.withoutIds() = map { it.copy(id = 0) }
 
-    // Feature: guri-hybrid-assistant, Property 11: Memória mantém as min(N, 10) mais recentes em ordem
+    // Feature: kasko-hybrid-assistant, Property 11: Memória mantém as min(N, 10) mais recentes em ordem
     /** **Validates: Requirements 10.3, 10.4** */
     @Test
     fun property11_memoryKeepsMostRecentMinNTenInChronologicalOrder(): Unit = runBlocking<Unit> {
@@ -75,7 +75,7 @@ class RoomConversationMemoryPropertyTest {
         }
     }
 
-    // Feature: guri-hybrid-assistant, Property 12: Ida e volta da persistência de mensagens
+    // Feature: kasko-hybrid-assistant, Property 12: Ida e volta da persistência de mensagens
     /** **Validates: Requirements 10.1, 10.10** */
     @Test
     fun property12_persistedMessagesRoundTripInNewInstance(): Unit = runBlocking<Unit> {
@@ -92,7 +92,7 @@ class RoomConversationMemoryPropertyTest {
         }
     }
 
-    // Feature: guri-hybrid-assistant, Property 12: Ida e volta da persistência de mensagens
+    // Feature: kasko-hybrid-assistant, Property 12: Ida e volta da persistência de mensagens
     /** **Validates: Requirements 10.1, 10.10** */
     @Test
     fun property12_singleMessageWithArbitraryTimestampRoundTrips(): Unit = runBlocking<Unit> {

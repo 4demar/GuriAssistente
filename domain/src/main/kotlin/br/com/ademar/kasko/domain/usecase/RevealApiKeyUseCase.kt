@@ -1,7 +1,7 @@
-package br.com.ademar.guri.domain.usecase
+package br.com.ademar.kasko.domain.usecase
 
-import br.com.ademar.guri.domain.repository.ApiKeyReadResult
-import br.com.ademar.guri.domain.repository.ApiKeyStore
+import br.com.ademar.kasko.domain.repository.ApiKeyReadResult
+import br.com.ademar.kasko.domain.repository.ApiKeyStore
 
 /**
  * Lê a chave salva em texto puro para o controle "revelar", que a mostra só enquanto

@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.memory.room
+package br.com.ademar.kasko.data.memory.room
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity

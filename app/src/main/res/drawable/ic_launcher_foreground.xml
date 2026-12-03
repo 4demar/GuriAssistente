@@ -6,9 +6,9 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="@color/guri_launcher_foreground"
+        android:fillColor="@color/kasko_launcher_foreground"
         android:pathData="M54,30a24,24 0,1 0,0.01 0zM54,36a18,18 0,1 1,-0.01 0z" />
     <path
-        android:fillColor="@color/guri_launcher_foreground"
+        android:fillColor="@color/kasko_launcher_foreground"
         android:pathData="M54,46a8,8 0,1 0,0.01 0z" />
 </vector>

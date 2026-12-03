@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.device
+package br.com.ademar.kasko.data.device
 
 import android.content.Context
 import android.content.pm.PackageManager

@@ -1,14 +1,14 @@
-package br.com.ademar.guri.presentation.settings.voice
+package br.com.ademar.kasko.presentation.settings.voice
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import br.com.ademar.guri.domain.permission.AppPermission
-import br.com.ademar.guri.domain.permission.PermissionManager
-import br.com.ademar.guri.domain.permission.PermissionStatus
-import br.com.ademar.guri.domain.usecase.ObserveSettingsUseCase
-import br.com.ademar.guri.domain.usecase.SetBackgroundListeningUseCase
-import br.com.ademar.guri.domain.usecase.SetWakeWordEnabledUseCase
-import br.com.ademar.guri.voice.service.WakeWordServiceController
+import br.com.ademar.kasko.domain.permission.AppPermission
+import br.com.ademar.kasko.domain.permission.PermissionManager
+import br.com.ademar.kasko.domain.permission.PermissionStatus
+import br.com.ademar.kasko.domain.usecase.ObserveSettingsUseCase
+import br.com.ademar.kasko.domain.usecase.SetBackgroundListeningUseCase
+import br.com.ademar.kasko.domain.usecase.SetWakeWordEnabledUseCase
+import br.com.ademar.kasko.voice.service.WakeWordServiceController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

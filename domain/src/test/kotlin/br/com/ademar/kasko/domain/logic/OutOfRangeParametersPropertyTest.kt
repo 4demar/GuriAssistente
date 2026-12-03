@@ -1,8 +1,8 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.FailureReason
-import br.com.ademar.guri.domain.testing.arb.arbValidDeviceAction
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.FailureReason
+import br.com.ademar.kasko.domain.testing.arb.arbValidDeviceAction
 import io.kotest.common.ExperimentalKotest
 import io.kotest.property.Arb
 import io.kotest.property.PropTestConfig
@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import java.time.LocalDateTime
 
-// Feature: guri-hybrid-assistant, Property 17: Parâmetros fora dos limites são rejeitados
+// Feature: kasko-hybrid-assistant, Property 17: Parâmetros fora dos limites são rejeitados
 /**
  * **Validates: Requirements 8.7, 8.20, 9.8**
  */

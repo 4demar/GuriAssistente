@@ -1,4 +1,4 @@
-package br.com.ademar.guri.presentation.permissions
+package br.com.ademar.kasko.presentation.permissions
 
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher

@@ -1,9 +1,9 @@
-package br.com.ademar.guri.data.device
+package br.com.ademar.kasko.data.device
 
-import br.com.ademar.guri.domain.model.CallTarget
-import br.com.ademar.guri.domain.model.PendingConfirmation
-import br.com.ademar.guri.domain.repository.ConfirmationOutcome
-import br.com.ademar.guri.domain.testing.FakeClock
+import br.com.ademar.kasko.domain.model.CallTarget
+import br.com.ademar.kasko.domain.model.PendingConfirmation
+import br.com.ademar.kasko.domain.repository.ConfirmationOutcome
+import br.com.ademar.kasko.domain.testing.FakeClock
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async

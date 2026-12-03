@@ -1,4 +1,4 @@
-package br.com.ademar.guri.presentation.settings.voice
+package br.com.ademar.kasko.presentation.settings.voice
 
 import android.content.ActivityNotFoundException
 import androidx.compose.foundation.layout.Arrangement
@@ -35,13 +35,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import br.com.ademar.guri.R
-import br.com.ademar.guri.domain.permission.AppPermission
-import br.com.ademar.guri.presentation.components.MinTouchTarget
-import br.com.ademar.guri.presentation.components.SettingsTopAppBar
-import br.com.ademar.guri.presentation.permissions.appSettingsIntent
-import br.com.ademar.guri.presentation.permissions.permanentlyDeniedMessageRes
-import br.com.ademar.guri.presentation.theme.GuriTheme
+import br.com.ademar.kasko.R
+import br.com.ademar.kasko.domain.permission.AppPermission
+import br.com.ademar.kasko.presentation.components.MinTouchTarget
+import br.com.ademar.kasko.presentation.components.SettingsTopAppBar
+import br.com.ademar.kasko.presentation.permissions.appSettingsIntent
+import br.com.ademar.kasko.presentation.permissions.permanentlyDeniedMessageRes
+import br.com.ademar.kasko.presentation.theme.KaskoTheme
 
 /**
  * Tela de configurações de voz (3.5, 3.7). A explicação prévia de permissão (14.2) é mostrada no
@@ -178,7 +178,7 @@ private fun SettingSwitchRow(
 @Preview
 @Composable
 private fun VoiceSettingsContentPreview() {
-    GuriTheme {
+    KaskoTheme {
         VoiceSettingsContent(
             state = VoiceSettingsUiState(
                 wakeWordEnabled = true,

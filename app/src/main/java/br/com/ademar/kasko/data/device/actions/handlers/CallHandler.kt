@@ -1,18 +1,18 @@
-package br.com.ademar.guri.data.device.actions.handlers
+package br.com.ademar.kasko.data.device.actions.handlers
 
 import android.Manifest
-import br.com.ademar.guri.data.device.PermissionChecker
-import br.com.ademar.guri.data.device.contacts.ContactResolution
-import br.com.ademar.guri.data.device.contacts.ContactResolver
-import br.com.ademar.guri.data.device.phone.PhoneIntents
-import br.com.ademar.guri.domain.logic.CloudDeadline
-import br.com.ademar.guri.domain.logic.ResultDescriptions
-import br.com.ademar.guri.domain.model.CallTarget
-import br.com.ademar.guri.domain.model.DeviceAction
-import br.com.ademar.guri.domain.model.DeviceActionResult
-import br.com.ademar.guri.domain.model.FailureReason
-import br.com.ademar.guri.domain.repository.ConfirmationGateway
-import br.com.ademar.guri.domain.repository.ConfirmationOutcome
+import br.com.ademar.kasko.data.device.PermissionChecker
+import br.com.ademar.kasko.data.device.contacts.ContactResolution
+import br.com.ademar.kasko.data.device.contacts.ContactResolver
+import br.com.ademar.kasko.data.device.phone.PhoneIntents
+import br.com.ademar.kasko.domain.logic.CloudDeadline
+import br.com.ademar.kasko.domain.logic.ResultDescriptions
+import br.com.ademar.kasko.domain.model.CallTarget
+import br.com.ademar.kasko.domain.model.DeviceAction
+import br.com.ademar.kasko.domain.model.DeviceActionResult
+import br.com.ademar.kasko.domain.model.FailureReason
+import br.com.ademar.kasko.domain.repository.ConfirmationGateway
+import br.com.ademar.kasko.domain.repository.ConfirmationOutcome
 import kotlinx.coroutines.CancellationException
 import javax.inject.Inject
 

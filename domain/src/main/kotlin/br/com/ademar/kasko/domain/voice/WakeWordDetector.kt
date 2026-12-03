@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.voice
+package br.com.ademar.kasko.domain.voice
 
 import kotlinx.coroutines.flow.Flow
 
@@ -23,8 +23,8 @@ interface WakeWordControl {
 
 /** Frases de ativação reconhecidas (3.1). */
 enum class WakePhrase(val normalized: String) {
-    EI_GURI("ei guri"),
-    E_GURI("e guri"),
-    HEY_GURI("hey guri"),
-    FALA_GURI("fala guri"),
+    EI_KASKO("ei kasko"),
+    E_KASKO("e kasko"),
+    HEY_KASKO("hey kasko"),
+    FALA_KASKO("fala kasko"),
 }

@@ -13,11 +13,11 @@ plugins {
 val jvmTargetVersion = libs.versions.jvmTarget.get()
 
 android {
-    namespace = "br.com.ademar.guri"
+    namespace = "br.com.ademar.kasko"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "br.com.ademar.guri"
+        applicationId = "br.com.ademar.kasko"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1

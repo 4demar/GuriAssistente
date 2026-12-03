@@ -1,7 +1,7 @@
-package br.com.ademar.guri.core.time
+package br.com.ademar.kasko.core.time
 
 import android.os.SystemClock
-import br.com.ademar.guri.domain.repository.Clock
+import br.com.ademar.kasko.domain.repository.Clock
 import java.time.ZoneId
 import javax.inject.Inject
 import javax.inject.Singleton

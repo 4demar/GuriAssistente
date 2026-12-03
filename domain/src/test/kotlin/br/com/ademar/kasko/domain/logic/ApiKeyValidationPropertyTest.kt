@@ -1,7 +1,7 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
-import br.com.ademar.guri.domain.repository.ApiKeySaveResult
-import br.com.ademar.guri.domain.testing.FakeApiKeyStore
+import br.com.ademar.kasko.domain.repository.ApiKeySaveResult
+import br.com.ademar.kasko.domain.testing.FakeApiKeyStore
 import io.kotest.common.ExperimentalKotest
 import io.kotest.property.Arb
 import io.kotest.property.PropTestConfig
@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
-// Feature: guri-hybrid-assistant, Property 24: Validação e máscara da API Key
+// Feature: kasko-hybrid-assistant, Property 24: Validação e máscara da API Key
 /**
  * **Validates: Requirements 11.2, 11.5, 11.6**
  */

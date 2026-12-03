@@ -1,4 +1,4 @@
-package br.com.ademar.guri.voice.service
+package br.com.ademar.kasko.voice.service
 
 import android.app.Notification
 import android.app.PendingIntent
@@ -15,12 +15,12 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
-import br.com.ademar.guri.MainActivity
-import br.com.ademar.guri.R
-import br.com.ademar.guri.core.log.SafeLogger
-import br.com.ademar.guri.domain.repository.SettingsRepository
-import br.com.ademar.guri.domain.voice.WakeWordDetector
-import br.com.ademar.guri.voice.wakeword.SpeechWakeWordDetector
+import br.com.ademar.kasko.MainActivity
+import br.com.ademar.kasko.R
+import br.com.ademar.kasko.core.log.SafeLogger
+import br.com.ademar.kasko.domain.repository.SettingsRepository
+import br.com.ademar.kasko.domain.voice.WakeWordDetector
+import br.com.ademar.kasko.voice.wakeword.SpeechWakeWordDetector
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -182,7 +182,7 @@ class WakeWordForegroundService : Service() {
     }
 
     companion object {
-        const val ACTION_DISABLE = "br.com.ademar.guri.action.DISABLE_WAKE_WORD"
+        const val ACTION_DISABLE = "br.com.ademar.kasko.action.DISABLE_WAKE_WORD"
         const val CHANNEL_ID = "wake_word_listening"
         const val NOTIFICATION_ID = 1001
         private const val REQUEST_OPEN_APP = 1

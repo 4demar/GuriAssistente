@@ -1,18 +1,24 @@
-package br.com.ademar.guri.voice.wakeword
+package br.com.ademar.kasko.voice.wakeword
 
-import br.com.ademar.guri.core.text.TextNormalizer
-import br.com.ademar.guri.domain.voice.WakePhrase
+import br.com.ademar.kasko.core.text.TextNormalizer
+import br.com.ademar.kasko.domain.voice.WakePhrase
 
 /**
  * Detecta frases de ativação (3.1) em transcrições parciais ou finais do reconhecedor.
  *
  * O texto passa por [TextNormalizer] (minúsculas, sem acentos), a pontuação vira espaço e a
- * comparação é feita por palavras inteiras e consecutivas. Assim "Ei, Guri!" casa, mas
- * "guria" ou "fala gurizada" não.
+ * comparação é feita por palavras inteiras e consecutivas. Assim "Ei, Kasko!" casa, mas
+ * "kaskos" ou "fala kaskinho" não.
+ *
+ * O reconhecedor pt-BR costuma transcrever "Kasko" com a grafia de palavras comuns
+ * ("casco", "kasco", "casko"); essas variantes são tratadas como o nome.
  */
 object WakePhraseMatcher {
 
     private val NON_WORD = Regex("[^\\p{L}\\p{N}]+")
+
+    private const val NAME = "kasko"
+    private val NAME_VARIANTS = setOf("casco", "kasco", "casko")
 
     private val phraseTokens: List<Pair<WakePhrase, List<String>>> =
         WakePhrase.entries.map { it to it.normalized.split(' ') }
@@ -27,7 +33,7 @@ object WakePhraseMatcher {
 
     /** Retorna a frase de ativação que aparece primeiro em [text], ou `null`. */
     fun match(text: String): WakePhrase? {
-        val words = tokenize(text)
+        val words = tokenize(text).map { if (it in NAME_VARIANTS) NAME else it }
         if (words.isEmpty()) return null
         for (start in words.indices) {
             for ((phrase, tokens) in phraseTokens) {

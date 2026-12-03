@@ -20,7 +20,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "GuriAssistente"
+rootProject.name = "Kasko"
 
 include(":app")
 include(":domain")

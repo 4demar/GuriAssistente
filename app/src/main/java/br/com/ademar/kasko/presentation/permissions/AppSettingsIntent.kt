@@ -1,11 +1,11 @@
-package br.com.ademar.guri.presentation.permissions
+package br.com.ademar.kasko.presentation.permissions
 
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 
 /**
- * Atalho para a tela de configurações do Guri no sistema (14.4), usado quando a permissão
+ * Atalho para a tela de configurações do Kasko no sistema (14.4), usado quando a permissão
  * está negada permanentemente e a caixa de diálogo do sistema não aparece mais.
  */
 fun appSettingsIntent(packageName: String): Intent =

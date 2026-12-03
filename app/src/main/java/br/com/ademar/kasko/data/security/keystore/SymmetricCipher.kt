@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.security.keystore
+package br.com.ademar.kasko.data.security.keystore
 
 /**
  * Cifra simétrica autenticada usada pelo [KeystoreApiKeyStore]. Separada por interface para

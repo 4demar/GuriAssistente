@@ -1,7 +1,7 @@
-package br.com.ademar.guri.data.device.actions.handlers
+package br.com.ademar.kasko.data.device.actions.handlers
 
-import br.com.ademar.guri.domain.model.ActionData
-import br.com.ademar.guri.domain.model.ChargingState
+import br.com.ademar.kasko.domain.model.ActionData
+import br.com.ademar.kasko.domain.model.ChargingState
 import kotlin.math.roundToInt
 
 /**

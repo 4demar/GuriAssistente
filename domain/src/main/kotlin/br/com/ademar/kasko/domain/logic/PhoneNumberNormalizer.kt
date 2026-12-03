@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
 /**
  * Normaliza números de telefone para o formato aceito por `https://wa.me/<número>` (Requisito 8.11):

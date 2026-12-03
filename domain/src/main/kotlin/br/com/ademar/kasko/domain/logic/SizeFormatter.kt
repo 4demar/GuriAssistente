@@ -1,4 +1,4 @@
-package br.com.ademar.guri.domain.logic
+package br.com.ademar.kasko.domain.logic
 
 /**
  * Formata tamanhos de arquivo em pt-BR, base 1024 (Requisitos 12.9, 12.12).

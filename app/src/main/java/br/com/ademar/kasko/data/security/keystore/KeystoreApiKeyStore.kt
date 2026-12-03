@@ -1,4 +1,4 @@
-package br.com.ademar.guri.data.security.keystore
+package br.com.ademar.kasko.data.security.keystore
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -9,13 +9,13 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
-import br.com.ademar.guri.domain.logic.ApiKeyMasker
-import br.com.ademar.guri.domain.logic.ApiKeyValidation
-import br.com.ademar.guri.domain.logic.ApiKeyValidator
-import br.com.ademar.guri.domain.repository.ApiKeyReadResult
-import br.com.ademar.guri.domain.repository.ApiKeySaveResult
-import br.com.ademar.guri.domain.repository.ApiKeyState
-import br.com.ademar.guri.domain.repository.ApiKeyStore
+import br.com.ademar.kasko.domain.logic.ApiKeyMasker
+import br.com.ademar.kasko.domain.logic.ApiKeyValidation
+import br.com.ademar.kasko.domain.logic.ApiKeyValidator
+import br.com.ademar.kasko.domain.repository.ApiKeyReadResult
+import br.com.ademar.kasko.domain.repository.ApiKeySaveResult
+import br.com.ademar.kasko.domain.repository.ApiKeyState
+import br.com.ademar.kasko.domain.repository.ApiKeyStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

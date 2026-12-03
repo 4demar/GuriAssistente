@@ -1,4 +1,4 @@
-package br.com.ademar.guri.testutil
+package br.com.ademar.kasko.testutil
 
 import java.nio.file.AccessDeniedException
 import okio.FileSystem
