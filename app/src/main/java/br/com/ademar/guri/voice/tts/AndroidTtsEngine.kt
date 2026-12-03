@@ -20,6 +20,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -84,10 +85,15 @@ class AndroidTtsEngine @Inject constructor(
                 selection.voice
             }
             VoiceSelection.NoPtBrVoice -> {
-                logger.w(TAG, "Nenhuma voz pt-BR instalada; respostas apenas em texto")
-                engine.shutdown()
-                _state.value = TtsState.NoPtBrVoice
-                return TtsInitResult.NoPtBrVoice
+                // Alguns motores não listam a voz em `voices`, mas aceitam o idioma direto.
+                val byLanguage = languageFallback(engine)
+                if (byLanguage == null) {
+                    logger.w(TAG, "Nenhuma voz pt-BR instalada; respostas apenas em texto")
+                    engine.shutdown()
+                    _state.value = TtsState.NoPtBrVoice
+                    return TtsInitResult.NoPtBrVoice
+                }
+                return finishSetup(engine, byLanguage, isMale = false)
             }
         }
 
@@ -98,12 +104,25 @@ class AndroidTtsEngine @Inject constructor(
             return fail("Falha ao definir a voz ${chosen.name} no TTS")
         }
 
+        return finishSetup(engine, chosen, isMale = selection is VoiceSelection.Male)
+    }
+
+    /** Usa `setLanguage(pt-BR)` quando a lista de vozes não traz pt-BR; `null` se o idioma não tem dados. */
+    private fun languageFallback(engine: TextToSpeech): VoiceInfo? {
+        val result = runCatching { engine.setLanguage(PT_BR) }.getOrDefault(TextToSpeech.LANG_NOT_SUPPORTED)
+        if (result < TextToSpeech.LANG_COUNTRY_AVAILABLE) return null // inclui LANG_MISSING_DATA
+        val current = runCatching { engine.voice }.getOrNull()
+        return current?.toVoiceInfo()?.takeIf { MaleVoiceSelector.isPtBr(it.locale) }
+            ?: VoiceInfo(name = PT_BR.toLanguageTag(), locale = "pt-BR", features = emptySet(), isNetworkRequired = false)
+    }
+
+    private fun finishSetup(engine: TextToSpeech, chosen: VoiceInfo, isMale: Boolean): TtsInitResult {
         engine.setOnUtteranceProgressListener(ProgressListener())
         tts = engine
         voice = chosen
         _state.value = TtsState.Ready(chosen)
         logger.i(TAG, "TTS pronto com a voz ${chosen.name}")
-        return TtsInitResult.Ready(chosen, isMale = selection is VoiceSelection.Male)
+        return TtsInitResult.Ready(chosen, isMale = isMale)
     }
 
     override fun speak(text: String, utteranceId: String) {
@@ -178,13 +197,15 @@ class AndroidTtsEngine @Inject constructor(
     private companion object {
         const val TAG = "GuriTts"
         const val INIT_TIMEOUT_MS = 5_000L
+        val PT_BR: Locale = Locale.forLanguageTag("pt-BR")
     }
 }
 
 /** Converte a voz do Android para o modelo do domínio. */
 internal fun Voice.toVoiceInfo(): VoiceInfo = VoiceInfo(
     name = name,
-    locale = locale.toLanguageTag(),
+    // language/country em vez de toLanguageTag(): motores que usam ISO3 ("por"/"BRA") perderiam o país.
+    locale = listOf(locale.language, locale.country).filter { it.isNotEmpty() }.joinToString("-"),
     features = features.orEmpty(),
     isNetworkRequired = isNetworkConnectionRequired,
 )

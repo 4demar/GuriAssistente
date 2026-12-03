@@ -27,7 +27,6 @@ import br.com.ademar.guri.domain.voice.WakeWordControl
 import br.com.ademar.guri.domain.voice.WakeWordDetector
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -36,6 +35,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
@@ -99,17 +100,30 @@ class AssistantViewModel @Inject constructor(
     private var privacyChecked = false
     private var utteranceSeq = 0L
 
-    private val ttsInit = viewModelScope.async {
-        try {
+    private val ttsInitMutex = Mutex()
+
+    /** Último resultado do init do TTS. Só `Ready` fica em cache; os demais são refeitos na próxima fala. */
+    @Volatile private var ttsInitResult: TtsInitResult? = null
+
+    /**
+     * Inicializa o TTS, repetindo a tentativa enquanto não estiver pronto: assim uma voz pt-BR
+     * instalada depois de abrir o app passa a valer na próxima resposta (4.3).
+     */
+    private suspend fun ensureTts(): TtsInitResult = ttsInitMutex.withLock {
+        ttsInitResult?.takeIf { it is TtsInitResult.Ready }?.let { return it }
+        val result = try {
             tts.initialize()
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             TtsInitResult.Failed(e.message ?: "falha ao inicializar o TTS")
         }
+        ttsInitResult = result
+        result
     }
 
     init {
+        viewModelScope.launch { ensureTts() }
         viewModelScope.launch {
             observeConversation().collect { list ->
                 _state.update { s ->
@@ -135,7 +149,7 @@ class AssistantViewModel @Inject constructor(
             tts.state.collect { ttsState ->
                 speaking = ttsState is TtsState.Speaking
                 refreshVoiceState()
-                if (ttsState is TtsState.Error && ttsInit.isCompleted && ttsInit.await() is TtsInitResult.Ready) {
+                if (ttsState is TtsState.Error && ttsInitResult is TtsInitResult.Ready) {
                     _state.update { it.copy(message = AssistantMessage.TTS_UNAVAILABLE) } // 4.9
                 }
             }
@@ -266,7 +280,7 @@ class AssistantViewModel @Inject constructor(
             )
         }
         if (reply.spokenText.isBlank()) return
-        when (ttsInit.await()) {
+        when (ensureTts()) {
             is TtsInitResult.Ready -> {
                 if (!listening) tts.speak(reply.spokenText, "reply-${++utteranceSeq}") // 4.4
             }

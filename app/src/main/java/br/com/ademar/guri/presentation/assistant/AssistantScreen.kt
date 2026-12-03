@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.speech.tts.TextToSpeech
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
@@ -17,7 +18,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -33,7 +38,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -41,6 +45,8 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -422,44 +428,70 @@ private fun InputBar(
                     color = MaterialTheme.colorScheme.error,
                 )
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                OutlinedTextField(
-                    value = state.inputText,
-                    onValueChange = { onInputChanged(it.take(AssistantUiState.MAX_INPUT_LENGTH)) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .focusRequester(focusRequester),
-                    label = { Text(stringResource(R.string.assistant_screen_input_label)) },
-                    supportingText = {
-                        Text(
-                            text = stringResource(
-                                R.string.assistant_screen_input_counter,
-                                state.inputText.length,
-                                AssistantUiState.MAX_INPUT_LENGTH,
+            // Estilo WhatsApp: campo arredondado e um único botão redondo à direita,
+            // que mostra o microfone com o campo vazio e a seta de envio quando há texto.
+            Row(verticalAlignment = Alignment.Bottom) {
+                Surface(
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(28.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                ) {
+                    Column {
+                        TextField(
+                            value = state.inputText,
+                            onValueChange = { onInputChanged(it.take(AssistantUiState.MAX_INPUT_LENGTH)) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .focusRequester(focusRequester),
+                            placeholder = { Text(stringResource(R.string.assistant_screen_input_label)) },
+                            maxLines = 5,
+                            shape = RoundedCornerShape(28.dp),
+                            colors = TextFieldDefaults.colors(
+                                focusedContainerColor = Color.Transparent,
+                                unfocusedContainerColor = Color.Transparent,
+                                disabledContainerColor = Color.Transparent,
+                                focusedIndicatorColor = Color.Transparent,
+                                unfocusedIndicatorColor = Color.Transparent,
+                                disabledIndicatorColor = Color.Transparent,
                             ),
-                            modifier = Modifier.fillMaxWidth(),
-                            textAlign = TextAlign.End,
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                            keyboardActions = KeyboardActions(onSend = { if (canSend) onSendClicked() }),
                         )
-                    },
-                    maxLines = 4,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                    keyboardActions = KeyboardActions(onSend = { if (canSend) onSendClicked() }),
-                )
-                IconButton(onClick = onSendClicked, enabled = canSend) {
-                    Icon(SendIcon, contentDescription = stringResource(R.string.assistant_screen_send))
+                        // Contador só perto do limite, para não poluir o campo.
+                        if (state.inputText.length >= AssistantUiState.MAX_INPUT_LENGTH * 8 / 10) {
+                            Text(
+                                text = stringResource(
+                                    R.string.assistant_screen_input_counter,
+                                    state.inputText.length,
+                                    AssistantUiState.MAX_INPUT_LENGTH,
+                                ),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(start = 16.dp, end = 16.dp, bottom = 6.dp),
+                                style = MaterialTheme.typography.labelSmall,
+                                textAlign = TextAlign.End,
+                            )
+                        }
+                    }
                 }
+                Spacer(Modifier.width(8.dp))
+
                 val listening = state.voiceState == VoiceState.LISTENING
-                val micDescription = stringResource(
+                // Durante a escuta o botão continua sendo o microfone (para parar).
+                val showSend = state.inputText.isNotBlank() && !listening
+                val description = stringResource(
                     when {
+                        showSend -> R.string.assistant_screen_send
                         !state.micEnabled -> R.string.assistant_screen_mic_disabled
                         listening -> R.string.assistant_screen_mic_stop
                         else -> R.string.assistant_screen_mic_start
                     },
                 )
                 FilledIconButton(
-                    onClick = onMicClicked,
-                    enabled = state.micEnabled,
+                    onClick = if (showSend) onSendClicked else onMicClicked,
+                    enabled = if (showSend) canSend else state.micEnabled,
                     modifier = Modifier.size(56.dp),
+                    shape = CircleShape,
                     colors = if (listening) {
                         IconButtonDefaults.filledIconButtonColors(
                             containerColor = MaterialTheme.colorScheme.error,
@@ -469,7 +501,9 @@ private fun InputBar(
                         IconButtonDefaults.filledIconButtonColors()
                     },
                 ) {
-                    Icon(MicIcon, contentDescription = micDescription)
+                    Crossfade(targetState = showSend, label = "inputAction") { send ->
+                        Icon(if (send) SendIcon else MicIcon, contentDescription = description)
+                    }
                 }
             }
         }

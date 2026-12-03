@@ -33,7 +33,8 @@ class MaleVoiceSelector(
      * @param defaultVoice voz padrão do motor, usada como fallback quando for `pt-BR`.
      */
     fun select(voices: Collection<VoiceInfo>, defaultVoice: VoiceInfo? = null): VoiceSelection {
-        val ptBr = voices.filter { isPtBr(it.locale) }
+        // Vozes listadas mas ainda não baixadas falham no setVoice/speak.
+        val ptBr = voices.filter { isPtBr(it.locale) && NOT_INSTALLED !in it.features }
         if (ptBr.isEmpty()) {
             return if (defaultVoice != null && isPtBr(defaultVoice.locale)) {
                 VoiceSelection.DefaultFallback(defaultVoice)
@@ -65,10 +66,16 @@ class MaleVoiceSelector(
         private val MALE_FEATURES = setOf("gender=male", "male")
         private val NON_ALPHANUMERIC = Regex("[^a-z0-9]+")
 
-        /** Aceita `pt-BR`, `pt_BR` e variações de caixa; ignora extensões (`pt-BR-x-...`). */
+        /** Mesmo valor de `TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED`. */
+        private const val NOT_INSTALLED = "notInstalled"
+
+        /**
+         * Aceita `pt-BR`, `pt_BR`, códigos ISO3 (`por-BRA`, usados por alguns motores) e
+         * variações de caixa; ignora extensões (`pt-BR-x-...`).
+         */
         fun isPtBr(locale: String): Boolean {
             val parts = locale.trim().lowercase().split('-', '_')
-            return parts.size >= 2 && parts[0] == "pt" && parts[1] == "br"
+            return parts.size >= 2 && parts[0] in setOf("pt", "por") && parts[1] in setOf("br", "bra")
         }
     }
 }
